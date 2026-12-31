@@ -1,0 +1,3258 @@
+diff --git a/drivers/audio/hakios.sound.c b/drivers/audio/hakios.sound.c
+index f75fc60..26d60c3 100644
+--- a/drivers/audio/hakios.sound.c
++++ b/drivers/audio/hakios.sound.c
+@@ -81,7 +81,10 @@
+ #include <sys/hakios.audio.h>
+ #include <vm/vm_kern.h>
+ 
+-extern vm_offset_t ml_io_map(vm_offset_t phys_addr, vm_size_t size);
++#include <vm/memory_types.h>
++/* Late sound setup runs after GPU, WLAN and IPA have populated io_submap.
++ * Keep register semantics but use the main map, once per block. */
++extern vm_offset_t ml_io_map_unmappable(vm_offset_t, vm_size_t, unsigned int);
+ extern uint64_t kvtophys(vm_offset_t va);
+ extern kern_return_t thread_terminate(thread_t thread);
+ extern void loader_log_putc(char c);
+@@ -182,7 +185,7 @@ get(struct block *b, const char *name, uint32_t offset)
+ 	uint32_t value;
+ 
+ 	if (b->base == 0) {
+-		b->base = ml_io_map(b->phys, b->size);
++		b->base = ml_io_map_unmappable(b->phys, b->size, VM_WIMG_IO);
+ 	}
+ 	value = rd(b->base + offset);
+ 	say("sound: %s %s (%#x) = %#x\n", b->name, name, b->phys + offset, value);
+@@ -193,7 +196,7 @@ static void
+ put(struct block *b, const char *name, uint32_t offset, uint32_t value)
+ {
+ 	if (b->base == 0) {
+-		b->base = ml_io_map(b->phys, b->size);
++		b->base = ml_io_map_unmappable(b->phys, b->size, VM_WIMG_IO);
+ 	}
+ 	say("sound: about to write %s %s at %#x: %#x\n", b->name, name, b->phys + offset, value);
+ 	snprintf(last_write, sizeof(last_write), "wrote %#x to %s %s at %#x", value, b->name, name, b->phys + offset);
+@@ -202,9 +205,9 @@ put(struct block *b, const char *name, uint32_t offset, uint32_t value)
+ 
+ /* ---- the TDM pins ------------------------------------------------------------------------------------- */
+ 
+-static struct block tlmm = { "pin controller", 0x0f100000, 0x100000 };
+-#define GPIO_CFG(n)             (0x1000u * (n))         /* [1:0] pull, [5:2] function, [8:6] drive (mA / 2 - 1), [9] output */
+-#define GPIO_IO(n)              (0x1000u * (n) + 4)     /* bit 0 in, bit 1 out */
++static struct block tlmm = { "pin controller", 0x0f160000, 0x8000 };
++#define GPIO_CFG(n)             (0x1000u * ((n) - 96u))         /* [1:0] pull, [5:2] function, [8:6] drive (mA / 2 - 1), [9] output */
++#define GPIO_IO(n)              (0x1000u * ((n) - 96u) + 4)     /* bit 0 in, bit 1 out */
+ #define CFG_MI2S0               (1u << 2)
+ #define CFG_8MA                 (3u << 6)
+ #define CFG_OUTPUT              (1u << 9)
+diff --git a/drivers/audio/hakios.speaker.c b/drivers/audio/hakios.speaker.c
+index 86cf8c9..aeffb74 100644
+--- a/drivers/audio/hakios.speaker.c
++++ b/drivers/audio/hakios.speaker.c
+@@ -70,7 +70,10 @@
+ #include <sys/systm.h>
+ #include <sys/hakios.audio.h>
+ 
+-extern vm_offset_t ml_io_map(vm_offset_t phys_addr, vm_size_t size);
++#include <vm/memory_types.h>
++/* Late sound setup runs after GPU, WLAN and IPA have populated io_submap.
++ * Keep register semantics but use the main map, once per block. */
++extern vm_offset_t ml_io_map_unmappable(vm_offset_t, vm_size_t, unsigned int);
+ extern vm_offset_t ml_io_map_wcomb(vm_offset_t phys_addr, vm_size_t size);
+ extern kern_return_t thread_terminate(thread_t thread);
+ extern void loader_log_putc(char c);
+@@ -738,7 +741,7 @@ bool
+ hakios_speaker_prepare(const uint8_t *acf, uint64_t size)
+ {
+ 	if (tlmm == 0) {
+-		tlmm = ml_io_map(TLMM_PHYS, TLMM_SIZE);
++		tlmm = ml_io_map_unmappable(TLMM_PHYS, TLMM_SIZE, VM_WIMG_IO);
+ 	}
+ 	broken = false;
+ 	say("speaker: the amplifiers are prepared as Android's driver prepares them; the I2C pins as found:\n");
+@@ -1214,9 +1217,9 @@ static void
+ probe_thread(__unused void *parameter, __unused wait_result_t result)
+ {
+ 	if (tlmm == 0) {
+-		tlmm = ml_io_map(TLMM_PHYS, TLMM_SIZE);
++		tlmm = ml_io_map_unmappable(TLMM_PHYS, TLMM_SIZE, VM_WIMG_IO);
+ 	}
+-	gcc = ml_io_map(GCC_PHYS, GCC_SIZE);
++	gcc = ml_io_map_unmappable(GCC_PHYS, GCC_SIZE, VM_WIMG_IO);
+ 	cmd_db = ml_io_map_wcomb(CMD_DB_PHYS, CMD_DB_SIZE);      /* memory, not registers: no alignment rules */
+ 	say("speaker: a look at the phone's sound hardware (level %u; nothing is switched on)\n", probe_level);
+ 	show_pins();
+diff --git a/drivers/gpu/hakios.gpu.cpp b/drivers/gpu/hakios.gpu.cpp
+index 633b419..7e64c44 100644
+--- a/drivers/gpu/hakios.gpu.cpp
++++ b/drivers/gpu/hakios.gpu.cpp
+@@ -224,7 +224,7 @@ gpuWait(uint32_t fence, uint64_t milliseconds)
+ bool
+ MiniIOSurfaceDrawn(MiniIOSurface * surface, uint64_t milliseconds)
+ {
+-	uint32_t fence = surface->drawn;
++	uint32_t fence = __atomic_load_n(&surface->drawn, __ATOMIC_ACQUIRE);
+ 	bool done = true;
+ 
+ 	if (fence != 0 && gGPULock != NULL) {
+@@ -407,7 +407,7 @@ struct gpu_kept {
+ #define GPU_KEPT_BYTES          (160ull << 20)
+ #define GPU_KEPT_SECONDS        60              /* a buffer not asked for again in so long is let go */
+ #define GPU_KEEP_FROM           (256u << 10)    /* bytes: smaller ones are not worth it */
+-static TUNABLE(uint32_t, gGPUKeep, "gpu_keep", 1);      /* boot-arg gpu_keep=0 (a test): none kept; gpu_keep=2: kept ones cleared when given again */
++static TUNABLE(uint32_t, gGPUKeep, "gpu_keep", 1);      /* boot-arg gpu_keep=0 (a test): none kept; any kept BO is now cleared before reuse */
+ 
+ class HakiosGPUUserClient : public IOUserClient
+ {
+@@ -717,6 +717,15 @@ HakiosGPUUserClient::keep(IOMemoryDescriptor * memory, uint8_t * kernel, uint64_
+ 	return true;
+ }
+ 
++// Only private GEM allocations. Never erase a client page or a live IOSurface.
++static void
++redwoodClearBo(void *base, uint64_t size)
++{
++    bzero(base, (size_t)size);
++    if (gGPUCached) hakios_gpu_to_memory(base, size);
++    else __asm__ volatile ("dsb sy" ::: "memory"); // WC, no dirty cache lines
++}
++
+ IOReturn
+ HakiosGPUUserClient::gemNew(struct msm_gem_new * request)
+ {
+@@ -748,7 +757,9 @@ HakiosGPUUserClient::gemNew(struct msm_gem_new * request)
+ 		uint32_t h = (fNextBuffer + n) % GPU_BUFFERS;
+ 
+ 		if (fBuffers[h].memory == NULL) {
+-			b = &fBuffers[h];
++			// Before publication, with exclusive ownership of the retired slot.
++            redwoodClearBo(found->kernel, found->size);
++            b = &fBuffers[h];
+ 			bzero(b, sizeof(*b));
+ 			b->memory = found->memory;
+ 			b->kernel = found->kernel;
+@@ -763,9 +774,6 @@ HakiosGPUUserClient::gemNew(struct msm_gem_new * request)
+ 			fKeptBytes -= size;
+ 			gGPUStat.given_again++;
+ 			IOLockUnlock(gGPULock);
+-			if (gGPUKeep == 2) {
+-				bzero(b->kernel, (size_t) b->size);
+-			}
+ 			return kIOReturnSuccess;
+ 		}
+ 	}
+@@ -778,11 +786,8 @@ HakiosGPUUserClient::gemNew(struct msm_gem_new * request)
+ 		    fBufferBytes >> 20);
+ 		return kIOReturnNoMemory;
+ 	}
+-	if (gGPUCached) {
+-		hakios_gpu_to_memory(memory->getBytesNoCopy(), size);
+-	}
+-
+-	IOLockLock(gGPULock);
++	redwoodClearBo(memory->getBytesNoCopy(), size);
++    IOLockLock(gGPULock);
+ 	b = newBuffer(memory, 0, size, request->flags, &request->handle);
+ 	if (b != NULL) {
+ 		b->memory = memory;
+@@ -1092,7 +1097,7 @@ HakiosGPUUserClient::submit(struct msm_gem_submit * request)
+ 		if (b != NULL) {
+ 			b->fence = request->fence;
+ 			if (b->surface != NULL) {
+-				b->surface->drawn = request->fence;
++				__atomic_store_n(&b->surface->drawn, request->fence, __ATOMIC_RELEASE);
+ 			}
+ 		}
+ 	}
+diff --git a/drivers/modem/hakios.mpss.c b/drivers/modem/hakios.mpss.c
+index 880c9de..5f714a5 100644
+--- a/drivers/modem/hakios.mpss.c
++++ b/drivers/modem/hakios.mpss.c
+@@ -6282,6 +6282,27 @@ whole_thread(__unused void *parameter, __unused wait_result_t result)
+ 	for (unsigned waited = 0; waited < 300 && rootvnode == NULLVP; waited++) {
+ 		sleep_ms(200);
+ 	}
++    /* The first root is stage0. Its presence does not imply that the
++     * flash root or its firmware container has been bound yet. */
++    char root_device[64] = {0};
++    if (PE_parse_boot_argn("root_apfs", root_device, sizeof(root_device)) &&
++        !strcmp(root_device, "ufs_darwin")) {
++        unsigned tries;
++        for (tries=0; tries<300; ++tries) {
++            vnode_t marker = NULLVP;
++            if (!vnode_lookup("/private/preboot/extras/fw/modem.mdt", 0, &marker, vfs_context_kernel())) {
++                vnode_put(marker);
++                break;
++            }
++            sleep_ms(200);
++        }
++        if (tries == 300) {
++            printf("mpss: firmware volume absent, skipping modem startup\n");
++            thread_terminate(current_thread());
++            return;
++        }
++        printf("mpss: firmware volume available after %u ms\n", tries*200);
++    }
+ 	run_steps();
+ 	for (unsigned i = 0; i < sizeof(qrtr_servers) / sizeof(qrtr_servers[0]); i++) {
+ 		services += qrtr_servers[i].there;
+diff --git a/drivers/power/hakios.battery.c b/drivers/power/hakios.battery.c
+index 54acd33..54eb63c 100644
+--- a/drivers/power/hakios.battery.c
++++ b/drivers/power/hakios.battery.c
+@@ -174,6 +174,7 @@ battery_thread(__unused void *parameter, __unused wait_result_t result)
+ 	}
+ }
+ 
++void hakios_backlight_init(void);
+ void
+ hakios_battery_init(void)
+ {
+@@ -182,6 +183,7 @@ hakios_battery_init(void)
+ 	vm_offset_t page;
+ 	thread_t thread;
+ 
++	hakios_backlight_init();
+ 	if (!PE_parse_boot_argn("battery", &enabled, sizeof(enabled)) || !enabled) return;
+ 	if (!PE_parse_boot_argn("battery_shared_pa", &shared_pa, sizeof(shared_pa)) || shared_pa == 0) {
+ 		printf("battery: xnuloader did not provide battery_shared_pa\n");
+@@ -203,3 +205,1022 @@ hakios_battery_init(void)
+ 	printf("battery: Qualcomm UEFI cache at pa %#llx; polling every 5 seconds\n", shared_pa);
+ 	if (kernel_thread_start(battery_thread, NULL, &thread) == KERN_SUCCESS) thread_deallocate(thread);
+ }
++
++/* HakiOS f6255b62, board backlight for redwood */
++/*
++ * The panel's light, for any device: one driver; what differs between devices is the board's data
++ * (board/board.h, from arch/arm64/boot/dts/NAME/board.dts), and the arithmetic is board/backlight_core.h
++ * (tested on the host: workbench/backlight_test.c, and the driver itself: workbench/backlight_driver_test.c).
++ *
++ * What Darwin sees: the sysctls hw.backlight.* (any user may write the first four; the injected library
++ * components/brightness/inject_brightness.c is who does, for the slider of Control Center and Settings and
++ * for the switch of automatic brightness):
++ *
++ *   level      0 to 1000: the slider (Darwin's DisplayBrightness times 1000). Written while the brightness
++ *              is automatic, it moves the automatic curve by the difference, as on an iPhone
++ *   auto       0 or 1: automatic brightness (Darwin's DisplayBrightnessAuto)
++ *   power      the display: 1 on, 0 off (the panel dark), 2 dimmed (at most level 150); written by
++ *              components/brightness/inject_backlight.c from Darwin's display modes (the side button, the idle timer)
++ *   lux        the ambient light in thousandths of a lux. Written: a reading of the "virtual" sensor
++ *              (QEMU, tests, or user space with a sensor of its own); read: the light in use
++ *   cap        the most it may show while the phone is hot (bsd/dev/board/thermal.c), 1000 otherwise
++ *   shown      what is on the panel now, 0 to 1000 (it moves towards the level, see bl_step())
++ *   raw        the last number the panel was given (backend dcs)
++ *   offset     the user's move of the automatic curve
++ *   backend    "dcs", "soft" or "none"; als: where the light readings come from
++ *
++ * A driver of a real light sensor reports with hakios_als_report(millilux, name).
++ *
++ * The backends:
++ *
++ *   dcs    MIPI DCS set_display_brightness (0x51) to a DSI panel, through a Qualcomm DSI controller
++ *          (2.2 or later: SM7325, SM7350, SM8x50 ...) in its command FIFO -- the controller's "test
++ *          pattern" store, which Linux's display driver uses where it may not use memory. The
++ *          controller is the one the firmware set the panel going with; nothing of its setup is
++ *          changed, only a command added. Every read and write is behind the same checks of clocks as
++ *          the display scan (bsd/dev/board/adreno.c): the display block's power switch and the bus
++ *          clock of its registers. A command that could not be sent is tried again a moment later;
++ *          three in a row the controller does not report sent within 20 ms stop this backend for the
++ *          run (but for one last try at the run's end, to leave the panel lit for the loader).
++ *   soft   no panel to tell: the display driver (MiniIOMobileFramebuffer.cpp) darkens every pixel on
++ *          its way to the panel, from a copy in memory, so a new level is shown at once even when no
++ *          new frame comes. Works anywhere (QEMU); costs a copy of each frame.
++ *   none   nothing (the default where nothing is known and backlight=0).
++ *
++ * Boot-args (each overrides the profile of the board, so another device can be tried without a new
++ * kernel):
++ *
++ *   backlight=0        off (default): nothing touched, no sysctls answer anything but "none"
++ *   backlight=1        the profile's backend, read only: the DSI controller's version and state logged
++ *   backlight=2        the profile's backend in use
++ *   bl_backend=dcs|soft|none
++ *   bl_dsi=ADDRESS     the DSI controller's registers (physical)
++ *   bl_min= bl_max=    the panel's numbers for the lowest and the highest brightness
++ *   bl_bytes=1|2       how many bytes the panel's 0x51 takes; bl_le=1: least significant first
++ *   bl_level=N         the level at boot (default 600)
++ *   bl_auto=1          automatic brightness from the start
++ *   bl_floor=N         backend soft: what is kept of a pixel at level 0, of 256 (default 24)
++ *
++ * Adding a device: backlight { } in its arch/arm64/boot/dts/NAME/board.dts -- the panel's
++ * qcom,mdss-dsi-bl-min-level / -max-level, qcom,mdss-dsi-bl-inverted-dbv (MSB first), the panel's mode --
++ * and in its SoC's file the DSI controller (mdss_dsi0 "dsi_ctrl") and the display clock controller's
++ * offsets (Linux dispcc-*.c). `tools/boards.py new --dts` reads most of it from the device tree. Until
++ * then the boot-args above do the same, and a board not described at all gets backend soft.
++ */
++#include <kern/clock.h>
++#include <kern/locks.h>
++#include <kern/sched_prim.h>
++#include <kern/thread.h>
++#include <libkern/libkern.h>
++#include <mach/mach_types.h>
++#include <machine/machine_routines.h>
++#include <pexpert/pexpert.h>
++#include <sys/sysctl.h>
++#include <sys/systm.h>
++
++/*
++ * The arithmetic of the backlight (bsd/dev/board/backlight.c), apart from any hardware: what a level of
++ * the brightness slider is on a panel, what the light around the phone asks for, how the light follows,
++ * and the command that tells a DSI panel its brightness. Integers only (the kernel has no floating
++ * point), no state, nothing of the kernel's: the same file is compiled by the host tests
++ * (workbench/backlight_test.c), so what is tested there is what runs here.
++ *
++ * Units, everywhere below:
++ *   level      0 to 1000, the slider's position (Darwin's DisplayBrightness, 0.0 to 1.0, times 1000). The
++ *              slider is perceptual: equal steps look like equal steps, which on a panel whose light
++ *              grows in proportion to the number it is given means a power of about 2.2 between the two
++ *   raw        the number the panel is given (a DSI panel's DBV, for example 1 to 2047)
++ *   millilux   the ambient light, in thousandths of a lux (0 to 100,000 lux and some)
++ *   dim        0 to 256: how much of every pixel is kept when the light is made in software
++ */
++#ifndef _HAKIOS_BACKLIGHT_CORE_H
++#define _HAKIOS_BACKLIGHT_CORE_H
++
++#include <stdint.h>
++#include <stdbool.h>
++
++#define BL_LEVEL_MAX            1000
++#define BL_Q16                  65536u
++
++/* (i / 16) ^ 2.2 in 65536ths, i = 0 to 16 */
++static const uint32_t bl_gamma_table[17] = {
++	0, 147, 676, 1648, 3104, 5072, 7574, 10632, 14263, 18482, 23303, 28739, 34802, 41503, 48853, 56860, 65535,
++};
++
++/* A level as a fraction of the panel's whole light, in 65536ths (0 to 65535): level ^ 2.2. */
++static inline uint32_t
++bl_light_q16(uint32_t level)
++{
++	uint32_t at, i, part;
++
++	if (level >= BL_LEVEL_MAX) {
++		return bl_gamma_table[16];
++	}
++	at = level * 16 * 256 / BL_LEVEL_MAX;           /* where the level falls in the table, in 256ths of a step */
++	i = at >> 8;
++	part = at & 255;
++	return bl_gamma_table[i] + (uint32_t)(((uint64_t)(bl_gamma_table[i + 1] - bl_gamma_table[i]) * part) >> 8);
++}
++
++/*
++ * The number for the panel: its least at level 0 (Darwin's lowest brightness is dim, not dark), its most
++ * at 1000, and the light in between growing as the eye expects it to.
++ */
++static inline uint32_t
++bl_level_to_raw(uint32_t level, uint32_t raw_min, uint32_t raw_max)
++{
++	if (raw_max <= raw_min) {
++		return raw_min;
++	}
++	return raw_min + (uint32_t)(((uint64_t)(raw_max - raw_min) * bl_light_q16(level) + 32767) / 65535);
++}
++
++/*
++ * The light made in software, by darkening every pixel (a machine with no way to change its panel's
++ * light: QEMU, or a panel not yet known): 256 keeps a pixel as it is. `floor` (0 to 256) is what is
++ * kept at level 0, so that the lowest brightness is still readable.
++ */
++static inline uint32_t
++bl_level_to_dim(uint32_t level, uint32_t floor)
++{
++	if (floor > 256) {
++		floor = 256;
++	}
++	return floor + (uint32_t)(((uint64_t)(256 - floor) * bl_light_q16(level) + 32767) / 65535);
++}
++
++/* A pixel (four 8-bit channels in a word) darkened: each channel times dim / 256. */
++static inline uint32_t
++bl_dim_pixel(uint32_t pixel, uint32_t dim)
++{
++	uint32_t rb = ((pixel & 0x00ff00ffu) * dim >> 8) & 0x00ff00ffu;
++	uint32_t ga = (((pixel >> 8) & 0x00ff00ffu) * dim) & 0xff00ff00u;
++
++	return rb | ga;
++}
++
++/*
++ * log2(1 + millilux / 1000), in 256ths (0 for darkness, about 4250 for 100,000 lux): the eye
++ * goes by ratios of light, so the curve below is laid out on this.
++ */
++static inline uint32_t
++bl_log2_lux_q8(uint32_t millilux)
++{
++	uint64_t x = (uint64_t)millilux + 1000;         /* 1 + lux, in thousandths */
++	uint32_t whole = 0, frac;
++
++	/* the whole part, from the highest bit of x / 1000 */
++	while ((x >> 1) >= 1000) {
++		x >>= 1;
++		whole++;
++	}
++	/* now 1000 <= x < 2000: the rest, log2(x / 1000), by the curve log2(1 + t) ~ t (1.4 - 0.4 t) */
++	{
++		uint32_t t = (uint32_t)((x - 1000) * 256 / 1000);       /* 0 to 255 */
++
++		frac = (t * (358 - (t * 102 >> 8))) >> 8;               /* 358 = 1.4 * 256, 102 = 0.4 * 256 */
++		frac = frac > 255 ? 255 : frac;
++	}
++	return whole * 256 + frac;
++}
++
++/*
++ * The light around the phone and the level it asks for. A curve of the usual shape (dark room: dim,
++ * office: half, daylight: full), on log2(1 + lux); between its points straight lines.
++ */
++struct bl_point {
++	uint32_t lux;
++	uint32_t level;
++};
++
++static const struct bl_point bl_auto_curve[] = {
++	{ 0, 60 }, { 2, 130 }, { 10, 220 }, { 30, 310 }, { 100, 410 }, { 300, 530 }, { 1000, 670 }, { 3000, 810 },
++	{ 10000, 930 }, { 30000, 1000 },
++};
++#define BL_AUTO_POINTS          (sizeof(bl_auto_curve) / sizeof(bl_auto_curve[0]))
++
++static inline uint32_t
++bl_auto_level(uint32_t millilux)
++{
++	uint32_t at = bl_log2_lux_q8(millilux);
++
++	for (unsigned i = 0; i + 1 < BL_AUTO_POINTS; i++) {
++		uint32_t x0 = bl_log2_lux_q8(bl_auto_curve[i].lux * 1000), x1 = bl_log2_lux_q8(bl_auto_curve[i + 1].lux * 1000);
++		uint32_t y0 = bl_auto_curve[i].level, y1 = bl_auto_curve[i + 1].level;
++
++		if (at <= x1) {
++			if (at <= x0 || x1 == x0) {
++				return y0;
++			}
++			return y0 + (uint32_t)((uint64_t)(y1 - y0) * (at - x0) / (x1 - x0));
++		}
++	}
++	return bl_auto_curve[BL_AUTO_POINTS - 1].level;
++}
++
++/* the curve moved by the user's own preference (the slider moved while the brightness is automatic) */
++static inline uint32_t
++bl_auto_target(uint32_t millilux, int32_t offset)
++{
++	int32_t level = (int32_t)bl_auto_level(millilux) + offset;
++
++	return level < 0 ? 0 : level > BL_LEVEL_MAX ? BL_LEVEL_MAX : (uint32_t)level;
++}
++
++/*
++ * Has the light changed enough to follow it? Not for every flicker: a change of more than about a
++ * fifth (a quarter of a stop: 64 / 256) either way.
++ */
++#define BL_LUX_HYSTERESIS_Q8    64
++
++static inline bool
++bl_lux_moved(uint32_t millilux, uint32_t reference_millilux)
++{
++	uint32_t a = bl_log2_lux_q8(millilux), b = bl_log2_lux_q8(reference_millilux);
++
++	return (a > b ? a - b : b - a) > BL_LUX_HYSTERESIS_Q8;
++}
++
++/*
++ * One step of the light towards where it should be, `now` and `target` in 1024ths of a level: a
++ * fraction of the way each step, quicker brightening than darkening (the eye minds a screen too
++ * dark in a bright place more than the other way round), and at least an eighth of a level so that
++ * the last of the way does not take long. At 20 steps a second, brightening is mostly done within
++ * about a second, darkening within some four.
++ */
++#define BL_STEP_UP_DIV          4
++#define BL_STEP_DOWN_DIV        16
++#define BL_STEP_MIN             128
++
++static inline uint32_t
++bl_step(uint32_t now, uint32_t target)
++{
++	uint32_t move;
++
++	if (now < target) {
++		move = (target - now) / BL_STEP_UP_DIV;
++		move = move < BL_STEP_MIN ? BL_STEP_MIN : move;
++		return target - now < move ? target : now + move;
++	}
++	if (now > target) {
++		move = (now - target) / BL_STEP_DOWN_DIV;
++		move = move < BL_STEP_MIN ? BL_STEP_MIN : move;
++		return now - target < move ? target : now - move;
++	}
++	return now;
++}
++
++/*
++ * MIPI DCS set_display_brightness (0x51) as a Qualcomm DSI controller (2.2 and later) takes a command
++ * in its FIFO: 32-bit words, of which the first is the packet's header in the controller's order
++ * (two data bytes or the word count, then the data identifier, then the controller's own flags:
++ * bit 7 the last command, bit 6 a long packet), then the payload padded with 0xff to a whole word,
++ * and an even number of words (a zero word added: "the hardware requires it").
++ *
++ *   bytes = 1  short write with one parameter (DT 0x15): 0x51 v
++ *   bytes = 2  long write (DT 0x39) of three bytes: 0x51 then the value most significant byte first,
++ *              or least significant first with `little_endian` (the panels of both phones here are the
++ *              first kind: "qcom,mdss-dsi-bl-inverted-dbv" in their device trees)
++ *
++ * Returns the number of words to put in the FIFO (`words`, at most 4), 0 if asked for something else;
++ * `*length` is the command's length in bytes for DSI_DMA_CMD_LENGTH (the padding to a whole word in,
++ * the extra word not).
++ */
++#define DCS_SET_DISPLAY_BRIGHTNESS      0x51
++#define DSI_DT_DCS_SHORT_WRITE_1        0x15
++#define DSI_DT_DCS_LONG_WRITE           0x39
++#define DSI_CMD_LAST                    0x80
++#define DSI_CMD_LONG                    0x40
++
++static inline unsigned
++bl_dcs_brightness_words(uint32_t raw, unsigned bytes, bool little_endian, unsigned channel, uint32_t words[4],
++    uint32_t *length_out)
++{
++	uint8_t b[16];
++	unsigned length, n;
++
++	for (unsigned i = 0; i < sizeof(b); i++) {
++		b[i] = 0xff;
++	}
++	channel &= 3;
++	if (bytes == 1) {
++		b[0] = DCS_SET_DISPLAY_BRIGHTNESS;
++		b[1] = (uint8_t)(raw > 0xff ? 0xff : raw);
++		b[2] = (uint8_t)(channel << 6 | DSI_DT_DCS_SHORT_WRITE_1);
++		b[3] = DSI_CMD_LAST;
++		length = 4;
++	} else if (bytes == 2) {
++		raw = raw > 0xffff ? 0xffff : raw;
++		b[0] = 3;                       /* word count, low byte */
++		b[1] = 0;                       /* ... high byte */
++		b[2] = (uint8_t)(channel << 6 | DSI_DT_DCS_LONG_WRITE);
++		b[3] = DSI_CMD_LAST | DSI_CMD_LONG;
++		b[4] = DCS_SET_DISPLAY_BRIGHTNESS;
++		b[5] = (uint8_t)(little_endian ? raw & 0xff : raw >> 8);
++		b[6] = (uint8_t)(little_endian ? raw >> 8 : raw & 0xff);
++		length = 7;                     /* padded with 0xff to 8 */
++	} else {
++		return 0;
++	}
++	n = (length + 3) / 4;
++	*length_out = n * 4;
++	for (unsigned i = 0; i < n; i++) {
++		words[i] = (uint32_t)b[4 * i] | (uint32_t)b[4 * i + 1] << 8 | (uint32_t)b[4 * i + 2] << 16 | (uint32_t)b[4 * i + 3] << 24;
++	}
++	if (n & 1) {
++		words[n++] = 0;
++	}
++	return n;
++}
++
++#endif /* _HAKIOS_BACKLIGHT_CORE_H */
++
++#define say printf
++/* ---- what differs between devices ----------------------------------------------------------------- */
++
++enum bl_backend { BL_NONE, BL_DCS, BL_SOFT };
++static const char *const bl_backend_names[] = { "none", "dcs", "soft" };
++
++/*
++ * What is used: the board's values (board/board.h: arch/arm64/boot/dts/NAME/board.dts backlight { }, and its SoC's
++ * clocks { } and display { }) with the boot-args over them.
++ */
++struct bl_profile {
++	const char *board;              /* /chosen darwin-board */
++	enum bl_backend backend;
++	/* backend dcs */
++	uint32_t dsi;                   /* the DSI controller's registers (dt: mdss_dsi0 "dsi_ctrl") */
++	uint32_t raw_min, raw_max;      /* the panel's numbers: qcom,mdss-dsi-bl-min-level, -max-level (without HBM) */
++	uint32_t raw_restore;           /* what the panel is left at for the loader (qcom,mdss-brightness-init-level) */
++	uint8_t bytes;                  /* 0x51 takes 1 or 2 bytes */
++	bool little_endian;             /* (2 bytes) least significant first: no qcom,mdss-dsi-bl-inverted-dbv */
++	bool video_mode;                /* a video-mode panel: commands go between frames */
++	/* the clocks the DSI controller's registers need (the same chain as the display scan) */
++	uint32_t gcc, gcc_disp_ahb_cbcr;
++	uint32_t dispcc, dispcc_core_gdscr, dispcc_ahb_cbcr;
++};
++
++/* the profile in use: the board's, with the boot-args over it */
++static struct bl_profile profile;
++static uint32_t mode;                   /* backlight=: 0 off, 1 look only, 2 in use */
++static bool chosen;
++/* (the display driver asks, from its own thread, while the drivers are started: the second to ask waits for the first's answer) */
++static LCK_GRP_DECLARE(bl_lock_group, "backlight");
++static LCK_MTX_DECLARE(bl_choose_lock, &bl_lock_group);
++
++static void
++bl_choose(void)
++{
++	/* sm7325-device/board.dts and soc.dtsi, video-mode redwood only. */
++	char backend[8];
++	uint32_t value;
++
++	lck_mtx_lock(&bl_choose_lock);
++	if (chosen) {
++		lck_mtx_unlock(&bl_choose_lock);
++		return;
++	}
++	bzero(&profile, sizeof(profile));
++	profile = (struct bl_profile){ .board="redwood", .backend=BL_DCS,
++        .dsi=0x0ae94000, .raw_min=8, .raw_max=2047, .raw_restore=307, .bytes=2,
++        .little_endian=false, .video_mode=true, .gcc=0x00100000, .gcc_disp_ahb_cbcr=0x27004,
++        .dispcc=0x0af00000, .dispcc_core_gdscr=0x1004, .dispcc_ahb_cbcr=0x1050 };
++    if (!PE_parse_boot_argn("backlight", &mode, sizeof(mode))) {
++		mode = 0;
++	}
++	mode = mode > 2 ? 2 : mode;
++	if (PE_parse_boot_argn("bl_backend", backend, sizeof(backend))) {
++		profile.backend = strcmp(backend, "dcs") == 0 ? BL_DCS : strcmp(backend, "soft") == 0 ? BL_SOFT : BL_NONE;
++	}
++	if (PE_parse_boot_argn("bl_dsi", &value, sizeof(value))) {
++		profile.dsi = value;
++	}
++	if (PE_parse_boot_argn("bl_min", &value, sizeof(value))) {
++		profile.raw_min = value;
++	}
++	if (PE_parse_boot_argn("bl_max", &value, sizeof(value))) {
++		profile.raw_max = value;
++	}
++	if (PE_parse_boot_argn("bl_bytes", &value, sizeof(value))) {
++		profile.bytes = (uint8_t)value;
++	}
++	if (PE_parse_boot_argn("bl_le", &value, sizeof(value))) {
++		profile.little_endian = value != 0;
++	}
++	if (mode == 0) {
++		profile.backend = BL_NONE;
++	}
++	/*
++	 * A lowest number of 0 would make the slider's lowest a black panel (Darwin's lowest brightness is dim,
++	 * not dark: dark is the display off); one byte holds no more than 255.
++	 */
++	if (profile.backend == BL_DCS && (profile.dsi == 0 || profile.dispcc == 0 || profile.gcc == 0 ||
++	    profile.raw_min == 0 || profile.raw_max <= profile.raw_min || (profile.bytes != 1 && profile.bytes != 2) ||
++	    (profile.bytes == 1 && profile.raw_max > 0xff))) {
++		say("backlight: %s: no complete DCS profile (DSI %#x, %u to %u, %u bytes): nothing done\n", profile.board,
++		    profile.dsi, profile.raw_min, profile.raw_max, profile.bytes);
++		profile.backend = BL_NONE;
++	}
++	chosen = true;                  /* (last: whoever finds it set finds the profile filled) */
++	lck_mtx_unlock(&bl_choose_lock);
++}
++
++/* ---- state ------------------------------------------------------------------------------------- */
++
++static volatile uint32_t user_level = 600;      /* the slider */
++static volatile uint32_t automatic;             /* automatic brightness */
++static volatile uint32_t power = 1;             /* the display: 0 off, 1 on, 2 dimmed (hw.backlight.power) */
++static volatile uint32_t thermal_cap = BL_LEVEL_MAX;    /* the most the panel may show while the phone is hot */
++static volatile int32_t auto_offset;            /* the user's move of the curve */
++static volatile uint32_t ambient_mlx = 300000;  /* the light around, thousandths of a lux (an office until told) */
++static const char *ambient_source = "virtual";
++static volatile uint32_t shown_level;           /* on the panel now, 0 to 1000 */
++static volatile uint32_t shown_raw;
++static volatile uint32_t soft_dim = 256;        /* backend soft: what the display driver keeps of a pixel */
++static uint32_t soft_floor = 24;
++static bool broken;                             /* backend dcs: something went wrong, nothing more is written */
++static uint32_t unsent;                         /* backend dcs: commands not sent in time, one after another */
++static bool error_said;                         /* backend dcs: the controller's error said, for the commands since */
++static int poke;                                /* the thread's wait channel */
++static void (*soft_redraw)(void);
++
++static volatile uint32_t pokes;                 /* how many times it was poked: what a turn of the thread read may be older */
++
++static void
++bl_poke(void)
++{
++	pokes++;
++	thread_wakeup(&poke);
++}
++
++/* ---- backend dcs: a Qualcomm DSI controller (dsi_ctrl_reg.h, dsi_ctrl_hw_cmn.c of Linux's SDE driver) --- */
++
++#define DSI_HW_VERSION                  0x000
++#define DSI_CTRL                        0x004
++#define   DSI_CTRL_ENABLE               (1u << 0)
++#define   DSI_CTRL_VIDEO_MODE           (1u << 1)
++#define   DSI_CTRL_CMD_MODE             (1u << 2)
++#define DSI_STATUS                      0x008
++#define   DSI_STATUS_CMD_MDP_BUSY       (1u << 2)
++#define DSI_COMMAND_MODE_DMA_CTRL       0x03c
++#define   DMA_CTRL_EMBEDDED             (1u << 28)
++#define   DMA_CTRL_LOW_POWER            (1u << 26)
++#define   DMA_CTRL_BROADCAST            (3u << 30)
++#define DSI_DMA_CMD_LENGTH              0x04c
++#define DSI_CMD_MODE_DMA_SW_TRIGGER     0x090
++#define DSI_INT_CTRL                    0x110
++#define   INT_CMD_DMA_DONE              (1u << 0)
++#define   INT_VIDEO_DONE                (1u << 16)
++#define   INT_ERROR                     (1u << 24)
++/* the status bits of INT_CTRL (written 1: cleared); the others enable interrupts and are kept as they are */
++#define   INT_STATUS_BITS               (0x1u | 0x100u | 0x400u | 0x1000u | 0x4000u | 0x10000u | 0x100000u | \
++	                                 0x1000000u | 0x10000000u | 0x40000000u)
++#define DSI_TEST_PATTERN_GEN_CTRL       0x15c
++#define   TPG_CMD_DMA_FIFO              ((1u << 1) | (1u << 2) | (3u << 16))   /* TPG on, its DMA FIFO, our pattern */
++#define DSI_TEST_PATTERN_GEN_CMD_DMA_INIT_VAL 0x17c
++#define DSI_TPG_DMA_FIFO_RESET          0x1ec
++#define DSI_SIZE                        0x400
++
++#define CBCR_ENABLE                     (1u << 0)
++#define CBCR_OFF                        (1u << 31)
++#define GDSC_POWER_ON                   (1u << 31)
++
++static vm_offset_t dsi, gcc, dispcc;
++
++/* (each write has reached the controller before the next line runs: a command follows its payload) */
++#define HAKIOS_MMIO_SYNC
++static inline uint32_t rd(vm_offset_t p) { return *(volatile uint32_t *)p; }
++static inline void wr(vm_offset_t p, uint32_t v) {
++    *(volatile uint32_t *)p = v;
++    __asm__ volatile("dsb sy" ::: "memory");
++}
++static inline uint64_t now_us(void) {
++    uint64_t ns;
++    absolutetime_to_nanoseconds(mach_absolute_time(), &ns);
++    return ns/1000;
++}
++
++/*
++ * May the DSI controller's registers be touched now? The display block powered, the bus clock of its
++ * registers running. With MAY_ENABLE (level 2, and every command) a clock the firmware left off is
++ * turned on, as the display scan does (the same two writes, and only those), and GCC's put back as it
++ * was found when the display block turns out to be powered down after all. Without it (level 1, which
++ * only looks) nothing is written: a clock that is off is an answer, and no register behind it is read.
++ * Every command looks again: whoever else might take the clock away.
++ */
++static bool
++dsi_reachable(bool may_enable)
++{
++	uint32_t clock, found;
++
++	if (gcc == 0 || dispcc == 0 || dsi == 0) {
++		return false;
++	}
++	found = rd(gcc + profile.gcc_disp_ahb_cbcr);
++	if (!(found & CBCR_ENABLE)) {
++		if (!may_enable) {
++			return false;
++		}
++		wr(gcc + profile.gcc_disp_ahb_cbcr, found | CBCR_ENABLE);
++		delay(10000);
++		if (!(rd(gcc + profile.gcc_disp_ahb_cbcr) & CBCR_ENABLE)) {
++			wr(gcc + profile.gcc_disp_ahb_cbcr, found);
++			return false;
++		}
++	}
++	/* (read through the clock just made sure of: the display clock controller's registers need it) */
++	if (!(rd(dispcc + profile.dispcc_core_gdscr) & GDSC_POWER_ON)) {
++		if (!(found & CBCR_ENABLE)) {
++			wr(gcc + profile.gcc_disp_ahb_cbcr, found);
++		}
++		return false;
++	}
++	clock = rd(dispcc + profile.dispcc_ahb_cbcr);
++	if (clock & CBCR_OFF) {
++		if (!may_enable) {
++			return false;
++		}
++		wr(dispcc + profile.dispcc_ahb_cbcr, clock | CBCR_ENABLE);
++		delay(10000);
++		if (rd(dispcc + profile.dispcc_ahb_cbcr) & CBCR_OFF) {
++			/* (both back as found: this one while GCC's still lets its register be written) */
++			wr(dispcc + profile.dispcc_ahb_cbcr, clock);
++			if (!(found & CBCR_ENABLE)) {
++				wr(gcc + profile.gcc_disp_ahb_cbcr, found);
++			}
++			return false;
++		}
++	}
++	return true;
++}
++
++static bool
++dcs_start(void)
++{
++	uint32_t version, control;
++
++	gcc = ml_io_map(profile.gcc, 0x80000);
++	dispcc = ml_io_map(profile.dispcc, 0x4000);
++	dsi = ml_io_map(profile.dsi, DSI_SIZE);
++	if (!dsi_reachable(mode >= 2)) {
++		say("backlight: dcs: the display block is off or its registers have no clock%s: nothing done\n",
++		    mode >= 2 ? "" : " (backlight=1 turns none on)");
++		return false;
++	}
++	version = rd(dsi + DSI_HW_VERSION);
++	control = rd(dsi + DSI_CTRL);
++	say("backlight: dcs: DSI controller at %#x: version %u.%u (%#x), ctrl %#x (%s%s%s), status %#x, dma ctrl %#x, int %#x\n",
++	    profile.dsi, version >> 28, version >> 16 & 0xfff, version, control, control & DSI_CTRL_ENABLE ? "on" : "OFF",
++	    control & DSI_CTRL_VIDEO_MODE ? ", video" : "", control & DSI_CTRL_CMD_MODE ? ", command" : "", rd(dsi + DSI_STATUS),
++	    rd(dsi + DSI_COMMAND_MODE_DMA_CTRL), rd(dsi + DSI_INT_CTRL));
++	if (version >> 28 != 2 || (version >> 16 & 0xfff) < 2) {
++		say("backlight: dcs: not a DSI controller of 2.2 or later (no command FIFO): nothing done\n");
++		return false;
++	}
++	if (!(control & DSI_CTRL_ENABLE)) {
++		say("backlight: dcs: the controller is off (the firmware did not leave the panel lit through it): nothing done\n");
++		return false;
++	}
++	if (((control & DSI_CTRL_VIDEO_MODE) != 0) != profile.video_mode) {
++		say("backlight: dcs: the controller runs a %s-mode panel, the profile says %s mode: going by the controller\n",
++		    control & DSI_CTRL_VIDEO_MODE ? "video" : "command", profile.video_mode ? "video" : "command");
++		profile.video_mode = (control & DSI_CTRL_VIDEO_MODE) != 0;
++	}
++	return true;
++}
++
++/* commands not sent in time, one after another, that stop the backend for the run */
++#define DCS_UNSENT_MAX                  3
++
++/* wait until `bit` of INT_CTRL is set, at most `us` microseconds */
++static bool
++int_wait(uint32_t bit, uint64_t us)
++{
++	uint64_t until = now_us() + us;
++
++	while (!(rd(dsi + DSI_INT_CTRL) & bit)) {
++		if (now_us() > until) {
++			return false;
++		}
++		delay(20);
++	}
++	return true;
++}
++
++static void
++int_clear(uint32_t bits)
++{
++	wr(dsi + DSI_INT_CTRL, (rd(dsi + DSI_INT_CTRL) & ~INT_STATUS_BITS) | bits);
++}
++
++/*
++ * The DMA control and command mode as the firmware left them, taken once: a send cut off half way (the other cores stopped
++ * at the run's end while this one was in dcs_send()) leaves them changed, and the next send -- the run's end's own -- is not
++ * to take that for what was found and put it back so.
++ */
++static bool found_known, found_cmd_mode;
++static uint32_t found_dma_control;
++
++static bool
++dcs_send(uint32_t raw)
++{
++	uint32_t words[4], length = 0, control, dma_control;
++	unsigned n = bl_dcs_brightness_words(raw, profile.bytes, profile.little_endian, 0, words, &length);
++	bool sent, error;
++	uint64_t began = now_us();
++
++	/* (`broken' is the caller's to look at: the run's end tries once more even so) */
++	if (n == 0 || !dsi_reachable(true)) {
++		return false;
++	}
++	control = rd(dsi + DSI_CTRL);
++	if (!(control & DSI_CTRL_ENABLE)) {
++		say("backlight: dcs: the controller has been switched off: no more commands this run\n");
++		broken = true;
++		return false;
++	}
++	if (profile.video_mode) {
++		/* between two frames: the end of one, then the command in the blanking after it */
++		int_clear(INT_VIDEO_DONE);
++		(void)int_wait(INT_VIDEO_DONE, 40000);
++	} else {
++		/* not while a frame is on its way to a command-mode panel (about half of every frame) */
++		uint64_t until = now_us() + 20000;
++
++		while ((rd(dsi + DSI_STATUS) & DSI_STATUS_CMD_MDP_BUSY) && now_us() < until) {
++			delay(50);
++		}
++	}
++	if (!found_known) {
++		found_dma_control = rd(dsi + DSI_COMMAND_MODE_DMA_CTRL);
++		found_cmd_mode = (control & DSI_CTRL_CMD_MODE) != 0;
++		found_known = true;
++	}
++	if (!found_cmd_mode) {
++		wr(dsi + DSI_CTRL, control | DSI_CTRL_CMD_MODE);       /* (Linux's driver does the same for a video panel) */
++	}
++	/*
++	 * The error bit too: it stays set until it is cleared, and one the firmware left (or a command of
++	 * long ago) would otherwise be taken for this command's.
++	 */
++	int_clear(INT_CMD_DMA_DONE | INT_ERROR);
++	/* (an empty FIFO to begin with: a send cut off half way may have left words of its own in it) */
++	wr(dsi + DSI_TEST_PATTERN_GEN_CTRL, 0);
++	wr(dsi + DSI_TPG_DMA_FIFO_RESET, 1);
++	delay(1);
++	wr(dsi + DSI_TPG_DMA_FIFO_RESET, 0);
++	/* the command into the FIFO, then the length, embedded mode, high speed, this controller alone, and go */
++	wr(dsi + DSI_TEST_PATTERN_GEN_CTRL, TPG_CMD_DMA_FIFO);
++	for (unsigned i = 0; i < n; i++) {
++		wr(dsi + DSI_TEST_PATTERN_GEN_CMD_DMA_INIT_VAL, words[i]);
++	}
++	dma_control = found_dma_control;
++	wr(dsi + DSI_COMMAND_MODE_DMA_CTRL, (dma_control & ~(DMA_CTRL_BROADCAST | DMA_CTRL_LOW_POWER)) | DMA_CTRL_EMBEDDED);
++	wr(dsi + DSI_DMA_CMD_LENGTH, length);
++	wr(dsi + DSI_CMD_MODE_DMA_SW_TRIGGER, 1);
++	sent = int_wait(INT_CMD_DMA_DONE, 20000);
++	/* the FIFO emptied and the pattern generator off, as after every command of Linux's */
++	wr(dsi + DSI_TEST_PATTERN_GEN_CTRL, 0);
++	wr(dsi + DSI_TPG_DMA_FIFO_RESET, 1);
++	delay(1);
++	wr(dsi + DSI_TPG_DMA_FIFO_RESET, 0);
++	wr(dsi + DSI_COMMAND_MODE_DMA_CTRL, dma_control);
++	if (!found_cmd_mode) {
++		wr(dsi + DSI_CTRL, rd(dsi + DSI_CTRL) & ~DSI_CTRL_CMD_MODE);
++	}
++	int_clear(INT_CMD_DMA_DONE);
++	if (!sent) {
++		/* (one may be lost to a moment's trouble; more in a row and the controller is not listening) */
++		broken = broken || ++unsent >= DCS_UNSENT_MAX;
++		say("backlight: dcs: brightness %u NOT SENT in 20 ms (int %#x, status %#x)%s\n", raw, rd(dsi + DSI_INT_CTRL),
++		    rd(dsi + DSI_STATUS), broken ? ": no more commands this run" : "");
++		return false;
++	}
++	unsent = 0;
++	/* said once, not again for every command after it while the controller keeps saying it */
++	error = (rd(dsi + DSI_INT_CTRL) & INT_ERROR) != 0;
++	if (error && !error_said) {
++		say("backlight: dcs: the controller reports an error after brightness %u (int %#x)\n", raw, rd(dsi + DSI_INT_CTRL));
++	}
++	error_said = error;
++	(void)began;
++	return true;
++}
++
++/* ---- the light, followed ------------------------------------------------------------------------- */
++
++/* the light at `level': false when the panel could not be told (then it is to be tried again) */
++static bool
++apply(uint32_t level)
++{
++	shown_level = level;
++	switch (profile.backend) {
++	case BL_DCS: {
++		uint32_t raw = bl_level_to_raw(level, profile.raw_min, profile.raw_max);
++
++		if (raw == shown_raw) {
++			break;
++		}
++		if (broken || !dcs_send(raw)) {
++			return false;
++		}
++		shown_raw = raw;
++		break;
++	}
++	case BL_SOFT: {
++		uint32_t dim = bl_level_to_dim(level, soft_floor);
++
++		if (dim != soft_dim) {
++			soft_dim = dim;
++			if (soft_redraw != NULL) {
++				soft_redraw();
++			}
++		}
++		break;
++	}
++	default:
++		break;
++	}
++	return true;
++}
++
++/*
++ * The display off: the panel dark (a DSI panel at brightness 0: black, and back at once; the software light:
++ * every pixel black). Not the panel's display-off command, which would need its power-on sequence again.
++ * False, as apply()'s, when the panel could not be told.
++ */
++static bool
++apply_dark(void)
++{
++	shown_level = 0;
++	switch (profile.backend) {
++	case BL_DCS:
++		if (shown_raw == 0) {
++			break;
++		}
++		if (broken || !dcs_send(0)) {
++			return false;
++		}
++		shown_raw = 0;
++		break;
++	case BL_SOFT:
++		if (soft_dim != 0) {
++			soft_dim = 0;
++			if (soft_redraw != NULL) {
++				soft_redraw();
++			}
++		}
++		break;
++	default:
++		break;
++	}
++	return true;
++}
++
++/* dimmed (the idle timer's first step, or Darwin's dimmed display mode): at most this */
++#define BL_DIMMED_MAX   150
++
++#define TICK_MS         50
++
++static void
++bl_thread(__unused void *argument, __unused wait_result_t result)
++{
++	uint32_t now = user_level << 10;        /* in 1024ths of a level */
++	uint32_t reference_mlx = ambient_mlx, target = automatic ? bl_auto_target(ambient_mlx, auto_offset) : user_level;
++	bool dark = false;
++	bool behind = !apply(user_level);       /* the panel not told what `now' is: to be tried again */
++
++	for (;;) {
++		/*
++		 * What the sysctls and the other drivers set, each read once a turn: one that changes in the
++		 * middle of a turn is not seen as two different things in it (the change pokes the thread,
++		 * and the next turn sees it).
++		 */
++		uint32_t seen = pokes, on = power, cap = thermal_cap, lux = ambient_mlx, goal, want;
++		bool by_hand = automatic == 0;
++
++		want = by_hand ? user_level : bl_auto_target(lux, auto_offset);
++		if (on == 0) {
++			/* dark once the panel was told; until then tried again every tick (no use once broken) */
++			if (!dark) {
++				dark = apply_dark();
++			}
++			behind = true;                  /* lit again at once, where it was, when it is switched on */
++			if (dark || broken) {
++				assert_wait(&poke, THREAD_UNINT);
++			} else {
++				assert_wait_timeout(&poke, THREAD_UNINT, TICK_MS, NSEC_PER_MSEC);
++			}
++			if (pokes != seen) {
++				clear_wait(current_thread(), THREAD_AWAKENED);  /* (as at the loop's end: poked since `power' was read) */
++				continue;
++			}
++			thread_block(THREAD_CONTINUE_NULL);
++			continue;
++		}
++		dark = false;
++
++		if (by_hand) {
++			target = want;
++		} else if (bl_lux_moved(lux, reference_mlx) || (want > target ? want - target : target - want) > 20) {
++			/* a real change of the light (not a flicker), or the user's own move of the curve */
++			reference_mlx = lux;
++			target = want;
++		}
++		goal = on == 2 && target > BL_DIMMED_MAX ? BL_DIMMED_MAX : target;
++		goal = goal > cap ? cap : goal;
++		if (now != goal << 10) {
++			/* by hand: there in a fifth of a second; automatic: bl_step()'s pace */
++			now = by_hand ? (now < goal << 10 ? now + ((goal << 10) - now + 3) / 4 :
++			    now - (now - (goal << 10) + 3) / 4) : bl_step(now, goal << 10);
++			behind = true;
++		}
++		if (behind) {
++			behind = !apply((now + 512) >> 10);
++		}
++		/* asleep until poked only with nothing more to do: a send that failed is tried again at the next tick */
++		if (now == goal << 10 && by_hand && (!behind || broken)) {
++			assert_wait(&poke, THREAD_UNINT);
++		} else {
++			assert_wait_timeout(&poke, THREAD_UNINT, TICK_MS, NSEC_PER_MSEC);
++		}
++		/*
++		 * A poke that came after this turn read what it acted on and before the wait above was
++		 * declared has woken nobody: without this look the thread would sleep on what it no longer
++		 * knows to be true -- for good, where it waits without a time.
++		 */
++		if (pokes != seen) {
++			clear_wait(current_thread(), THREAD_AWAKENED);
++			continue;
++		}
++		thread_block(THREAD_CONTINUE_NULL);
++	}
++}
++
++/* ---- for other parts of the kernel -------------------------------------------------------------- */
++
++/* the display driver: is the light made in software (then it keeps a copy of the frame to darken) */
++bool
++hakios_backlight_soft(void)
++{
++	bl_choose();
++	return profile.backend == BL_SOFT;
++}
++
++/* ... how much of a pixel to keep (256: all), and whom to tell when that changes */
++uint32_t
++hakios_backlight_dim(void)
++{
++	return soft_dim;
++}
++
++void
++hakios_backlight_set_redraw(void (*redraw)(void))
++{
++	soft_redraw = redraw;
++}
++
++/* the thermal limiter (bsd/dev/board/thermal.c): the most the panel may show, 0 to 1000 */
++void
++hakios_backlight_set_cap(uint32_t level)
++{
++	level = level > BL_LEVEL_MAX ? BL_LEVEL_MAX : level;
++	if (level != thermal_cap) {
++		thermal_cap = level;
++		bl_poke();
++	}
++}
++
++/* a light sensor's reading */
++void
++hakios_als_report(uint32_t millilux, const char *source)
++{
++	ambient_mlx = millilux;
++	ambient_source = source;
++	if (automatic) {
++		bl_poke();
++	}
++}
++
++/* ---- sysctl hw.backlight ------------------------------------------------------------------------ */
++
++SYSCTL_NODE(_hw, OID_AUTO, backlight, CTLFLAG_RW | CTLFLAG_LOCKED, 0, "the panel's light");
++
++static int
++sysctl_level SYSCTL_HANDLER_ARGS
++{
++#pragma unused(oidp, arg2)
++	uint32_t value = *(volatile uint32_t *)arg1;
++	int changed = 0;
++	int error = sysctl_io_number(req, value, sizeof(value), &value, &changed);
++
++	if (error != 0 || !changed) {
++		return error;
++	}
++	if (arg1 == &user_level) {
++		value = value > BL_LEVEL_MAX ? BL_LEVEL_MAX : value;
++		user_level = value;
++		if (automatic) {
++			/* by hand while automatic: the curve moves by the difference */
++			auto_offset = (int32_t)value - (int32_t)bl_auto_level(ambient_mlx);
++		}
++	} else if (arg1 == &automatic) {
++		value = value != 0;
++		if (value != automatic) {
++			auto_offset = 0;
++		}
++		automatic = value;
++	} else if (arg1 == &power) {
++		power = value > 2 ? 1 : value;
++	} else if (arg1 == &ambient_mlx) {
++		ambient_mlx = value;
++		ambient_source = "virtual";
++	}
++	bl_poke();
++	return 0;
++}
++
++SYSCTL_PROC(_hw_backlight, OID_AUTO, level, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
++    __DEVOLATILE(void *, &user_level), 0, sysctl_level, "IU", "the slider, 0 to 1000");
++SYSCTL_PROC(_hw_backlight, OID_AUTO, auto, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
++    __DEVOLATILE(void *, &automatic), 0, sysctl_level, "IU", "automatic brightness");
++SYSCTL_PROC(_hw_backlight, OID_AUTO, power, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
++    __DEVOLATILE(void *, &power), 0, sysctl_level, "IU", "the display: 0 off, 1 on, 2 dimmed");
++SYSCTL_PROC(_hw_backlight, OID_AUTO, lux, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
++    __DEVOLATILE(void *, &ambient_mlx), 0, sysctl_level, "IU", "ambient light, thousandths of a lux");
++SYSCTL_UINT(_hw_backlight, OID_AUTO, shown, CTLFLAG_RD | CTLFLAG_LOCKED, __DEVOLATILE(uint32_t *, &shown_level), 0,
++    "on the panel now, 0 to 1000");
++SYSCTL_UINT(_hw_backlight, OID_AUTO, raw, CTLFLAG_RD | CTLFLAG_LOCKED, __DEVOLATILE(uint32_t *, &shown_raw), 0,
++    "the panel's number");
++SYSCTL_UINT(_hw_backlight, OID_AUTO, cap, CTLFLAG_RD | CTLFLAG_LOCKED, __DEVOLATILE(uint32_t *, &thermal_cap), 0,
++    "the most the panel may show while the phone is hot");
++SYSCTL_INT(_hw_backlight, OID_AUTO, offset, CTLFLAG_RD | CTLFLAG_LOCKED, __DEVOLATILE(int32_t *, &auto_offset), 0,
++    "the user's move of the automatic curve");
++
++static int
++sysctl_names SYSCTL_HANDLER_ARGS
++{
++#pragma unused(oidp, arg1, arg2)
++	const char *name = arg2 == 0 ? bl_backend_names[profile.backend] : ambient_source;
++
++	return SYSCTL_OUT(req, name, strlen(name) + 1);
++}
++
++SYSCTL_PROC(_hw_backlight, OID_AUTO, backend, CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED, NULL, 0, sysctl_names, "A",
++    "dcs, soft or none");
++SYSCTL_PROC(_hw_backlight, OID_AUTO, als, CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED, NULL, 1, sysctl_names, "A",
++    "where the light readings come from");
++
++/* ---- start and end ------------------------------------------------------------------------------- */
++
++void
++hakios_backlight_init(void)
++{
++	thread_t thread;
++	uint32_t value;
++
++	bl_choose();
++	if (PE_parse_boot_argn("bl_level", &value, sizeof(value))) {
++		user_level = value > BL_LEVEL_MAX ? BL_LEVEL_MAX : value;
++	}
++	if (PE_parse_boot_argn("bl_auto", &value, sizeof(value))) {
++		automatic = value != 0;
++	}
++	if (PE_parse_boot_argn("bl_floor", &value, sizeof(value))) {
++		soft_floor = value > 256 ? 256 : value;
++	}
++	say("backlight: board %s, backend %s%s, level %u%s\n", profile.board, bl_backend_names[profile.backend],
++	    mode == 1 ? " (backlight=1: looking only)" : "", user_level, automatic ? ", automatic" : "");
++	if (profile.backend == BL_DCS) {
++		if (!dcs_start() || mode < 2) {
++			profile.backend = BL_NONE;
++			return;
++		}
++		say("backlight: dcs: the panel's brightness is ours: %u to %u, %u byte%s%s, %s mode\n", profile.raw_min,
++		    profile.raw_max, profile.bytes, profile.bytes == 1 ? "" : "s", profile.bytes == 2 ?
++		    (profile.little_endian ? " LSB first" : " MSB first") : "", profile.video_mode ? "video" : "command");
++	}
++	if (profile.backend == BL_NONE) {
++		return;
++	}
++	if (kernel_thread_start(bl_thread, NULL, &thread) == KERN_SUCCESS) {
++		thread_set_thread_name(thread, "backlight");
++		thread_deallocate(thread);
++	}
++}
++
++/*
++ * At the run's end (and on a panic's way out): the panel left lit for the loader and whatever comes next (also when it was dark).
++ * Tried also when the backend stopped for the run: a dark panel is worse than one more command the controller may not
++ * send, and a send has its own limits of time.
++ */
++void
++hakios_backlight_quiesce(void)
++{
++	if (profile.backend != BL_DCS || profile.raw_restore == 0) {
++		return;
++	}
++	if (dcs_send(profile.raw_restore)) {
++		say("backlight: at the run's end: the panel back at %u\n", profile.raw_restore);
++	}
++}
+diff --git a/drivers/storage/hakios.ufs.c b/drivers/storage/hakios.ufs.c
+index c4b6686..5bce75a 100644
+--- a/drivers/storage/hakios.ufs.c
++++ b/drivers/storage/hakios.ufs.c
+@@ -87,7 +87,7 @@ extern void FlushPoC_DcacheRegion(vm_offset_t va, size_t length);   /* osfmk/arm
+  * begins and its exact size are the phone's (tools/userdata-carve.py puts it after userdata, whatever
+  * that is): at least the layout's 20 GiB.
+  */
+-#define UFS_WRITE_FIRST    2042368ULL                  /* darwin's blocks of 4096 */
++#define UFS_WRITE_FIRST    2173440ULL                  /* darwin's blocks of 4096 */
+ #define UFS_DARWIN_MIN     5242875ULL                  /* the first phone's darwin, in blocks of 4096 */
+ 
+ struct loader_block_part {
+diff --git a/hakios-metal/include/hakios-metal/a6xx.hpp b/hakios-metal/include/hakios-metal/a6xx.hpp
+index b01af4c..a239495 100644
+--- a/hakios-metal/include/hakios-metal/a6xx.hpp
++++ b/hakios-metal/include/hakios-metal/a6xx.hpp
+@@ -3975,7 +3975,7 @@ constexpr uint32_t regVfdDestCntlInstr(uint32_t i) { return REG_A6XX_VFD_DEST_CN
+ // by 2^23 (exact: a float has 24 significant bits). A finite value round-trips exactly (tests/a6xx_test.cpp holds it
+ // to memcpy); NaN gives the quiet NaN, an infinity 0x7f800000 with its sign.
+ constexpr uint32_t fui(float f) {
+-    uint32_t sign = __builtin_signbit(f) ? 0x80000000u : 0u;
++    const uint32_t sign = __builtin_bit_cast(uint32_t, f) & 0x80000000u;
+     if (f != f) {
+         return 0x7fc00000u;
+     }
+diff --git a/userland/build.sh b/userland/build.sh
+index c604123..dcb920a 100755
+--- a/userland/build.sh
++++ b/userland/build.sh
+@@ -300,7 +300,7 @@ if [ -d $DARWIN/rootfs/usr/lib ]; then
+ 			# M2V=1: with UniXNU's Metal on Vulkan inside, the device boot-arg metal_m2v=1 gives the window server
+ 			M2V_OBJS=
+ 			if [ -n "${M2V:-}" ] && [ -f ../xnu-deps/build/m2v/out/frontend.o ]; then
+-				M2V_OBJS="../xnu-deps/build/m2v/out/frontend.o ../xnu-deps/build/m2v/out/libadreno_metal_bridge.a -framework CoreFoundation -lc++ -Wl,-dead_strip"
++				M2V_OBJS="-DHAKIOS_METAL_M2V ../xnu-deps/build/m2v/out/frontend.o ../xnu-deps/build/m2v/out/libadreno_metal_bridge.a -framework CoreFoundation -lc++ -Wl,-dead_strip"
+ 				echo "build.sh: with UniXNU's Metal on Vulkan (metal_m2v=1)"
+ 			fi
+ 			$DYN -bundle -framework Foundation -framework IOKit -framework IOSurface -framework Metal -lobjc \
+diff --git a/userland/src/HakiosMetalCA.m b/userland/src/HakiosMetalCA.m
+index c6a7ff1..d83f993 100644
+--- a/userland/src/HakiosMetalCA.m
++++ b/userland/src/HakiosMetalCA.m
+@@ -1199,7 +1199,9 @@ HM_REFUSES_OUT_LOUD
+  * base's _device and _label, which its designated initialiser fills from the descriptor. */
+ @interface HakiosMetalRenderPipelineState : _MTLRenderPipelineState {
+ 	HakiosMetalDevice *_hakiosDevice;
+-	hakios_metal_program *_program;
++	hakios_metal_buffer *_rwOptional;  /* zero UBO for the omitted CA binding */
++    BOOL _rwCpf;
++    hakios_metal_program *_program;
+ 	uint64_t _hakiosUniqueIdentifier;   /* the base's uniqueIdentifier is a nil-stub; see the sampler */
+ 	/* an uber shader's specialisations (hakiosProgramFor:): its fragment bitcode and constants, the constant buffer
+ 	 * whose bytes choose its path, and the programs compiled for each content seen (NSNull while one compiles) */
+@@ -1212,6 +1214,7 @@ HM_REFUSES_OUT_LOUD
+ }
+ - (instancetype)initWithHakiosDevice:(HakiosMetalDevice *)device program:(hakios_metal_program *)program
+ 			  descriptor:(MTLRenderPipelineDescriptor *)descriptor;
++- (hakios_metal_buffer *)rwOptional;
+ - (hakios_metal_program *)hakiosProgram;
+ - (void)hakiosKeepFragment:(NSData *)air constants:(const hakios_metal_constant *)constants count:(unsigned)count;
+ - (hakios_metal_program *)hakiosProgramFor:(hakios_metal_buffer *const *)buffers offsets:(const uint64_t *)offsets count:(unsigned)count;
+@@ -1534,7 +1537,23 @@ hm_ca_nearest(NSString *frag)
+ 	NSString *best = nil;
+ 	NSInteger bestCost = NSIntegerMax;
+ 
+-	if (![frag hasPrefix:prefix]) {
++	// 20F66 CA cold-launch and switcher pictures. The samples are
++    // already RGBA8/BGRA8. The heuristic colour variants produced solid
++    // red/blue frames here; keep the matching 2D vertex and sampler pair.
++    if ([frag isEqualToString:@"com.apple.coreanimation.frag.TimgA2Xhf_IxrgN3Oc3c4nlXq"] ||
++        [frag isEqualToString:@"com.apple.coreanimation.frag.TcimA2Xhf_IxrgN3Oc3c4nlXq"]) {
++        NSString *base = [frag substringToIndex:[frag rangeOfString:@"_Ixrg"].location];
++        for (NSString *suffix in @[@"_Isrc"]) {
++            NSString *alt = [base stringByAppendingString:suffix];
++            NSString *vert = hm_ca_frag_vert[alt];
++            if (vert && hm_ca_variants[alt] && hm_ca_variants[vert] &&
++                [vert hasSuffix:@".VfxU100Xh"]) {
++                hm_print("RW166 sample %s as %s\n", [frag UTF8String], [alt UTF8String]);
++                return alt;
++            }
++        }
++    }
++    if (![frag hasPrefix:prefix]) {
+ 		return nil;
+ 	}
+ 	static dispatch_once_t once;
+@@ -1556,7 +1575,8 @@ hm_ca_nearest(NSString *frag)
+ 		return nil;
+ 	}
+ 	for (NSString *candidate in hm_ca_frag_vert) {
+-		if (![candidate hasPrefix:prefix] || hm_ca_variants[candidate] == nil) {
++		NSString *vertex = hm_ca_frag_vert[candidate];
++		if (![candidate hasPrefix:prefix] || hm_ca_variants[candidate] == nil || hm_ca_variants[vertex] == nil) {
+ 			continue;
+ 		}
+ 		NSString *have = [candidate substringFromIndex:[prefix length]];
+@@ -1594,8 +1614,12 @@ hm_ca_nearest(NSString *frag)
+ 	@synchronized (told) {
+ 		if (told[frag] == nil) {
+ 			told[frag] = @YES;
+-			hm_print("CoreAnimation's %s is not in the library: %s stands in for it\n", [want UTF8String],
+-				 best != nil ? [[best substringFromIndex:[prefix length]] UTF8String] : "nothing of the same kind");
++			if (best != nil) {
++				hm_print("CoreAnimation's %s uses the paired variants %s + %s\n", [want UTF8String],
++					 [hm_ca_frag_vert[best] UTF8String], [best UTF8String]);
++			} else {
++				hm_print("CoreAnimation's %s is not in the library: no matching shader pair\n", [want UTF8String]);
++			}
+ 		}
+ 	}
+ 	return best;
+@@ -1653,9 +1677,8 @@ hm_bitcode_for(id function, NSString *pipeline, BOOL vertex)
+ 	if ([function respondsToSelector:@selector(label)]) {
+ 		label = [function label];
+ 	}
+-	if (label != nil && (variant = hm_ca_variants[label]) != nil) {
+-		chosen = label;
+-	} else if (pipeline != nil && hm_ca_pipelines[pipeline] != nil) {
++	/* Resolve a draw pipeline as a pair before considering either function's own label. */
++	if (pipeline != nil && hm_ca_pipelines[pipeline] != nil) {
+ 		NSArray *pair = hm_ca_pipelines[pipeline];
+ 
+ 		chosen = vertex ? pair[0] : ([pair count] > 1 ? pair[1] : nil);
+@@ -1671,12 +1694,18 @@ hm_bitcode_for(id function, NSString *pipeline, BOOL vertex)
+ 		NSString *frag = under.location != NSNotFound ?
+ 			[@"com.apple.coreanimation.frag." stringByAppendingString:[spec substringFromIndex:NSMaxRange(under)]] : nil;
+ 
+-		if (frag != nil && hm_ca_variants[frag] == nil) {
+-			frag = hm_ca_nearest(frag);
++		if (frag != nil) {
++			NSString *vert = hm_ca_frag_vert[frag];
++			if (hm_ca_variants[frag] == nil || vert == nil || hm_ca_variants[vert] == nil) {
++				frag = hm_ca_nearest(frag);
++			}
+ 		}
+ 		chosen = frag == nil ? nil : (vertex ? hm_ca_frag_vert[frag] : frag);
+ 		variant = chosen != nil ? hm_ca_variants[chosen] : nil;
+ 	}
++	if (variant == nil && label != nil && (variant = hm_ca_variants[label]) != nil) {
++		chosen = label;
++	}
+ 	if (variant == nil || said++ < 40) {
+ 		hm_print("CoreAnimation's %s (label %s, pipeline %s): %s%s\n", [name UTF8String], label ? [label UTF8String] : "none",
+ 			 pipeline ? [pipeline UTF8String] : "none", variant ? "the variant " : "no variant: its own module",
+@@ -1685,6 +1714,7 @@ hm_bitcode_for(id function, NSString *pipeline, BOOL vertex)
+ 	return variant != nil ? variant : own;
+ }
+ 
++#if defined(HAKIOS_METAL_M2V)
+ /* The same choice for UniXNU's Metal on Vulkan (metal_m2v=1), whose functions are its own objects: by the function's name,
+  * its label and the pipeline's (native_bridge_metal_variant_hook, NativeBridgeMetalFrontend.mm: variantFunction()). */
+ static const void *
+@@ -1728,6 +1758,7 @@ hm_m2v_variant(const char *name, const char *label, const char *pipeline, int ve
+ 	*length = [variant length];
+ 	return [variant bytes];         /* (the dictionary keeps it for good) */
+ }
++#endif
+ 
+ static void
+ hm_dump_function(const char *label, id function, const char *key, const hakios_metal_constant *constants, unsigned count)
+@@ -2092,6 +2123,7 @@ ca_prof_start(void)
+ 	});
+ }
+ 
++#if defined(HAKIOS_METAL_M2V)
+ /* UniXNU's Metal on Vulkan (NativeBridgeMetalFrontend.h), there when the bundle is linked with it (M2V=1) */
+ extern id native_bridge_metal_open(const char *loader, const char *cache, uint64_t registryID,
+ 				   void (*missing)(const char *, const char *)) __attribute__((weak_import));
+@@ -2117,6 +2149,7 @@ hm_boot_arg_set(const char *what)
+ 
+ 	return sysctlbyname("kern.bootargs", args, &size, NULL, 0) == 0 && strstr(args, what) != NULL;
+ }
++#endif
+ 
+ - (instancetype)initWithAcceleratorPort:(io_service_t)port
+ {
+@@ -2137,6 +2170,7 @@ hm_boot_arg_set(const char *what)
+ 			return nil;     /* (not released: before -init, _MTLDevice's -dealloc reads what -init never set) */
+ 		}
+ 	}
++#if defined(HAKIOS_METAL_M2V)
+ 	/* (hakios) metal_m2v=1: the device is UniXNU's Metal on Vulkan instead (AdrenoMetal's frontend over metal2vulkan
+ 	 * over Turnip, tools/mk-m2v.sh; linked in by userland/build.sh M2V=1): its own objects, from the device down */
+ 	if (native_bridge_metal_open != NULL && hm_boot_arg_set("metal_m2v=1")) {
+@@ -2292,6 +2326,7 @@ hm_boot_arg_set(const char *what)
+ 		native_bridge_metal_first_problem(problem, sizeof(problem));
+ 		hm_print("no metal2vulkan device (%s): hakios-metal's instead\n", problem);
+ 	}
++#endif
+ 	hm_library_stand_ins();
+ 	ca_prof_start();
+ 	/* (hakios) the window server's compiled stages kept on disk (hakios-metal: compileStage's cache), so that a
+@@ -3496,7 +3531,8 @@ hm_compress_ok(void)
+ 
+ 		off = sysctlbyname("kern.bootargs", args, &size, NULL, 0) == 0 && strstr(args, "metal_noubwc") != NULL;
+ 	}
+-	return !off;
++	if(off) HM_ONCE("RW166: linear CA uploads (UBWC disabled)\n");
++    return !off;
+ }
+ 
+ static BOOL
+@@ -5348,6 +5384,14 @@ hm_read_render_pass(MTLRenderPassDescriptor *d, struct hakios_metal_render_pass
+ 			m->slice = (unsigned)([t textureType] == MTLTextureType3D ? [c depthPlane] : [c slice]);
+ 			m->load_action = (unsigned)[c loadAction];
+ 			m->store_action = store;
++			// A discarded offscreen target can become a partially covered CA snapshot.
++			if (m->load_action == (unsigned)MTLLoadActionDontCare) {
++			    m->load_action = (unsigned)MTLLoadActionClear;
++			    cc = (MTLClearColor){0, 0, 0, 0};
++			    static unsigned noted;
++			    if (!__atomic_exchange_n(&noted, 1, __ATOMIC_RELAXED))
++			        hm_print("redwood: transparent first use (m)\n");
++			}
+ 			m->clear_color[0] = cc.red;
+ 			m->clear_color[1] = cc.green;
+ 			m->clear_color[2] = cc.blue;
+@@ -5452,6 +5496,14 @@ hm_read_render_pass(MTLRenderPassDescriptor *d, struct hakios_metal_render_pass
+ 	}
+ 	/* (pass->store_action is hm_store_of's, read above with the resolve) */
+ 	clear = [c0 clearColor];
++	// A discarded offscreen target can become a partially covered CA snapshot.
++	if (pass->load_action == (unsigned)MTLLoadActionDontCare) {
++	    pass->load_action = (unsigned)MTLLoadActionClear;
++	    clear = (MTLClearColor){0, 0, 0, 0};
++	    static unsigned noted;
++	    if (!__atomic_exchange_n(&noted, 1, __ATOMIC_RELAXED))
++	        hm_print("redwood: transparent first use (pass)\n");
++	}
+ 	pass->clear_color[0] = clear.red;
+ 	pass->clear_color[1] = clear.green;
+ 	pass->clear_color[2] = clear.blue;
+@@ -7367,16 +7419,39 @@ HM_REFUSES_OUT_LOUD
+ 		return nil;
+ 	}
+ 	_hakiosDevice = [device retain];
+-	_program = program;
++	const char *rwName=hakios_metal_program_name(program);
++    if (strstr(rwName,"+fixed_frag_lph_cpf") || strstr(rwName,"+fixed_frag_lph_cph")) {
++        for (unsigned i=0;i<hakios_metal_program_resource_count(program,1);i++) {
++            unsigned kind,index,length;
++            if (!hakios_metal_program_resource(program,1,i,&kind,&index,&length) &&
++                kind==HAKIOS_METAL_RESOURCE_CONSTANT_BUFFER && index==2 && length<=16384) _rwCpf=YES;
++        }
++    }
++    _program = program;
+ 	_hakiosUniqueIdentifier = hm_next_resource_id();
+ 	return self;
+ }
+ 
++// Reflection for CA's precompiled CPF shader can retain UBO 2 even on a
++// draw with only two fragment buffers. Never substitute for an application binding.
++- (hakios_metal_buffer *)rwOptional
++{
++    if (!_rwCpf) return NULL;
++    @synchronized (self) {
++        if (_rwOptional == NULL) {
++            _rwOptional = hakios_metal_buffer_new([_hakiosDevice hakiosDevice], 16384);
++            if (_rwOptional) hm_print("RW166: CA missing slot 2; explicit zero UBO for %s\n",
++                [[(id<MTLRenderPipelineState>)self label] UTF8String] ?: "-");
++        }
++        return _rwOptional;
++    }
++}
+ - (void)dealloc
+ {
+ 	for (id v in [_specialised objectEnumerator]) {
+ 		if ([v isKindOfClass:[NSValue class]]) hakios_metal_program_free((hakios_metal_program *)[v pointerValue]);
+ 	}
++	if (_rwOptional) hakios_metal_buffer_free(_rwOptional);
+ 	[_specialised release];
+ 	[_fsAir release];
+ 	if (_program != NULL) {
+@@ -8335,9 +8410,22 @@ hm_trace_draw(const void *which, const char *program, const struct hakios_metal_
+ 		vsSamp[i] = _vsSamplers[i] != nil ? [_vsSamplers[i] hakiosSampler] : NULL;
+ 	}
+ 	hakios_metal_cb_set_vertex_textures(cb, vsTex, _vsHighestTexture, vsSamp, _vsHighestSampler);
+-	hakios_metal_program *program = [_pipeline hakiosProgramFor:fs offsets:_fsOffsets count:_fsHighest];
+-
+-	hm_dump_config(hakios_metal_program_name(program), fs, _fsOffsets, _fsHighest);
++	unsigned rwCount = _fsHighest;
++    uint64_t localOffsets[HM_MAX_BUFFERS];
++    const uint64_t *rwOffsets = _fsOffsets;
++    if (rwCount == 2 || (rwCount > 2 && !fs[2])) {
++        hakios_metal_buffer *optional = [_pipeline rwOptional];
++        if (optional) {
++            memcpy(localOffsets, _fsOffsets, sizeof(localOffsets));
++            while (rwCount < 3) fs[rwCount++] = NULL;
++            fs[2] = optional;
++            localOffsets[2] = 0;
++            rwOffsets = localOffsets;
++        }
++    }
++    hakios_metal_program *program = [_pipeline hakiosProgramFor:fs offsets:rwOffsets count:rwCount];
++
++	hm_dump_config(hakios_metal_program_name(program), fs, rwOffsets, rwCount);
+ 	if (hm_trace_draw([_pipeline hakiosProgram], hakios_metal_program_name([_pipeline hakiosProgram]), &_pass, fsTex, _fsHighestTexture, (unsigned)primitive, 0)) {
+ 		return;
+ 	}
+@@ -8368,11 +8456,11 @@ hm_trace_draw(const void *which, const char *program, const struct hakios_metal_
+ 		drawn = hakios_metal_cb_draw_indexed(cb, program, &_pass, _hasViewport ? &_viewport : NULL, _hasScissor ? &_scissor : NULL,
+ 						     (unsigned)primitive, (unsigned)count, (unsigned)indexType, [(HakiosMetalBuffer *)indexBuffer hakiosBuffer],
+ 						     (uint64_t)indexOffset, (unsigned)instances, (int)baseVertex, (unsigned)baseInstance, vs, _vsOffsets, _vsHighest, fs,
+-						     _fsOffsets, _fsHighest, fsTex, _fsHighestTexture, fsSamp, _fsHighestSampler);
++						     rwOffsets, rwCount, fsTex, _fsHighestTexture, fsSamp, _fsHighestSampler);
+ 	} else {
+ 		drawn = hakios_metal_cb_draw3(cb, program, &_pass, _hasViewport ? &_viewport : NULL, _hasScissor ? &_scissor : NULL,
+ 					      (unsigned)primitive, (unsigned)start, (unsigned)count, (unsigned)instances, (unsigned)baseInstance,
+-					      vs, _vsOffsets, _vsHighest, fs, _fsOffsets, _fsHighest, fsTex, _fsHighestTexture, fsSamp, _fsHighestSampler);
++					      vs, _vsOffsets, _vsHighest, fs, rwOffsets, rwCount, fsTex, _fsHighestTexture, fsSamp, _fsHighestSampler);
+ 	}
+ 	if (coreBegan != 0) hm_fps_core(hm_now() - coreBegan);
+ 	if (drawn == 0 && _pass.visibility_mode != 0) {
+diff --git a/userland/src/init.c b/userland/src/init.c
+index 6801ce2..03e7685 100644
+--- a/userland/src/init.c
++++ b/userland/src/init.c
+@@ -192,14 +192,28 @@ flash_root(const char *dev)
+ 	if (!ok) {
+ 		return;
+ 	}
+-	check(synthetic_dir("/flash/redwood"), "a synthetic /redwood on it, for this image");
++	/* Fourth read-only APFS container, beyond Apple's two cryptexes. */
++    if (mount("apfs", "/extras", MNT_RDONLY, (void *)"/dev/ufs_darwin,c=3") != 0) {
++        printf("redwood: extras: %s\n", strerror(errno));
++        check(0, "read-only firmware and bootstrap");
++        return;
++    }
++    check(synthetic_dir("/flash/redwood"), "a synthetic /redwood on it, for this image");
+ 	check(bind_dir(in_image("/LaunchDaemons"), "/flash/System/Library/LaunchDaemons") &&
+ 	    bind_dir(in_image("/empty"), "/flash/System/Library/NanoLaunchDaemons") &&
+ 	    bind_dir(in_image("/empty"), "/flash/System/Library/LaunchAngels") &&
+ 	    bind_dir(in_image("/xpc"), "/flash/System/Library/xpc"), "our launchd jobs, not Darwin's");
+ 	check(bind_dir(in_image("/hal"), "/flash/System/Library/Audio/Plug-Ins/HAL"),
+ 	    "our audio device, not Apple's plug-ins");
+-	if (stat("/fw", &fw_st) == 0) {
++	/* The RAM build has a symlink under Extensions, missing on Apple's
++     * read-only flash root. Publish the same bundle before launchd runs. */
++    if (stat(in_image("/lib/HakiosMetal.bundle/HakiosMetal"), &fw_st) == 0) {
++        const char *mtl="/flash/System/Library/Extensions/HakiosMetal.bundle";
++        check(synthetic_dir(mtl) && bind_dir(in_image("/lib/HakiosMetal.bundle"), mtl) &&
++            stat("/flash/System/Library/Extensions/HakiosMetal.bundle/HakiosMetal", &fw_st) == 0,
++            "Metal plugin in System/Library/Extensions");
++    }
++    if (stat("/fw", &fw_st) == 0) {
+ 		/* the audio DSP's firmware and the speakers' configuration, from the RAM image as in a RAM boot */
+ 		check(synthetic_dir("/flash/fw") && bind_dir("/fw", "/flash/fw"), "the firmware on /fw (adsp=1, sound=N)");
+ 	}
+@@ -991,31 +1005,32 @@ mount_writable(void)
+ 		const char *to = "/private/var/jb";
+ 		int dirs = 0, entries = 0, grafted, users = 0;
+ 
+-		/*
+-		 * With the root on the flash, the prefix's writable copy goes into a memory filesystem of its own
+-		 * on the boot volume's jb-rw, as procursus, and /var/jb is a link to it: where /var/jb leads on
+-		 * an iPhone with a rootless jailbreak, into /private/preboot. LaunchServices registers an
+-		 * application from there, and from /private/var not at all -- everything a package put in
+-		 * /var/jb/Applications was "Unable to register", with nothing on the files even looked at.
+-		 */
+-		/* the prefix is grafted anew at every boot: on the kept volume, last boot's goes first */
+-		if (var_kept && lstat(to, &st) == 0) {
+-			if ((st.st_mode & S_IFMT) == S_IFDIR) {
+-				empty_tree(to, 0);
+-				rmdir(to);
+-			} else {
+-				unlink(to);
+-			}
+-		}
+-		if (strcmp(jb, "/private/preboot/jb") == 0 && stat("/private/preboot/jb-rw", &st) == 0) {
+-			if (mount("ramfs", "/private/preboot/jb-rw", 0, NULL) == 0 &&
+-			    symlink("/private/preboot/jb-rw/procursus", "/private/var/jb") == 0) {
+-				to = "/private/preboot/jb-rw/procursus";
+-			} else {
+-				printf("  the prefix on /private/preboot/jb-rw: %s\n", strerror(errno));
+-			}
+-		}
+-		grafted = graft_tree(jb, to, 1, &dirs, &entries);
++        /* The signed apps stay in the read-only preboot container.  On a
++         * journaled Data volume publish dpkg's writable tree only after
++         * grafting is complete, and keep it intact across future boots. */
++        if (flash_root_mode) jb = "/private/preboot/extras/jb";
++        if (var_kept && lstat(to, &st) == 0) {
++            grafted = (st.st_mode & S_IFMT) == S_IFDIR &&
++                stat("/private/var/jb/Library/dpkg/status", &st) == 0;
++            printf("redwood: existing package prefix, dpkg status present=%d\n", grafted);
++            if (!grafted) {
++                check(0, "keep an unexpected /private/var/jb intact");
++                return;
++            }
++        } else if (var_kept) {
++            const char *stage = "/private/var/.hakios-jb-stage";
++            if (lstat(stage, &st) == 0 && (st.st_mode & S_IFMT) == S_IFDIR) {
++                empty_tree(stage, 0);
++                rmdir(stage);
++            }
++            grafted = graft_tree(jb, stage, 1, &dirs, &entries) && rename(stage, to) == 0;
++            if (!grafted) {
++                check(0, "initialize the persistent package prefix");
++                return;
++            }
++        } else {
++            grafted = graft_tree(jb, to, 1, &dirs, &entries);
++        }
+ 
+ 		/*
+ 		 * All of it belongs to root, as it does on a phone, but for the user's corner of it: an
+diff --git a/userland/src/inject_sb.c b/userland/src/inject_sb.c
+index f847feb..45048d6 100644
+--- a/userland/src/inject_sb.c
++++ b/userland/src/inject_sb.c
+@@ -1211,6 +1211,7 @@ wallpaper_home_showing(void)
+ 	return SEND(id, app, "_accessibilityFrontMostApplication") == NULL;
+ }
+ 
++extern id dual_wallpaper(void);
+ static void
+ wallpaper_freeze_pass(unsigned attempt)
+ {
+@@ -1222,6 +1223,12 @@ wallpaper_freeze_pass(unsigned attempt)
+ 		return;
+ 	}
+ 	if (window != NULL && !wallpaper_hide_only) {
++        id stock = dual_wallpaper();
++        if (stock != NULL) {
++            say("hakios: 20F66 static Collections wallpaper loaded\n");
++            wallpaper_put(window, stock);
++            return;
++        }
+ 		hk_rect bounds = ((hk_rect (*)(id, SEL))objc_msgSend)(window, sel_registerName("bounds"));
+ 
+ 		if (bounds.width != 375 || bounds.height != 812 || scale != 3.0) {
+@@ -1291,7 +1298,7 @@ wallpaper_freeze_pass(unsigned attempt)
+ 		if (image != NULL) {
+ 			wallpaper_put(window, image);
+ 		} else if (attempt < 720) {
+-			dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 20 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
++			dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 6 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+ 				wallpaper_freeze_pass(attempt + 1);
+ 			});
+ 		}
+@@ -1325,7 +1332,7 @@ wallpaper_freeze(void)
+ 		return;
+ 	}
+ 	wallpaper_hide_only = argument[17] == '2';
+-	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 20 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
++	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 6 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+ 		wallpaper_freeze_pass(0);
+ 	});
+ 	/* (said again and again: the log of a long run keeps its beginning and its end) */
+@@ -1426,7 +1433,7 @@ wallpaper_cache(void)
+ 	    (argument = strstr(arguments, "wallpaper_cache=1")) == NULL || (argument != arguments && argument[-1] != ' ')) {
+ 		return;
+ 	}
+-	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 20 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
++	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 6 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+ 		wallpaper_cache_pass();
+ 	});
+ }
+diff --git a/wifi/lx/src/lx_80211.c b/wifi/lx/src/lx_80211.c
+index 0941945..7d2a6e9 100644
+--- a/wifi/lx/src/lx_80211.c
++++ b/wifi/lx/src/lx_80211.c
+@@ -30,6 +30,8 @@
+ #include <linux/workqueue.h>
+ #include <net/cfg80211.h>
+ #include <net/mac80211.h>
++#include "core.h"
++#include "mac.h"
+ 
+ #include <lx_os.h>
+ #include "lx.h"
+@@ -1475,6 +1477,35 @@ bss_changed(struct lx_radio *radio, u64 what)
+ 	mutex_unlock(&radio->wiphy->mtx);
+ }
+ 
++/* Keep the AP association alive without a host timer racing station_leave().
++ * The firmware service is optional. A failed command must not abort WPA. */
++static void
++station_idle_policy(struct lx_radio *radio, bool enable)
++{
++	struct ieee80211_vif *vif = radio->vif;
++	struct ath11k_vif *av = ath11k_vif_to_arvif(vif);
++	struct ath11k *ar = av->ar;
++	u32 interval = enable ? WMI_STA_KEEPALIVE_INTERVAL_DEFAULT : WMI_STA_KEEPALIVE_INTERVAL_DISABLE;
++	int ps_ret = 0, ka_ret = 0;
++	bool supported;
++
++	mutex_lock(&radio->wiphy->mtx);
++	mutex_lock(&ar->conf_mutex);
++	if (enable) {
++		/* DTIM belongs to the AP. Keep its advertised value and disable STA sleep. */
++		vif->cfg.ps = false;
++		av->ps = false;
++		ps_ret = ath11k_wmi_pdev_set_ps_mode(ar, av->vdev_id, WMI_STA_PS_MODE_DISABLED);
++	}
++	supported = test_bit(WMI_TLV_SERVICE_STA_KEEP_ALIVE, ar->ab->wmi_ab.svc_map);
++	if (supported)
++		ka_ret = ath11k_mac_vif_set_keepalive(av, WMI_STA_KEEPALIVE_METHOD_NULL_FRAME, interval);
++	mutex_unlock(&ar->conf_mutex);
++	mutex_unlock(&radio->wiphy->mtx);
++	lx_tell("lx: STA idle: ps_off_request=%d ps_ret=%d keepalive_supported=%d interval=%u ka_ret=%d\n",
++	    enable, ps_ret, supported, interval, ka_ret);
++}
++
+ /* Everything a join has made, undone in mac80211's order; as far as it got. */
+ static void
+ station_leave(struct lx_radio *radio)
+@@ -1483,6 +1514,9 @@ station_leave(struct lx_radio *radio)
+ 	struct ieee80211_vif *vif = radio->vif;
+ 	int state = radio->reached;
+ 
++	if (vif != NULL && state == IEEE80211_STA_AUTHORIZED)
++		station_idle_policy(radio, false);
++
+ 	if (radio->joined) {
+ 		radio->joined = false;
+ 		lx_os_net_link(0);
+@@ -1860,6 +1894,7 @@ station_join(struct lx_radio *radio, const struct hakios_sta_join *what)
+ 		goto out;
+ 	}
+ 	radio->reached = IEEE80211_STA_AUTHORIZED;
++	station_idle_policy(radio, true);
+ 	radio->sent = radio->sent_lost = radio->received = radio->received_group = radio->rekeys = 0;
+ 	radio->joined_at = lx_os_nanoseconds();
+ 	radio->signal = target->signal;
+diff --git a/xl b/xl
+index f544465..9ff9c26 100755
+--- a/xl
++++ b/xl
+@@ -34,6 +34,7 @@
+ #               there from Android): a long session of runs never waits for Android to start
+ #   XL_REBOOT_AFTER=1  when the run is over, send the phone back to Android (it charges there; in the loader it does not,
+ #               and its screen stays on: a phone left in the loader overnight is a flat one by morning)
++#   XL_REQUIRE_LOADER=1  require a running loader before an upload; enter does not restart the phone
+ #   XL_FIRMWARE=u-boot|silicium   what the phone's bootloader starts the loader with (default: Silicium's UEFI when its
+ #               image is built, else HakiOS's U-Boot: docs/u-boot.md); either way from RAM, nothing is flashed
+ #   XL_SB_DELAY seconds SpringBoard waits before it starts (default 8; see userland/src/inject_sb.c)
+@@ -56,10 +57,14 @@ cd "$(dirname "$(readlink -f "$0")")" || exit 1
+ # On a Mac: flock, GNU timeout and stat, and Android's platform-tools, from tools/macos-bin (see its README)
+ [ "$(uname)" = Darwin ] && PATH=$PWD/tools/macos-bin:$PWD/tools/macos-bin/platform-tools:$PATH
+ # the kernel and the loader built here, or else the ones that come with the repository
+-K=hakios-kernel                 # make kernel makes it
+-[ -f $K ] || K=prebuilt/hakios-kernel
+-L=xnuloader/loader.efi
+-if [ ! -f $L ]; then
++K=${XL_KERNEL:-hakios-kernel}    # make kernel makes the default
++[ -n "${XL_KERNEL:-}" ] || [ -f "$K" ] || K=prebuilt/hakios-kernel
++L=${XL_LOADER:-xnuloader/loader.efi}
++if [ ! -f "$L" ]; then
++	if [ -n "${XL_LOADER:-}" ]; then
++		echo "xl: loader $L not found" >&2
++		exit 1
++	fi
+ 	L=prebuilt/loader.efi
+ 	echo "xl: no xnuloader/loader.efi: using prebuilt/loader.efi, which has no iPhone identity in it (Darwin will not start; make loader builds one from your own IPSW)" >&2
+ fi
+@@ -77,7 +82,11 @@ fb() { flock -w 90 $PHONE.lock timeout "${FB_TIMEOUT:-10}" fastboot "$@" 2>&1; }
+ # does the loader answer while its kernel runs (0.5 and later)? an older one answers only when the run is over
+ live_loader() { fb getvar version | grep -Eq 'version: 0\.([5-9]|[1-9][0-9])'; }
+ in_fastboot() { fastboot devices 2>/dev/null | grep -q fastboot; }
+-is_loader() { in_fastboot && fb getvar product | grep -q 'product: xnuloader'; }
++is_loader() {
++	local product
++	in_fastboot && product=$(FB_TIMEOUT=3 fb getvar product) || return 1
++	grep -Eiq '^[[:space:]]*(\(bootloader\)[[:space:]]*)?product:[[:space:]]*xnuloader[[:space:]]*$' <<< "$product"
++}
+ state() {
+ 	if is_loader; then echo loader
+ 	elif in_fastboot; then echo fastboot
+@@ -136,6 +145,11 @@ firmware() {
+ }
+ 
+ enter() {
++	if [ "${XL_REQUIRE_LOADER:-0}" = 1 ]; then
++		is_loader && return 0
++		echo "xl: XNULOADER is not responding; cannot start the upload" >&2
++		return 1
++	fi
+ 	case "$(state)" in
+ 	loader) return 0 ;;
+ 	android) adb reboot bootloader; wait_for fastboot 60 || { echo "xl: phone did not reach fastboot"; return 1; } ;;
+@@ -183,6 +197,7 @@ run() { # run <oem command> <label>
+ 	if [ "$1" != "oem selftest" ]; then
+ 		# The kernel hands control back after XL_SECS seconds even if it is just waiting.
+ 		local rd=${XL_RAMDISK:-userland/root.apfs}
++		[ -s "$K" ] || { echo "xl: kernel $K not found" >&2; return 1; }
+ 		case "$rd" in
+ 		none|resident) rd= ;;
+ 		*) [ -f "$rd" ] || { echo "xl: ramdisk $rd not found"; return 1; } ;;
+@@ -212,7 +227,7 @@ run() { # run <oem command> <label>
+ 		case " $args " in
+ 		*" wifi="*|*" wifi_step="*) [ -s fw-wifi/mac ] && args="$args wifi_mac=$(tr -d ' \n\r' < fw-wifi/mac)" ;;
+ 		esac
+-		xnuloader/mkpayload.py -o run-payload.bin kernel=$K ${rd:+ramdisk=$rd} --cmdline "loader_return_after=${XL_SECS:-8} epoch=$(date +%s) sb_delay=${XL_SB_DELAY:-8} $args" >/dev/null || return 1
++		xnuloader/mkpayload.py -o run-payload.bin "kernel=$K" ${rd:+ramdisk=$rd} --cmdline "loader_return_after=${XL_SECS:-8} epoch=$(date +%s) sb_delay=${XL_SB_DELAY:-8} $args" >/dev/null || return 1
+ 		FB_TIMEOUT=30 fb stage run-payload.bin | grep -q OKAY || { echo "xl: upload failed"; return 1; }
+ 	fi
+ 	local live=; live_loader && live=1
+@@ -315,14 +330,47 @@ ramdisk() { # ramdisk [<file>|none]
+ 
+ screenshot() { # screenshot [file.png]
+ 	enter || return 1
+-	local out=${1:-logs/screen.png} geom
+-	geom=$(fb getvar screen | sed -n 's/^screen: //p')
+-	[ -n "$geom" ] && fb oem screenshot | grep -q OKAY || { echo "xl: the loader has no display"; return 1; }
+-	FB_TIMEOUT=60 fb get_staged logs/screen.raw >/dev/null
+-	python3 - logs/screen.raw "$out" $geom <<'PY' && rm -f logs/screen.raw && echo "xl: $out ($geom)"
+-import struct, sys, zlib
++	local out=${1:-logs/screen.png} geom raw reply result crc=
++	geom=$(fb getvar screen | tr -d '\r' | sed -n 's/^screen: //p')
++	[[ "$geom" =~ ^[0-9]+\ [0-9]+\ [0-9]+$ ]] || { echo "xl: the loader has no display" >&2; return 1; }
++	raw=$(mktemp logs/screen.XXXXXXXX) || return 1
++	if fb getvar max-fetch-size | tr -d '\r' | grep -Eq '^max-fetch-size: 0x[0-9a-fA-F]+$'; then
++		reply=$(FB_TIMEOUT=60 fb fetch hakios-screen "$raw")
++		result=$?
++		if [ "$result" -eq 0 ]; then
++			crc=$(fb getvar hakios-screen-crc32 | tr -d '\r' | sed -n 's/^hakios-screen-crc32: //p')
++			if [[ ! "$crc" =~ ^0x[0-9a-fA-F]{8}$ ]]; then
++				result=1
++				reply='Missing immutable snapshot CRC. Use the matching VB2 loader.'
++			fi
++		fi
++	elif [[ "$geom" == '1080 2400 4320' ]]; then
++		result=1
++		reply='Redwood requires snapshot support. Live framebuffer reads disabled.'
++	else
++		# Old loaders without the snapshot protocol.
++		reply=$(fb oem screenshot)
++		if [[ "$reply" == *OKAY* ]]; then
++			reply=$(FB_TIMEOUT=60 fb get_staged "$raw")
++			result=$?
++		else
++			result=1
++		fi
++	fi
++	if [ "$result" -ne 0 ]; then
++		rm -f -- "$raw"
++		printf 'xl: screenshot failed\n%s\n' "$reply" >&2
++		return 1
++	fi
++	python3 - "$raw" "$out" $geom "$crc" <<'PY'
++import os, struct, sys, tempfile, zlib
+ raw, out, width, height, stride = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:6])
+-data = open(raw, 'rb').read()
++with open(raw, 'rb') as f:
++    data = f.read()
++if width <= 0 or height <= 0 or stride < width * 4 or len(data) != stride * height:
++    sys.exit(f"xl: unexpected screen data size {len(data)} (expected {stride * height})")
++if sys.argv[6] and zlib.crc32(data) != int(sys.argv[6], 16):
++    sys.exit("xl: snapshot CRC mismatch, preserving previous PNG")
+ rows = bytearray()
+ for y in range(height):
+     line = data[y * stride:y * stride + width * 4]
+@@ -332,10 +380,19 @@ for y in range(height):
+     rows += rgb
+ def chunk(kind, body):
+     return struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind + body))
+-with open(out, 'wb') as f:
+-    f.write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) +
+-            chunk(b'IDAT', zlib.compress(bytes(rows), 6)) + chunk(b'IEND', b''))
++fd, temporary = tempfile.mkstemp(prefix='.screen-', dir=os.path.dirname(os.path.abspath(out)))
++try:
++    with os.fdopen(fd, 'wb') as f:
++        f.write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) +
++                chunk(b'IDAT', zlib.compress(bytes(rows), 6)) + chunk(b'IEND', b''))
++    os.replace(temporary, out)
++finally:
++    if os.path.exists(temporary):
++        os.unlink(temporary)
+ PY
++	result=$?
++	rm -f -- "$raw"
++	[ "$result" -eq 0 ] && echo "xl: $out ($geom)"
+ }
+ 
+ # stop and reboot end a run. One that was started from another working copy is somebody else's work
+diff --git a/xnu-deps/hostinc/hostcompat.h b/xnu-deps/hostinc/hostcompat.h
+index 87b18a2..46e7281 100644
+--- a/xnu-deps/hostinc/hostcompat.h
++++ b/xnu-deps/hostinc/hostcompat.h
+@@ -68,4 +68,22 @@ static inline mode_t getmode(const void *set, mode_t omode) { (void)omode; retur
+ #ifndef EFTYPE
+ #define EFTYPE EINVAL
+ #endif
++
++/* BSD strlcat/strlcpy: glibc has neither, and XNU's host tools use them */
++static inline size_t host_strlcat(char *dst, const char *src, size_t siz) {
++	size_t d = strnlen(dst, siz), sl = strlen(src), n;
++	if (d == siz) return siz + sl;
++	n = siz - d - 1;
++	if (sl > n) sl = n;
++	memcpy(dst + d, src, sl);
++	dst[d + sl] = 0;
++	return d + strlen(src);
++}
++static inline size_t host_strlcpy(char *dst, const char *src, size_t siz) {
++	size_t sl = strlen(src), n;
++	if (siz) { n = (sl < siz - 1) ? sl : siz - 1; memcpy(dst, src, n); dst[n] = 0; }
++	return sl;
++}
++#define strlcat host_strlcat
++#define strlcpy host_strlcpy
+ #endif
+diff --git a/xnu/files/iokit/Kernel/MiniIOMobileFramebuffer.cpp b/xnu/files/iokit/Kernel/MiniIOMobileFramebuffer.cpp
+index 724e156..3608595 100644
+--- a/xnu/files/iokit/Kernel/MiniIOMobileFramebuffer.cpp
++++ b/xnu/files/iokit/Kernel/MiniIOMobileFramebuffer.cpp
+@@ -2,9 +2,9 @@
+  * MiniIOMobileFramebuffer: a stand-in for Apple's display driver family, as seen by
+  * IOMobileFramebuffer.framework (and through it by CoreAnimation's window server).
+  *
+- * The display is the framebuffer the boot loader left us (the one the kernel's text console
+- * draws on). There is no hardware behind it that we drive: a "swap" copies the pixels of the
+- * surfaces of its layers into that memory, and "vsync" is a timer.
++ * The boot framebuffer is the fallback. On Redwood we can keep the firmware's
++ * DSI video mode and flip between two complete scanout buffers. The IOMFB
++ * notification timer is independent of the scanout completion.
+  *
+  * The protocol (selectors and the layout of the swap request) was worked out from the
+  * user-space side of Darwin userland 16.5. Everything not implemented is logged once.
+@@ -26,6 +26,7 @@
+ #include <kern/thread.h>
+ #include <kern/clock.h>
+ #include <pexpert/pexpert.h>
++#include <pexpert/device_tree.h>
+ #include <sys/systm.h>
+ #include <sys/proc.h>
+ 
+@@ -37,6 +38,9 @@ extern struct vc_info vinfo;            /* the boot framebuffer, as the text con
+ #include <IOKit/IOBufferMemoryDescriptor.h>
+ 
+ #include "MiniIOSurface.h"
++#include "HakiosDisplayHandoff.h"
++#include <arm/machine_routines.h>
++#include <vm/memory_types.h>
+ 
+ extern "C" void hakios_tl(const char * format, ...) __printflike(1, 2);
+ 
+@@ -261,6 +265,8 @@ static TUNABLE(uint32_t, gMeasure, "fb_measure", 0);
+  */
+ static TUNABLE(uint32_t, gBeam, "fb_beam", 1);
+ extern "C" vm_offset_t ml_io_map(vm_offset_t phys_addr, vm_size_t size);
++extern "C" vm_offset_t ml_io_map_unmappable(vm_offset_t phys_addr, vm_size_t size, unsigned int flags);
++extern "C" vm_offset_t ml_vtophys(vm_offset_t vaddr);
+ static inline uint32_t refreshHz(void);
+ 
+ /*
+@@ -269,6 +275,101 @@ static inline uint32_t refreshHz(void);
+  * abort a minute after boot, so on a SoC not known here nothing is read and frames stay on their beat.
+  */
+ static TUNABLE(uint64_t, gIntfPhysical, "fb_intf", 0);
++static TUNABLE(uint32_t, gPageFlip, "fb_flip", 0);
++
++/* SM7325, with MDSS (0x0ae00000) as the base, not the DPU catalog's MDP subregion. */
++static constexpr uint32_t kRedwoodMDSS = 0x0ae00000;
++static constexpr uint32_t kRedwoodGOP = 0xe1000000;
++static constexpr uint32_t kVIG0 = 0x5000;
++static constexpr uint32_t kSourceAddress = kVIG0 + 0x14;
++static constexpr uint32_t kSourceStride = kVIG0 + 0x24;
++static constexpr uint32_t kCTL0 = 0x16000;
++static constexpr uint32_t kCTLTop = kCTL0 + 0x14;
++static constexpr uint32_t kCTLFlush = kCTL0 + 0x18;
++static constexpr uint32_t kCTLInterface = kCTL0 + 0xf4;
++static constexpr uint32_t kCTLFetch = kCTL0 + 0xfc;
++static constexpr uint32_t kCTLInterfaceFlush = kCTL0 + 0x110;
++static constexpr uint32_t kINTF1 = 0x36000;
++static constexpr uint32_t kIntfStatus = kINTF1 + 0x1c4;
++static constexpr uint32_t kIntfClear = kINTF1 + 0x1c8;
++static constexpr uint32_t kINTF1Mask = 1u << 1;
++static constexpr uint32_t kFlipMask = (1u << 31) | 1u;  /* interface + VIG0 */
++static constexpr uint32_t kSMMU = 0x15000000;
++static constexpr uint32_t kDisplayContext = 0x15084000;
++static_assert(HAKIOS_FB_BYTES % 64 == 0, "the pair-store copy requires a multiple of 64 bytes");
++
++static uint32_t
++readDisplay(vm_offset_t base, uint32_t offset)
++{
++	return *(volatile uint32_t *)(base + offset);
++}
++
++static void
++writeDisplay(vm_offset_t base, uint32_t offset, uint32_t value)
++{
++	*(volatile uint32_t *)(base + offset) = value;
++}
++
++static void
++cleanDisplayCache(const void * buffer, size_t bytes)
++{
++	uint64_t ctr;
++	__asm__ volatile("mrs %0, ctr_el0" : "=r"(ctr));
++	uintptr_t line = 4UL << ((ctr >> 16) & 0xf);
++	uintptr_t begin = (uintptr_t)buffer;
++	for (uintptr_t p = begin & ~(line - 1); p < begin + bytes; p += line) {
++		__asm__ volatile("dc cvac, %0" :: "r"(p) : "memory");
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++}
++
++/* Full-frame WCOMB copy for the firmware fallback. Keep each IRQ-off SIMD region short. */
++static void
++copyToBootFramebuffer(uint8_t * dst, const uint8_t * src, bool writeCombining)
++{
++	uint64_t cpacr;
++	__asm__ volatile("mrs %0, cpacr_el1" : "=r"(cpacr));
++	if (!writeCombining || !(cpacr & (1u << 20)) || (((uintptr_t)dst | (uintptr_t)src) & 63)) {
++		memcpy(dst, src, HAKIOS_FB_BYTES);
++	} else {
++		for (size_t left = HAKIOS_FB_BYTES; left != 0;) {
++			size_t bytes = left > 16384 ? 16384 : left;
++			size_t pairs = bytes / 64;
++			uint8_t saved[64] __attribute__((aligned(16)));
++			boolean_t enabled = ml_set_interrupts_enabled(FALSE);
++			/* q0-q3 are restored before interrupts (and preemption) can run again. */
++			__asm__ volatile(
++			    "stp q0, q1, [%[saved]]\n"
++			    "stp q2, q3, [%[saved], #32]\n"
++			    "1: ldp q0, q1, [%[src]], #32\n"
++			    "ldp q2, q3, [%[src]], #32\n"
++			    "stnp q0, q1, [%[dst]]\n"
++			    "stnp q2, q3, [%[dst], #32]\n"
++			    "add %[dst], %[dst], #64\n"
++			    "subs %[pairs], %[pairs], #1\n"
++			    "b.ne 1b\n"
++			    "ldp q2, q3, [%[saved], #32]\n"
++			    "ldp q0, q1, [%[saved]]\n"
++			    : [dst] "+&r"(dst), [src] "+&r"(src), [pairs] "+&r"(pairs)
++			    : [saved] "r"(saved) : "cc", "memory");
++			ml_set_interrupts_enabled(enabled);
++			left -= bytes;
++		}
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++}
++
++static uint64_t
++displayTranslation(const void * address)
++{
++	uint64_t result;
++	boolean_t enabled = ml_set_interrupts_enabled(FALSE);
++	/* Darwin arm64 treats a semicolon as a comment, so each instruction
++	 * must start on a new line. Always read the actual translation result. */
++	__asm__ volatile("at s1e1r, %1\n\tisb\n\tmrs %0, par_el1" : "=r"(result) : "r"(address) : "memory");
++	ml_set_interrupts_enabled(enabled);
++	return result;
++}
+ 
+ static vm_offset_t
+ panelInterface(void)
+@@ -347,6 +448,23 @@ class IOMobileFramebuffer : public IOService
+ public:
+ 	IOLock *        fLock;
+ 	uint8_t *       fBase;                  /* the boot framebuffer: the panel */
++	uint8_t *       fDrawBase;              /* the presenter's current composition target */
++	struct hakios_display_handoff * fDisplay;
++	uint64_t        fDisplayPA;
++	uint64_t        fBootMMU;
++	const char *    fDisplayProbe;
++	bool            fDisplayReported;
++	uint8_t         fBootMemAttr;
++	vm_offset_t     fDpu;
++	vm_offset_t     fDisplayCB;
++	uint32_t        fPanelLines, fBlankStart;
++	int             fFront;                /* last completed slot, -1 before the first picture */
++	bool            fHardwareFlip;
++	bool            fRestoreBootScanout;   /* a submitted flip could not be proven to have latched */
++	uint32_t        fFlipDone, fFlipSkipped, fFlipFailed, fBootCopies, fBootLate, fScreenCopies;
++	uint64_t        fBootCopyMax;
++	uint32_t        fUnderruns, fChangedSources, fCopyOver3ms, fLatestLine, fEarliestLine;
++	bool            fBootWC;
+ 	uint32_t        fPanelWidth, fPanelHeight, fRowBytes;
+ 	uint32_t        fWidth, fHeight;        /* the display as user space sees it */
+ 	MiniIOSurface * fDefaultSurface;
+@@ -429,15 +547,23 @@ public:
+ 	void publishRefresh(void);
+ 	MiniIOSurface * defaultSurface(void);
+ 	void present(const uint8_t * swap);
+-	void show(const uint8_t * swap, MiniIOSurface ** surfaces);
+-	void settle(const uint8_t * swap, MiniIOSurface ** surfaces);
++	bool show(const uint8_t * swap, MiniIOSurface ** surfaces, const uint32_t * generations);
++	void settle(const uint8_t * swap, MiniIOSurface ** surfaces, const uint32_t * generations);
+ 	bool fSettling;                 /* drawing the last frame again, filtered (fb_filter=2) */
+ 	bool fFilterFrame;              /* this frame came slowly: filtered as it is (fb_filter=2) */
+ 	void presenter(void);
+ 	static void presenterMain(void * self, wait_result_t result);
+ 	void reportFrameTimes(void);
+-	void drawLayer(MiniIOSurface * s, const int32_t * src, const int32_t * dst);
++	bool drawLayer(MiniIOSurface * s, const int32_t * src, const int32_t * dst);
+ 	void drawRows(const struct RowJob * job, int32_t y0, int32_t y1, uint32_t * blendRow);
++	void initDisplayBuffers(void);
++	bool firmwareScanoutIsLinear(void);
++	bool waitBlank(uint32_t & frame);
++	bool flipAddress(uint32_t address, bool & submitted);
++	bool beginFrame(bool replaceAll);
++	bool finishFrame(void);
++	void captureScreen(void);
++	uint8_t * displaySlot(unsigned slot);
+ 	static void helperMain(void * self, wait_result_t result);
+ 	static void beamProbeMain(void * self, wait_result_t result);
+ 	void beamProbe(void);
+@@ -574,7 +700,13 @@ IOMobileFramebuffer::start(IOService * provider)
+ 		    vinfo.v_depth);
+ 		return false;
+ 	}
+-	if (gBeam != 0 && kernel_thread_start(beamProbeMain, this, &thread) == KERN_SUCCESS) {
++	fBase = (uint8_t *) vinfo.v_baseaddr;
++	fDrawBase = fBase;
++	fPanelWidth = vinfo.v_width;
++	fPanelHeight = vinfo.v_height;
++	fRowBytes = vinfo.v_rowbytes;
++	initDisplayBuffers();
++	if (fDisplay == NULL && gBeam != 0 && kernel_thread_start(beamProbeMain, this, &thread) == KERN_SUCCESS) {
+ 		thread_set_thread_name(thread, "the panel's scan: looked at");
+ 		thread_deallocate(thread);
+ 	}
+@@ -599,10 +731,6 @@ IOMobileFramebuffer::start(IOService * provider)
+ 		thread_set_thread_name(thread, "frames to the panel: a helper");
+ 		thread_deallocate(thread);
+ 	}
+-	fBase = (uint8_t *) vinfo.v_baseaddr;
+-	fPanelWidth = vinfo.v_width;
+-	fPanelHeight = vinfo.v_height;
+-	fRowBytes = vinfo.v_rowbytes;
+ 	fWidth = gFBWidth ? gFBWidth : fPanelWidth;
+ 	fHeight = gFBHeight ? gFBHeight : fPanelHeight;
+ 	if (gFBScale != 0 && gFBScale != kFBDefaultScale) {
+@@ -837,7 +965,7 @@ IOMobileFramebuffer::drawRows(const RowJob * job, int32_t y0, int32_t y1, uint32
+ 		if (y < 0 || (uint32_t) y >= fPanelHeight) {
+ 			continue;
+ 		}
+-		to = (uint32_t *) (fBase + (size_t) y * fRowBytes);
++		to = (uint32_t *) (fDrawBase + (size_t) y * fRowBytes);
+ 		if (job->unscaled) {
+ 			/* not scaled at all */
+ 			memcpy(to + px0, pixels + (size_t) (sy + y - py0) * stride + (size_t) sx * 4, (size_t) sw * 4);
+@@ -1067,12 +1195,333 @@ IOMobileFramebuffer::beamShareDone(const struct RowJob * job, unsigned share, in
+ 	}
+ }
+ 
++uint8_t *
++IOMobileFramebuffer::displaySlot(unsigned slot)
++{
++	return (uint8_t *)fDisplay + HAKIOS_FB_ALIGN + slot * HAKIOS_FB_SLOT_BYTES;
++}
++
++bool
++IOMobileFramebuffer::firmwareScanoutIsLinear(void)
++{
++	const uint32_t size = (fPanelHeight << 16) | fPanelWidth;
++	return fDisplayCB != 0 && !(readDisplay(fDisplayCB, 0) & 1) &&
++	       readDisplay(fDisplayCB, 0x20) == 0 && readDisplay(fDisplayCB, 0x24) == 0 &&
++	       readDisplay(fDisplayCB, 0x28) == 0 && readDisplay(fDisplayCB, 0x2c) == 0 &&
++	       !(readDisplay(fDpu, kCTLTop) & (1u << 17)) &&
++	       readDisplay(fDpu, kCTLInterface) == kINTF1Mask && readDisplay(fDpu, kCTLFetch) == (1u << 16) &&
++	       (readDisplay(fDpu, kINTF1 + INTF_TIMING_ENGINE_EN) & 1) &&
++	       (readDisplay(fDpu, kINTF1 + 0x26c) & 1) && !(readDisplay(fDpu, kINTF1 + 0x84) & 1) &&
++	       readDisplay(fDpu, kVIG0) == size && readDisplay(fDpu, kVIG0 + 0x0c) == size &&
++	       readDisplay(fDpu, kVIG0 + 0x30) == 0x000237ff && readDisplay(fDpu, kVIG0 + 0x34) == 0x03020001 &&
++	       readDisplay(fDpu, kVIG0 + 0x38) == 0x80000000 && readDisplay(fDpu, kSourceStride) == fRowBytes;
++}
++
++void
++IOMobileFramebuffer::initDisplayBuffers(void)
++{
++	fFront = -1;
++	fDisplayProbe = "firmware geometry";
++	if (fPanelWidth != HAKIOS_FB_WIDTH || fPanelHeight != HAKIOS_FB_HEIGHT || fRowBytes != HAKIOS_FB_STRIDE) {
++		return;
++	}
++	fBootMMU = displayTranslation(fBase);
++	fDisplayProbe = "firmware framebuffer address";
++	/* The video console owns this mapping. Use the boot physical address
++	 * or XNU's PA lookup for admission, and PAR for cache-attribute telemetry. */
++	if (vinfo.v_physaddr != kRedwoodGOP && ml_vtophys((vm_offset_t)fBase) != kRedwoodGOP) {
++		return;
++	}
++	fBootMemAttr = (fBootMMU & 1) ? 0 : (uint8_t)(fBootMMU >> 56);
++	fBootWC = fBootMemAttr == 0x44;
++	DTEntry chosen;
++	void const * value;
++	unsigned int length;
++	fDisplayProbe = "missing loader reservation in device tree";
++	if (SecureDTLookupEntry(NULL, "/chosen", &chosen) != kSuccess ||
++	    SecureDTGetProperty(chosen, HAKIOS_FB_ADT_PROPERTY, &value, &length) != kSuccess ||
++	    length != sizeof(fDisplayPA)) {
++		return;
++	}
++	memcpy(&fDisplayPA, value, sizeof(fDisplayPA));
++	fDisplayProbe = "loader reservation range refused";
++	if (fDisplayPA < 0x80000000ULL || fDisplayPA > 0xf0000000ULL - HAKIOS_FB_RESERVE ||
++	    (fDisplayPA & (HAKIOS_FB_ALIGN - 1)) != 0 ||
++	    (fDisplayPA < 0xe3400000ULL && fDisplayPA + HAKIOS_FB_RESERVE > kRedwoodGOP)) {
++		IOLog("MiniIOMobileFramebuffer: no Redwood display buffer reservation\n");
++		return;
++	}
++	fDisplay = (struct hakios_display_handoff *)ml_io_map_unmappable(fDisplayPA, HAKIOS_FB_RESERVE, VM_WIMG_COPYBACK);
++	if (fDisplay == NULL || fDisplay->magic != HAKIOS_FB_MAGIC) {
++		fDisplay = NULL;
++		fDisplayProbe = "loader reservation magic refused";
++		IOLog("MiniIOMobileFramebuffer: invalid Redwood display handoff\n");
++		return;
++	}
++	fDpu = ml_io_map(kRedwoodMDSS, 0x40000);
++	fDisplayProbe = "MDSS version";
++	if (fDpu != 0 && (readDisplay(fDpu, 0) & 0xffff0000) == 0x70020000) {
++		const uint32_t horizontal = readDisplay(fDpu, kINTF1 + 0x08) >> 16;
++		const uint32_t period = readDisplay(fDpu, kINTF1 + 0x0c);
++		const uint32_t start = readDisplay(fDpu, kINTF1 + 0x1c);
++		const uint32_t end = readDisplay(fDpu, kINTF1 + 0x24) + 1;
++		if (horizontal != 0 && period % horizontal == 0 && start % horizontal == 0 &&
++		    end % horizontal == 0 && end > start && (end - start) / horizontal == fPanelHeight &&
++		    period / horizontal <= fPanelHeight * 2 && period / horizontal >= end / horizontal + 8) {
++			fPanelLines = period / horizontal;
++			fBlankStart = end / horizontal;
++		}
++		fDisplayProbe = gPageFlip == 0 ? "fb_flip=0" : "inherited INTF timing or VIG0 address";
++		if (gPageFlip != 0 && fPanelLines != 0 && readDisplay(fDpu, kSourceAddress) == kRedwoodGOP) {
++			/* Verify the inherited identity fetch. Never change an SMMU stream or context. */
++			const vm_offset_t smmu = ml_io_map(kSMMU, HAKIOS_FB_ALIGN);
++			fDisplayProbe = "display SMMU routing";
++			if (smmu != 0 && readDisplay(smmu, 0x810) == 0x84020900 && readDisplay(smmu, 0xc10) == 4 &&
++			    (readDisplay(smmu, 0x1010) & (3u << 16)) == (1u << 16)) {
++				fDisplayCB = ml_io_map(kDisplayContext, HAKIOS_FB_ALIGN);
++				fHardwareFlip = firmwareScanoutIsLinear();
++				if (fHardwareFlip) {
++					/* Discard the inherited sticky underrun, never clear any other interrupt. */
++					writeDisplay(fDpu, kIntfClear, 1);
++					fEarliestLine = fPanelLines;
++				}
++				fDisplayProbe = fHardwareFlip ? "DPU double-buffer" : "inherited single-plane scanout configuration";
++			}
++		}
++	}
++	IOLog("MiniIOMobileFramebuffer: Redwood %s, buffers at %#llx, blank %u/%u, memory attr firmware=%#x slots=%#x\n",
++	    fHardwareFlip ? "DPU double-buffer" : "firmware copy", fDisplayPA, fBlankStart, fPanelLines,
++	    fBootMemAttr, (uint32_t)(displayTranslation(displaySlot(0)) >> 56));
++}
++
++bool
++IOMobileFramebuffer::waitBlank(uint32_t & frame)
++{
++	if (fPanelLines == 0 || !(readDisplay(fDpu, kINTF1 + INTF_TIMING_ENGINE_EN) & 1)) {
++		return false;
++	}
++	/* INTF1 VIDEO_MODE_DISPLAY_V_END is inclusive. Stay out of both
++	 * boundary lines and leave room for the three ordered register writes. */
++	const uint32_t first = fBlankStart + 1;
++	const uint32_t last = fPanelLines - 3;
++	uint64_t deadline;
++	clock_interval_to_deadline(24, kMillisecondScale, &deadline);
++	do {
++		const uint32_t count = readDisplay(fDpu, kINTF1 + INTF_FRAME_COUNT);
++		const uint32_t line = readDisplay(fDpu, kINTF1 + INTF_LINE_COUNT);
++		if (line >= first && line < last && count == readDisplay(fDpu, kINTF1 + INTF_FRAME_COUNT)) {
++			frame = count;
++			return true;
++		}
++		if (line > fPanelLines) {
++			return false;
++		}
++		const uint32_t distance = line < first ? first - line : line >= last ? fPanelLines - line + first : 0;
++		if (distance > 500) {
++			IOSleep(1);
++		} else if (distance > 50) {
++			IODelay(40);
++		} else {
++			IODelay(2);
++		}
++	} while (mach_absolute_time() < deadline);
++	return false;
++}
++
++bool
++IOMobileFramebuffer::flipAddress(uint32_t address, bool & submitted)
++{
++	uint32_t frame;
++	submitted = false;
++	if (!waitBlank(frame)) {
++		return false;
++	}
++	/* Recheck just before posting: the presenter may have been preempted after sampling. */
++	const boolean_t enabled = ml_set_interrupts_enabled(FALSE);
++	const uint32_t line = readDisplay(fDpu, kINTF1 + INTF_LINE_COUNT);
++	if (line <= fBlankStart || line >= fPanelLines - 3 ||
++	    (readDisplay(fDpu, kCTLFlush) & kFlipMask) ||
++	    readDisplay(fDpu, kINTF1 + INTF_FRAME_COUNT) != frame) {
++		ml_set_interrupts_enabled(enabled);
++		return false;
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++	writeDisplay(fDpu, kSourceAddress, address);
++	writeDisplay(fDpu, kCTLInterfaceFlush, kINTF1Mask);
++	__asm__ volatile("dsb sy" ::: "memory");
++	writeDisplay(fDpu, kCTLFlush, kFlipMask);
++	__asm__ volatile("dsb sy" ::: "memory");
++	ml_set_interrupts_enabled(enabled);
++	submitted = true;
++	if (line > fLatestLine) {
++		fLatestLine = line;
++	}
++	if (line < fEarliestLine) {
++		fEarliestLine = line;
++	}
++
++	uint64_t deadline;
++	clock_interval_to_deadline(24, kMillisecondScale, &deadline);
++	for (unsigned tries = 0; mach_absolute_time() < deadline; tries++) {
++		const uint32_t delta = readDisplay(fDpu, kINTF1 + INTF_FRAME_COUNT) - frame;
++		if (delta != 0 && delta < 0x80000000 && !(readDisplay(fDpu, kCTLFlush) & kFlipMask) &&
++		    readDisplay(fDpu, kSourceAddress) == address && readDisplay(fDpu, kSourceStride) == fRowBytes &&
++		    (address == kRedwoodGOP || !(readDisplay(fDisplayCB, 0x58) & 0xc00001fe))) {
++			return true;
++		}
++		if (tries < 24) {
++			IODelay(8);
++		} else {
++			IOSleep(1);
++		}
++	}
++	return false;
++}
++
++bool
++IOMobileFramebuffer::beginFrame(bool replaceAll)
++{
++	if (fDisplay == NULL) {
++		return true;
++	}
++	if (fRestoreBootScanout) {
++		bool submitted;
++		/* Neither slot may be reused while the controller's ownership is ambiguous. */
++		if (!firmwareScanoutIsLinear() || !flipAddress(kRedwoodGOP, submitted)) {
++			fFlipSkipped++;
++			return false;
++		}
++		fFront = -1;
++		fHardwareFlip = fRestoreBootScanout = false;
++		__atomic_store_n(&fDisplay->visible_slot, 0, __ATOMIC_RELEASE);
++		cleanDisplayCache(&fDisplay->visible_slot, sizeof(fDisplay->visible_slot));
++		IOLog("MiniIOMobileFramebuffer: confirmed firmware scanout restore\n");
++	}
++	if (fHardwareFlip) {
++		if (readDisplay(fDpu, kIntfStatus) & 1) {
++			writeDisplay(fDpu, kIntfClear, 1);
++			fUnderruns++;
++			if (fUnderruns == 1) {
++				IOLog("MiniIOMobileFramebuffer: INTF1 underrun after %u flips\n", fFlipDone);
++			}
++			if (fFront >= 0 && fFlipDone < 30) {
++				fRestoreBootScanout = true;
++				return false;
++			}
++		}
++		const uint64_t expected = fFront < 0 ? kRedwoodGOP : fDisplayPA + HAKIOS_FB_ALIGN + fFront * HAKIOS_FB_SLOT_BYTES;
++		if (!firmwareScanoutIsLinear() || readDisplay(fDpu, kSourceAddress) != expected) {
++			fRestoreBootScanout = true;
++			fFlipFailed++;
++			return false;
++		}
++	}
++	fDrawBase = displaySlot(fFront == 0 ? 1 : 0);
++	if (!replaceAll) {
++		if (fFront >= 0) {
++			memcpy(fDrawBase, displaySlot((unsigned)fFront), HAKIOS_FB_BYTES);
++		} else {
++			memcpy(fDrawBase, fBase, HAKIOS_FB_BYTES);
++		}
++	}
++	return true;
++}
++
++bool
++IOMobileFramebuffer::finishFrame(void)
++{
++	if (fDisplay == NULL) {
++		return true;
++	}
++	const unsigned next = fFront == 0 ? 1 : 0;
++	if (fHardwareFlip) {
++		const uint32_t address = (uint32_t)(fDisplayPA + HAKIOS_FB_ALIGN + next * HAKIOS_FB_SLOT_BYTES);
++		bool submitted;
++		cleanDisplayCache(fDrawBase, HAKIOS_FB_BYTES);
++		if (!flipAddress(address, submitted)) {
++			if (submitted) {
++				fRestoreBootScanout = true;
++				fFlipFailed++;
++				IOLog("MiniIOMobileFramebuffer: VBlank did not confirm slot %u, holding both buffers\n", next);
++			} else {
++				fFlipSkipped++;
++			}
++			return false;
++		}
++		__atomic_store_n(&fDisplay->visible_slot, next + 1, __ATOMIC_RELEASE);
++		cleanDisplayCache(&fDisplay->visible_slot, sizeof(fDisplay->visible_slot));
++		// Read-only telemetry, after a confirmed latch, no change to presentation.
++        if (fPanelWidth==1080 && fPanelHeight==2400 && fRowBytes==4320) {
++            static unsigned flatCount, streak, longest;
++            unsigned same=0;
++            const uint32_t rgb = ((const uint32_t*)fDrawBase)[1200*1080+540] & 0xffffff;
++            const unsigned r=rgb>>16,g=(rgb>>8)&255,b=rgb&255;
++            if (MAX(r,MAX(g,b))-MIN(r,MIN(g,b))>=160) {
++                for (unsigned y=300;y<=2100;y+=200)
++                    for(unsigned x=140;x<=940;x+=100)
++                        same += ((((const uint32_t*)fDrawBase)[y*1080+x] & 0xffffff) == rgb);
++            }
++            if (same>=81) {
++                ++flatCount;
++                ++streak;
++                longest=MAX(longest,streak);
++                if (flatCount<=8 || (streak==1 && flatCount<120))
++                    IOLog("RW166 solid flip=%u rgb=%06x hits=%u/90\n",fFlipDone+1,rgb,same);
++            } else streak=0;
++            if (((fFlipDone+1)&255)==0)
++                IOLog("RW166 checked=%u solid=%u longest=%u\n",fFlipDone+1,flatCount,longest);
++        }
++        if (fFlipDone++ == 0) {
++			IOLog("MiniIOMobileFramebuffer: first DPU VBlank flip confirmed, VIG0=%#x stride=%u\n", address, fRowBytes);
++		}
++	} else {
++		uint32_t frame;
++		if (fPanelLines && !waitBlank(frame)) {
++			fFlipSkipped++;
++			return false;
++		}
++		const uint64_t began = mach_absolute_time();
++		copyToBootFramebuffer(fBase, fDrawBase, fBootWC);
++		if (!fBootWC) {
++			cleanDisplayCache(fBase, HAKIOS_FB_BYTES);
++		}
++		const uint64_t took = micros(mach_absolute_time() - began);
++		fBootCopyMax = took > fBootCopyMax ? took : fBootCopyMax;
++		fBootCopies++;
++		fBootLate += !fPanelLines || took >= USEC_PER_SEC / refreshHz();
++		fCopyOver3ms += took >= 3000;
++	}
++	fFront = (int)next;
++	return true;
++}
++
++void
++IOMobileFramebuffer::captureScreen(void)
++{
++	if (fDisplay == NULL || fFront < 0 || fRestoreBootScanout) {
++		return;
++	}
++	/* The presenter is the only writer of either slot, and does not start
++	 * another frame until the snapshot is independent of both slots. */
++	const uint32_t request = __atomic_load_n(&fDisplay->request, __ATOMIC_ACQUIRE);
++	if (request == __atomic_load_n(&fDisplay->completed, __ATOMIC_RELAXED)) {
++		return;
++	}
++	uint8_t * snapshot = (uint8_t *)fDisplay + HAKIOS_FB_SNAPSHOT;
++	const uint8_t * source = displaySlot((unsigned)fFront);
++	memcpy(snapshot, source, HAKIOS_FB_BYTES);
++	cleanDisplayCache(snapshot, HAKIOS_FB_BYTES);
++	__atomic_store_n(&fDisplay->completed, request, __ATOMIC_RELEASE);
++	cleanDisplayCache(&fDisplay->completed, sizeof(fDisplay->completed));
++	fScreenCopies++;
++}
++
+ /*
+  * Put a rectangle of a 32-bit surface on the screen. `dst` is in display coordinates; the
+  * panel may be of another size, and the layer itself may be scaled: both are done in one
+  * step, bilinear (or nearest neighbour: fb_filter=0).
+  */
+-void
++bool
+ IOMobileFramebuffer::drawLayer(MiniIOSurface * s, const int32_t * src, const int32_t * dst)
+ {
+ 	int32_t sx = src[0], sy = src[1], sw = src[2], sh = src[3];
+@@ -1091,12 +1540,12 @@ IOMobileFramebuffer::drawLayer(MiniIOSurface * s, const int32_t * src, const int
+ 		dw = (int32_t) fWidth;
+ 		dh = (int32_t) fHeight;
+ 	}
+-	if (sx < 0 || sy < 0 || (uint32_t) (sx + sw) > s->info.width || (uint32_t) (sy + sh) > s->info.height) {
+-		return;
++	if (sx < 0 || sy < 0 || (uint64_t) sx + sw > s->info.width || (uint64_t) sy + sh > s->info.height) {
++		return false;
+ 	}
+ 	/* the rows and columns named must be in the surface's memory, whatever stride and size it was made with */
+ 	if (!surfaceHolds(s, (uint32_t) (sy + sh), (uint32_t) (sx + sw))) {
+-		return;
++		return false;
+ 	}
+ 	/*
+ 	 * the rectangle on the panel, worked out in 64 bits: the request's numbers are the caller's, and a
+@@ -1108,18 +1557,18 @@ IOMobileFramebuffer::drawLayer(MiniIOSurface * s, const int32_t * src, const int
+ 	int64_t qy1 = ((int64_t) dy + dh) * fPanelHeight / fHeight;
+ 
+ 	if (qx0 < -DST_LIMIT || qy0 < -DST_LIMIT || qx1 > DST_LIMIT || qy1 > DST_LIMIT) {
+-		return;
++		return false;
+ 	}
+ 	px0 = (int32_t) qx0;
+ 	py0 = (int32_t) qy0;
+ 	px1 = (int32_t) qx1;
+ 	py1 = (int32_t) qy1;
+ 	if (px1 <= px0 || py1 <= py0) {
+-		return;
++		return false;
+ 	}
+ 	/* nothing of it on the panel: nothing to draw (and the columns below are only worked out for ones that are) */
+ 	if (px1 <= 0 || px0 >= (int32_t) fPanelWidth || py1 <= 0 || py0 >= (int32_t) fPanelHeight) {
+-		return;
++		return false;
+ 	}
+ 	/* (blending, a row of the picture mixed from two: room for it, for every one who draws rows) */
+ 	if (filter && fBlendRowSize < (uint32_t) sw) {
+@@ -1187,7 +1636,7 @@ IOMobileFramebuffer::drawLayer(MiniIOSurface * s, const int32_t * src, const int
+ 	job.scan = fSettling ? 0 : fBeamScan;
+ 	if (fThreads <= 1 || fDiff || fHelpersStarted + 1 < fThreads) {
+ 		drawRows(&job, job.ry0, job.ry1, fBlendRow);
+-		return;
++		return true;
+ 	}
+ 	/* shared out: the helpers take their rows, this thread the first share, then waits for them */
+ 	IOLockLock(fHelperLock);
+@@ -1213,6 +1662,7 @@ IOMobileFramebuffer::drawLayer(MiniIOSurface * s, const int32_t * src, const int
+ 		IOLockSleep(fHelperLock, &fHelpersBusy, THREAD_UNINT);
+ 	}
+ 	IOLockUnlock(fHelperLock);
++	return true;
+ }
+ 
+ /*
+@@ -1312,12 +1762,22 @@ IOMobileFramebuffer::presenter(void)
+ 	nanoseconds_to_absolutetime(SETTLE_MS * NSEC_PER_MSEC, &settleTime);
+ 
+ 	for (;;) {
++		captureScreen();
+ 		IOLockLock(fSwapLock);
+ 		while (fSwapsWaiting == 0) {
+ 			uint64_t deadline;
+ 
+ 			if (!unsettled) {
+-				IOLockSleep(fSwapLock, fSwap, THREAD_UNINT);
++				if (fDisplay == NULL) {
++					IOLockSleep(fSwapLock, fSwap, THREAD_UNINT);
++				} else {
++					clock_interval_to_deadline(25, kMillisecondScale, &deadline);
++					if (IOLockSleepDeadline(fSwapLock, fSwap, deadline, THREAD_UNINT) == THREAD_TIMED_OUT) {
++						IOLockUnlock(fSwapLock);
++						captureScreen();
++						IOLockLock(fSwapLock);
++					}
++				}
+ 				continue;
+ 			}
+ 			clock_interval_to_deadline(SETTLE_MS, NSEC_PER_MSEC, &deadline);
+@@ -1338,12 +1798,12 @@ IOMobileFramebuffer::presenter(void)
+ 					bool reused = false;
+ 
+ 					for (unsigned layer = 0; layer < SWAP_LAYERS; layer++) {
+-						reused = reused || (surfaces[layer] != NULL && surfaces[layer]->drawn != shownDrawn[layer]);
++						reused = reused || (surfaces[layer] != NULL && __atomic_load_n(&surfaces[layer]->drawn, __ATOMIC_ACQUIRE) != shownDrawn[layer]);
+ 					}
+ 					if (reused) {
+ 						fStatSettleReused++;
+ 					} else {
+-						settle(swap, surfaces);
++						settle(swap, surfaces, shownDrawn);
+ 					}
+ 				}
+ 				for (unsigned layer = 0; layer < SWAP_LAYERS; layer++) {
+@@ -1374,12 +1834,11 @@ IOMobileFramebuffer::presenter(void)
+ 			fastFrames = lastFrame != 0 && now - lastFrame <= settleTime ? fastFrames + 1 : 0;
+ 			fFilterFrame = fastFrames < FAST_FRAMES;
+ 			for (unsigned layer = 0; layer < SWAP_LAYERS; layer++) {
+-				shownDrawn[layer] = surfaces[layer] != NULL ? surfaces[layer]->drawn : 0;
++				shownDrawn[layer] = surfaces[layer] != NULL ? __atomic_load_n(&surfaces[layer]->drawn, __ATOMIC_ACQUIRE) : 0;
+ 			}
+-			show(swap, surfaces);
++			unsettled = show(swap, surfaces, shownDrawn) && gFilter == 2 && !fFilterFrame;
+ 			lastFrame = mach_absolute_time();
+ 		}
+-		unsettled = gFilter == 2 && !fFilterFrame;
+ 		/*
+ 		 * The surfaces are let go of as soon as their pixels are in the panel's memory, not when the next frame comes:
+ 		 * held, they were in use to CoreAnimation, which had no surface to draw the next frame into while that one
+@@ -1401,14 +1860,15 @@ IOMobileFramebuffer::presenter(void)
+  * them, nothing else (no turn to wait for, no swap to hand on, nothing counted). Its surfaces were held since.
+  */
+ void
+-IOMobileFramebuffer::settle(const uint8_t * swap, MiniIOSurface ** surfaces)
++IOMobileFramebuffer::settle(const uint8_t * swap, MiniIOSurface ** surfaces, const uint32_t * generations)
+ {
+ 	int32_t src[4], dst[4];
+ 
+-	if (!fGraphics) {
++	if (!fGraphics || !beginFrame(false)) {
+ 		return;
+ 	}
+ 	fSettling = true;
++	bool drew = false;
+ 	for (unsigned layer = 0; layer < SWAP_LAYERS; layer++) {
+ 		MiniIOSurface * s = surfaces[layer];
+ 
+@@ -1417,35 +1877,62 @@ IOMobileFramebuffer::settle(const uint8_t * swap, MiniIOSurface ** surfaces)
+ 		}
+ 		memcpy(src, swap + SWAP_SOURCE(layer), sizeof(src));
+ 		memcpy(dst, swap + SWAP_DEST(layer), sizeof(dst));
+-		drawLayer(s, src, dst);
++		drew |= drawLayer(s, src, dst);
+ 	}
+ 	fSettling = false;
+-	fStatSettled++;
++	for (unsigned layer = 0; layer < SWAP_LAYERS; layer++) {
++		if (surfaces[layer] && __atomic_load_n(&surfaces[layer]->drawn, __ATOMIC_ACQUIRE) != generations[layer]) {
++			fChangedSources++;
++			return;
++		}
++	}
++	if (drew && finishFrame()) {
++		fStatSettled++;
++	}
+ }
+ 
+ /* A swap's surfaces onto the panel, once the GPU is done with them. */
+-void
+-IOMobileFramebuffer::show(const uint8_t * swap, MiniIOSurface ** surfaces)
++bool
++IOMobileFramebuffer::show(const uint8_t * swap, MiniIOSurface ** surfaces, const uint32_t * generations)
+ {
+ 	uint32_t set = swapWord(swap, SWAP_LAYERS_SET);
+ 	uint64_t began = mach_absolute_time(), nanos, ready, shown, drawn;
+ 	uint32_t layers = 0;
+ 	MiniIOSurface * recorded = NULL;
+-	bool report;
++	bool report, gpuReady = true;
+ 
++	if (gPageFlip != 0 && !fDisplayReported) {
++		fDisplayReported = true;
++		IOLog("MiniIOMobileFramebuffer: first-swap handoff %s, geometry %ux%u stride=%u boot=%#llx PAR=%#llx reserve=%#llx\n",
++		    fDisplayProbe, fPanelWidth, fPanelHeight, fRowBytes, (uint64_t)vinfo.v_physaddr, fBootMMU, fDisplayPA);
++		IOLog("MiniIOMobileFramebuffer: VB2 blank=%u..%u firmwareAttr=%#x slotAttr=%#x sourceSync=1\n",
++		    fBlankStart, fPanelLines, (unsigned)fBootMemAttr,
++		    fDisplay ? (unsigned)(displayTranslation(displaySlot(0)) >> 56) : 0);
++	}
+ 	for (unsigned layer = 0; layer < SWAP_LAYERS; layer++) {
+-		if (surfaces[layer] != NULL && !MiniIOSurfaceDrawn(surfaces[layer], SWAP_GPU_MS)) {
+-			IOLog("MiniIOMobileFramebuffer: swap %u: the GPU is not done with surface %u after %u ms; shown as it is\n",
+-			    swapWord(swap, SWAP_ID), swapWord(swap, SWAP_SURFACE(layer)), SWAP_GPU_MS);
++		if (surfaces[layer] == NULL) {
++			continue;
++		}
++		if (fDisplay != NULL ? !MiniIOSurfaceSyncRead(surfaces[layer], generations[layer], SWAP_GPU_MS) :
++		    !MiniIOSurfaceDrawn(surfaces[layer], SWAP_GPU_MS)) {
++			if (__atomic_load_n(&surfaces[layer]->drawn, __ATOMIC_ACQUIRE) != generations[layer]) {
++				fChangedSources++;
++				gpuReady = false;
++				continue;
++			}
++			gpuReady = false;
++			IOLog("MiniIOMobileFramebuffer: swap %u: GPU timed out on surface %u after %u ms; %s\n",
++			    swapWord(swap, SWAP_ID), swapWord(swap, SWAP_SURFACE(layer)), SWAP_GPU_MS,
++			    fDisplay != NULL ? "keeping the previous frame" : "showing as is");
+ 		}
+ 	}
+ 	fStatWaiting += mach_absolute_time() - began;
+ 	began = ready = mach_absolute_time();
+-	fBeamScan = fBeamIntf != 0 ? beamNextScan(began) : 0;
+-	if (fBeamIntf != 0) {
++	fBeamScan = fDisplay == NULL && fBeamIntf != 0 ? beamNextScan(began) : 0;
++	if (fBeamScan != 0) {
+ 		/* (on the panel when that scan reads it: that is the beat now, kept by the panel) */
+ 		fStatOnBeat++;
+-	} else if (gOnTheBeat) {
++	} else if (fDisplay == NULL && gOnTheBeat) {
+ 		uint64_t period, aim, next;
+ 
+ 		nanoseconds_to_absolutetime(NSEC_PER_SEC / refreshHz(), &period);
+@@ -1476,6 +1963,16 @@ IOMobileFramebuffer::show(const uint8_t * swap, MiniIOSurface ** surfaces)
+ 	fSwapsWaiting--;
+ 	IOLockWakeup(fSwapLock, &fSwapsWaiting, true);
+ 	IOLockUnlock(fSwapLock);
++	const bool clearBottom = swapWord(swap, SWAP_SURFACE(0)) == 0 && (set & 1) && fGraphics;
++	int32_t bottom[4];
++	memcpy(bottom, swap + SWAP_DEST(0), sizeof(bottom));
++	const bool fullBottom = surfaces[0] != NULL && !fDiff &&
++	    ((bottom[2] <= 0 || bottom[3] <= 0) ||
++	     (bottom[0] == 0 && bottom[1] == 0 && bottom[2] == (int32_t)fWidth && bottom[3] == (int32_t)fHeight));
++	if ((!gpuReady && fDisplay != NULL) || !beginFrame(clearBottom || fullBottom)) {
++		return false;
++	}
++	bool drew = false;
+ 	IOLockLock(fLock);
+ 	if (fLastFrame != 0) {
+ 		absolutetime_to_nanoseconds(began - fLastFrame, &nanos);
+@@ -1509,10 +2006,11 @@ IOMobileFramebuffer::show(const uint8_t * swap, MiniIOSurface ** surfaces)
+ 		}
+ 		if (sid == 0) {
+ 			/* the bottom layer taken away: nothing is shown, the screen is black */
+-			if (layer == 0 && (set & 1) && fGraphics) {
++			if (layer == 0 && clearBottom) {
+ 				for (uint32_t y = 0; y < fPanelHeight; y++) {
+-					bzero(fBase + (size_t) y * fRowBytes, (size_t) fPanelWidth * 4);
++					bzero(fDrawBase + (size_t) y * fRowBytes, (size_t) fPanelWidth * 4);
+ 				}
++				drew = true;
+ 			}
+ 			continue;
+ 		}
+@@ -1536,15 +2034,34 @@ IOMobileFramebuffer::show(const uint8_t * swap, MiniIOSurface ** surfaces)
+ 				fGraphics = true;
+ 				PE_initialize_console(NULL, kPEGraphicsMode);
+ 			}
+-			drawLayer(s, src, dst);
+-			if (layer == 0) {
++			const bool drawnLayer = drawLayer(s, src, dst);
++			drew |= drawnLayer;
++			if (layer == 0 && drawnLayer) {
+ 				recorded = s;   /* (recorded once the frame is in the panel's memory: see below) */
+-				gShownSurface = sid;
+ 			}
+ 		}
+ 	}
++	/* A completed fence is not a lease. Reject the entire staged frame if
++	 * a producer reused an input while the scaler's workers were reading. */
++	if (fDisplay != NULL) {
++		for (unsigned layer = 0; layer < SWAP_LAYERS; layer++) {
++			if (surfaces[layer] && __atomic_load_n(&surfaces[layer]->drawn, __ATOMIC_ACQUIRE) != generations[layer]) {
++				fChangedSources++;
++				IOLockUnlock(fLock);
++				return false;
++			}
++		}
++	}
++	if (fDisplay != NULL && (!drew || (fullBottom && recorded == NULL) || !finishFrame())) {
++		IOLockUnlock(fLock);
++		return false;
++	}
+ 	drawn = mach_absolute_time();
++	if (fDisplay != NULL) {
++		shown = drawn;
++	}
+ 	if (recorded != NULL) {
++		gShownSurface = swapWord(swap, SWAP_SURFACE(0));
+ 		record(recorded);
+ 	}
+ 	fSwapsShown++;
+@@ -1580,6 +2097,12 @@ IOMobileFramebuffer::show(const uint8_t * swap, MiniIOSurface ** surfaces)
+ 		    waiting / fStatFrames / NSEC_PER_USEC, fStatOnBeat, fStatOnBeat ? beat / fStatOnBeat / NSEC_PER_USEC : 0,
+ 		    fStatHeld, fStatLost, fStatSwapsLate, fStatSettled, fStatScansMissed, fStatScans);
+ 		fStatScans = fStatScansMissed = 0;
++		if (fDisplay != NULL) {
++			IOLog("MiniIOMobileFramebuffer: DPU flips=%u skipped=%u failed=%u; firmware copies=%u late=%u max=%llu us; snapshots=%u\n",
++			    fFlipDone, fFlipSkipped, fFlipFailed, fBootCopies, fBootLate, fBootCopyMax, fScreenCopies);
++			IOLog("MiniIOMobileFramebuffer: VB2 postLines=%u..%u underrun=%u changedSource=%u copyGE3000us=%u\n",
++			    fEarliestLine, fLatestLine, fUnderruns, fChangedSources, fCopyOver3ms);
++		}
+ 		if (fBeamIntf != 0) {
+ 			char shares[8 * 24] = "";
+ 			size_t at = 0;
+@@ -1626,6 +2149,7 @@ IOMobileFramebuffer::show(const uint8_t * swap, MiniIOSurface ** surfaces)
+ 		fStatSince = 0;
+ 	}
+ 	IOLockUnlock(fLock);
++	return true;
+ }
+ 
+ /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+diff --git a/xnu/files/iokit/Kernel/MiniIOSurface.cpp b/xnu/files/iokit/Kernel/MiniIOSurface.cpp
+index 5413c2b..ded58ee 100644
+--- a/xnu/files/iokit/Kernel/MiniIOSurface.cpp
++++ b/xnu/files/iokit/Kernel/MiniIOSurface.cpp
+@@ -73,6 +73,7 @@ enum {
+ };
+ 
+ #define kSurfaceLockReadOnly    1u
++#define kSurfaceLockAvoidSync   2u
+ 
+ #define MINISURF_TABLE_SIZE     16384
+ #define MINISURF_MAX_DIMENSION  16384
+@@ -149,15 +150,26 @@ static uint32_t         gSurfacesNotKept[2];    /* memory not kept: somebody els
+ static IOLock *         gSurfaceKeptLock;
+ static thread_call_t    gSurfaceClearing;
+ static uint32_t         gSurfacesGivenAgain;    /* for MiniIOSurfaceCost() */
+-/* boot-arg surf_clear=0: kept memory is given out as it is (to see what the clearing costs; a surface is then not all zeroes) */
+-static TUNABLE(uint32_t, gSurfaceClear, "surf_clear", 1);
++// Redwood: prepare owned write-back pages before the surface becomes visible.
++// Imported backing stores are never cleared. Run outside gSurfaceKeptLock.
++static void
++redwoodZeroSurface(IOBufferMemoryDescriptor *memory)
++{
++    uintptr_t start = (uintptr_t)memory->getBytesNoCopy();
++    vm_size_t length = memory->getCapacity();
++    bzero((void *)start, length);
++    for (uintptr_t line = start & ~(uintptr_t)63; line < start + length; line += 64)
++        __asm__ volatile ("dc cvac, %0" :: "r"(line) : "memory");
++    __asm__ volatile ("dsb sy" ::: "memory");
++}
++
+ /* boot-arg surf_wrap=0: surfaces around the client's pictures refused, as before methodWrapClientImage (for comparing) */
+ static TUNABLE(uint32_t, gSurfaceWrap, "surf_wrap", 1);
+ 
+ void
+ MiniIOSurfaceClearKept(void)
+ {
+-	if (gSurfaceKeptLock == NULL || !gSurfaceClear) {
++	if (gSurfaceKeptLock == NULL) {
+ 		return;
+ 	}
+ 	IOLockLock(gSurfaceKeptLock);
+@@ -169,7 +181,7 @@ MiniIOSurfaceClearKept(void)
+ 		}
+ 		gSurfaceKept[i].busy = true;
+ 		IOLockUnlock(gSurfaceKeptLock);
+-		bzero(memory->getBytesNoCopy(), memory->getCapacity());
++		redwoodZeroSurface(memory);
+ 		IOLockLock(gSurfaceKeptLock);
+ 		gSurfaceKept[i].busy = false;
+ 		gSurfaceKept[i].clear = true;
+@@ -206,12 +218,13 @@ surfaceMemory(vm_size_t bytes)
+ 		gSurfacesGivenAgain += memory != NULL;
+ 		IOLockUnlock(gSurfaceKeptLock);
+ 		if (memory != NULL && !clear) {
+-			bzero(memory->getBytesNoCopy(), gSurfaceClear ? bytes : PAGE_SIZE);
++			redwoodZeroSurface(memory);
+ 		}
+ 	}
+ 	if (memory == NULL) {
+ 		memory = IOBufferMemoryDescriptor::inTaskWithOptions(kernel_task, kIODirectionInOut | kIOMemoryKernelUserShared, bytes,
+ 		    PAGE_SIZE);
++	    if (memory != NULL) redwoodZeroSurface(memory);
+ 	}
+ 	return memory;
+ }
+@@ -257,7 +270,7 @@ surfaceMemoryBack(IOBufferMemoryDescriptor * memory)
+ 			evicted->release();
+ 		}
+ 		if (memory == NULL) {
+-			if (gSurfaceClear) {
++			{
+ 				AbsoluteTime deadline;
+ 
+ 				clock_interval_to_deadline(SURFACE_CLEAR_MS, kMillisecondScale, &deadline);
+@@ -1888,10 +1901,52 @@ IOSurfaceRootUserClient::lockCommon(uint32_t sid, uint32_t options, user_addr_t
+ 	return kIOReturnSuccess;
+ }
+ 
++/* Backport of HakiOS 8aa0667c for the 16.5 surface ABI. Never wait with
++ * gSurfaceLock held. Publish a cache sync only for the generation we waited for. */
++bool
++MiniIOSurfaceSyncRead(MiniIOSurface * s, uint32_t fence, uint64_t milliseconds)
++{
++	if (fence != __atomic_load_n(&s->drawn, __ATOMIC_ACQUIRE)) {
++		return false;
++	}
++	if (!fence || __atomic_load_n(&s->cpuSynced, __ATOMIC_ACQUIRE) == fence) {
++		return true;
++	}
++	if (!MiniIOSurfaceDrawn(s, milliseconds) || s->kpixels == NULL ||
++	    fence != __atomic_load_n(&s->drawn, __ATOMIC_ACQUIRE)) {
++		return false;
++	}
++	const uintptr_t begin = (uintptr_t)s->kpixels;
++	for (uintptr_t p = begin & ~(uintptr_t)63; p < begin + s->info.allocSize; p += 64) {
++		__asm__ volatile("dc civac, %0" :: "r"(p) : "memory");
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++	if (fence != __atomic_load_n(&s->drawn, __ATOMIC_ACQUIRE)) {
++		return false;
++	}
++	__atomic_store_n(&s->cpuSynced, fence, __ATOMIC_RELEASE);
++	return true;
++}
++
+ IOReturn
+ IOSurfaceRootUserClient::trapLock(void * p1, void * p2, void * p3, void * p4, void * p5, void * p6)
+ {
+-	return lockCommon((uint32_t) (uintptr_t) p1, (uint32_t) (uintptr_t) p2, (user_addr_t) (uintptr_t) p3);
++	const uint32_t sid = (uint32_t)(uintptr_t)p1, options = (uint32_t)(uintptr_t)p2;
++	if (!(options & kSurfaceLockAvoidSync)) {
++		IOLockLock(gSurfaceLock);
++		struct minisurf_client_ref * ref = findRef(sid, false);
++		MiniIOSurface * s = ref ? ref->surface : NULL;
++		if (s) {
++			s->retain();
++		}
++		IOLockUnlock(gSurfaceLock);
++		if (s) {
++			/* As in upstream, keep the original lock API on timeout. */
++			MiniIOSurfaceSyncRead(s, __atomic_load_n(&s->drawn, __ATOMIC_ACQUIRE), 500);
++			s->release();
++		}
++	}
++	return lockCommon(sid, options, (user_addr_t)(uintptr_t)p3);
+ }
+ 
+ IOReturn
+diff --git a/xnu/files/iokit/Kernel/MiniIOSurface.h b/xnu/files/iokit/Kernel/MiniIOSurface.h
+index 30539e5..2593bce 100644
+--- a/xnu/files/iokit/Kernel/MiniIOSurface.h
++++ b/xnu/files/iokit/Kernel/MiniIOSurface.h
+@@ -118,6 +118,7 @@ public:
+ 	mach_vm_address_t               clientAddress;  /* ... and where it is there */
+ 	uint8_t *                       kpixels;        /* where the pixel memory starts in the kernel, either way */
+ 	uint32_t                        drawn;          /* the GPU's last submission that names the pixels (0: none; hakios.gpu.cpp) */
++	uint32_t                        cpuSynced;      /* GPU fence last made visible to CPU readers */
+ 	struct minisurf_result          info;           /* addresses not filled in */
+ 	struct minisurf_plane           planes[MINISURF_MAX_PLANES];
+ 	OSDictionary *                  values;
+@@ -165,6 +166,7 @@ void            MiniIOSurfaceCost(uint32_t * made, uint64_t * making, uint32_t *
+ void            MiniIOSurfaceClearKept(void);
+ /* Wait, for so many milliseconds at most, until the GPU is done with a surface's pixels (hakios.gpu.cpp). */
+ bool            MiniIOSurfaceDrawn(MiniIOSurface * surface, uint64_t milliseconds);
++bool            MiniIOSurfaceSyncRead(MiniIOSurface * surface, uint32_t fence, uint64_t milliseconds);
+ MiniIOSurface * MiniIOSurfaceCreateSimple(uint32_t width, uint32_t height, uint32_t pixelFormat);
+ void            MiniIOSurfaceDrop(MiniIOSurface * surface);
+ /* A Mach send right for the surface in the task (what IOSurfaceCreateMachPort gives); 0 on failure. */
+diff --git a/xnuloader/loader.c b/xnuloader/loader.c
+index 422f9d3..0414895 100644
+--- a/xnuloader/loader.c
++++ b/xnuloader/loader.c
+@@ -11,6 +11,7 @@
+  */
+ #include "efi.h"
+ #include "identity.h"         /* who Darwin shall think we are: from the iPhone's own device tree (mkidentity.py) */
++#include "../xnu/files/iokit/Kernel/HakiosDisplayHandoff.h"
+ 
+ /* ------------------------------------------------------------------------ */
+ /* Fixed conventions shared with the boot shim, the packer and the kernel   */
+@@ -347,7 +348,10 @@ static void hc_take_back(const char *when);
+ static void
+ write_logs(const char *klog, uint64_t klog_len)
+ {
+-	efi_block_io *bio = find_log_partition();
++	/* Dual boot: keep the diagnostic log in memory only. */
++    compose_logs(klog, klog_len);
++    return;
++    efi_block_io *bio = find_log_partition();
+ 
+ 	compose_logs(klog, klog_len);
+ 	if (bio == NULL) {
+@@ -1534,7 +1538,7 @@ ufs_survey(void)
+  * whatever userdata the phone has, with a GUID of its own (BLOCK_DARWIN_FIRST/LAST and _UNIQ were
+  * the first phone's, and no write was ever served on another); they are printed instead.
+  */
+-#define BLOCK_WRITE_FIRST  2042368ULL                  /* darwin's blocks of 4096: past both cryptexes */
++#define BLOCK_WRITE_FIRST  2173440ULL                  /* darwin's blocks of 4096: past both cryptexes */
+ #define BLOCK_DARWIN_MIN   5242875ULL                  /* blocks of 4096: the first phone's darwin, the layout's */
+ #define BLOCK_DARWIN_TYPE  { 0x7c3457ef, 0x0000, 0x11aa, { 0xaa, 0x11, 0x00, 0x30, 0x65, 0x43, 0xec, 0xac } }
+ 
+@@ -1892,7 +1896,7 @@ block_is_darwin(const efi_partition_info *info, const efi_block_io *bio, const s
+ 		/* the first unit UEFI lists: this firmware's device paths say no logical unit number
+ 		 * (device_path_print finds no 3.19 node), so bp->lun is 0xff for every unit */
+ 		why = "it is not on the first logical unit";
+-	} else if (bp->block_size != 4096 || bp->blocks < BLOCK_DARWIN_MIN ||
++	} else if (bp->block_size != 4096 || bp->blocks != 5243387ULL || info->start_lba != 56614400ULL || info->end_lba != 61857786ULL ||
+ 	    info->end_lba - info->start_lba + 1 != bp->blocks) {
+ 		why = "it is not 20 GiB in blocks of 4096";
+ 	} else if (bio->media->read_only) {
+@@ -2709,6 +2713,29 @@ static struct {
+ } SCREEN;
+ static uint64_t win_base, win_size; /* XNU's physical memory window, claimed once */
+ static uint64_t resident_rd_size;   /* root image kept at win_base + RESIDENT_RD_OFFSET, 0 if none */
++static struct hakios_display_handoff *display_handoff;
++
++static void
++reserve_display_buffers(void)
++{
++	if (PLAT != &platform_redwood || SCREEN.width != HAKIOS_FB_WIDTH ||
++	    SCREEN.height != HAKIOS_FB_HEIGHT || SCREEN.stride != HAKIOS_FB_STRIDE) {
++		return;
++	}
++	/* Keep the firmware's splash/DFPS region, XNUP and the main XNU window intact. */
++	uint64_t pa = PAYLOAD_BASE - 1;
++	const uint64_t pages = (HAKIOS_FB_RESERVE + HAKIOS_FB_ALIGN - 4096) / 4096;
++	if (EFI_ERROR(BS->allocate_pages(AllocateMaxAddress, EfiLoaderData, pages, &pa))) {
++		print("display: could not reserve page-flip buffers\n");
++		return;
++	}
++	pa = (pa + HAKIOS_FB_ALIGN - 1) & ~((uint64_t)HAKIOS_FB_ALIGN - 1);
++	display_handoff = (struct hakios_display_handoff *)(uintptr_t)pa;
++	memset(display_handoff, 0, sizeof(*display_handoff));
++	display_handoff->magic = HAKIOS_FB_MAGIC;
++	clean_dcache(pa, pa + sizeof(*display_handoff));
++	print("display: reserved %d bytes below XNUP at %x\n", (uint64_t)HAKIOS_FB_RESERVE, pa);
++}
+ static char last_result[64] = "idle";
+ 
+ static void
+@@ -3236,6 +3263,14 @@ run_kernel(int have_checkpoint, uint64_t checkpoint)
+ 
+ 	dt_begin(&w, "chosen");
+ 	dt_prop(&w, "random-seed", seed, sizeof(seed));
++	if (display_handoff != NULL) {
++		display_handoff->request = 0;
++		display_handoff->completed = 0;
++		display_handoff->visible_slot = 0;
++		uint64_t display_pa = (uint64_t)(uintptr_t)display_handoff;
++		clean_dcache(display_pa, display_pa + sizeof(*display_handoff));
++		dt_prop_u64(&w, HAKIOS_FB_ADT_PROPERTY, display_pa);
++	}
+ 	dt_prop_u64(&w, "dram-base", phys_base);
+ 	dt_prop_u64(&w, "dram-size", win_size);
+ 	dt_prop_u32(&w, "debug-enabled", 1);
+@@ -3246,6 +3281,25 @@ run_kernel(int have_checkpoint, uint64_t checkpoint)
+ 	dt_prop_str(&w, "psci-method", plat->psci_hvc ? "hvc" : "smc");
+ 	/* the time now, by the firmware's clock (the kernel has no real-time clock driver) */
+ 	uint64_t epoch = firmware_epoch();
++    /* This U-Boot build has no RTC. Android may leave one Unix timestamp
++     * in the last reserved padding block before HFS+. Read, never write.
++     * No text from disk enters the command line. */
++    if (!epoch && block_write_part >= 0) {
++        efi_block_io *b = block_bios[block_write_part];
++        if (!EFI_ERROR(b->read_blocks(b, b->media->media_id, BLOCK_WRITE_FIRST - 1, 4096, ufs_buffer)) &&
++            memcmp(ufs_buffer, "D165CLK ", 8)==0) {
++            uint64_t v = 0;
++            const unsigned char *digits=(const unsigned char *)ufs_buffer+8;
++            for (unsigned j=0; j<10; ++j) {
++                if (digits[j]<'0' || digits[j]>'9') { v=0; break; }
++                v=v*10+digits[j]-'0';
++            }
++            if (v>=1704067200ULL && v<4102444800ULL && digits[10]=='\n') {
++                epoch=v;
++                print("redwood: boot clock from Android handoff\n");
++            }
++        }
++    }
+ 	if (epoch != 0) {
+ 		dt_prop_u64(&w, "boot-epoch", epoch);
+ 	}
+@@ -3787,6 +3841,97 @@ fb_reply_data(uint64_t len)
+ 	usb_tx((const uint8_t *)msg, 12);
+ }
+ 
++static void
++fb_send_data(const uint8_t *data, uint64_t len)
++{
++	fb_reply_data(len);
++	for (uint64_t sent = 0; sent < len;) {
++		uint64_t chunk = len - sent > USB_CHUNK ? USB_CHUNK : len - sent;
++		if (usb_tx(data + sent, chunk) < 0) {
++			return;
++		}
++		sent += chunk;
++	}
++	fb_reply("OKAY", "");
++}
++
++static char screen_crc[11];
++
++static void
++screen_hex(char size[11], uint64_t bytes)
++{
++	size[0] = '0';
++	size[1] = 'x';
++	for (int i = 0; i < 8; i++) {
++		size[2 + i] = "0123456789abcdef"[(bytes >> (28 - 4 * i)) & 0xf];
++	}
++	size[10] = 0;
++}
++
++static void
++screen_size_hex(char size[11])
++{
++	screen_hex(size, (uint64_t)SCREEN.stride * SCREEN.height);
++}
++
++/* Only on an explicit capture. The USB command loop owns the snapshot
++ * until every chunk has left, so this digest covers one immutable frame. */
++static uint32_t
++screen_crc32(const uint8_t *p, uint64_t bytes)
++{
++	uint32_t table[256];
++	for (uint32_t i = 0; i < 256; ++i) {
++		uint32_t c = i;
++		for (unsigned j = 0; j < 8; ++j) {
++			c = (c >> 1) ^ (0xedb88320u & (0u - (c & 1)));
++		}
++		table[i] = c;
++	}
++	uint32_t crc = 0xffffffffu;
++	while (bytes--) {
++		crc = table[(crc ^ *p++) & 255] ^ (crc >> 8);
++	}
++	return ~crc;
++}
++
++static const uint8_t *
++screen_snapshot(int busy)
++{
++	if (display_handoff == NULL) {
++		return busy ? NULL : (const uint8_t *)(uintptr_t)SCREEN.base;
++	}
++	uint64_t base = (uint64_t)(uintptr_t)display_handoff;
++	uint64_t snapshot = base + HAKIOS_FB_SNAPSHOT;
++	if (busy) {
++		uint32_t request = display_handoff->request + 1;
++		if (request == 0) {
++			request = 1;
++		}
++		__atomic_store_n(&display_handoff->request, request, __ATOMIC_RELEASE);
++		clean_dcache((uintptr_t)&display_handoff->request, (uintptr_t)&display_handoff->request + sizeof(request));
++		/* A hung or not yet initialized presenter must never export live memory. */
++		for (unsigned i = 0; i < 400; i++) {
++			uintptr_t completed = (uintptr_t)&display_handoff->completed;
++			flush_dcache(completed, completed + sizeof(display_handoff->completed));
++			if (__atomic_load_n(&display_handoff->completed, __ATOMIC_ACQUIRE) == request) {
++				flush_dcache(snapshot, snapshot + HAKIOS_FB_BYTES);
++				return (const uint8_t *)(uintptr_t)snapshot;
++			}
++			BS->stall(1000);
++		}
++		return NULL;
++	}
++	uintptr_t visible = (uintptr_t)&display_handoff->visible_slot;
++	flush_dcache(visible, visible + sizeof(display_handoff->visible_slot));
++	uint32_t slot = __atomic_load_n(&display_handoff->visible_slot, __ATOMIC_ACQUIRE);
++	uint64_t source = SCREEN.base;
++	if (slot >= 1 && slot <= HAKIOS_FB_SLOTS) {
++		source = base + HAKIOS_FB_ALIGN + (slot - 1) * HAKIOS_FB_SLOT_BYTES;
++	}
++	memcpy((void *)(uintptr_t)snapshot, (const void *)(uintptr_t)source, HAKIOS_FB_BYTES);
++	return (const uint8_t *)(uintptr_t)snapshot;
++}
++
+ static int
+ starts_with(const char *s, const char *prefix)
+ {
+@@ -3829,6 +3974,14 @@ fb_command(char *cmd)
+ 				fb_reply("OKAY", download_to_ramdisk ? "0xffffffff" : "0x03f00000");
+ 			} else if (str_eq(var, "result")) {
+ 				fb_reply("OKAY", last_result);
++			} else if (str_eq(var, "hakios-screen-crc32")) {
++				fb_reply("OKAY", screen_crc);
++			} else if (SCREEN.base != 0 && (str_eq(var, "max-fetch-size") || str_eq(var, "partition-size:hakios-screen"))) {
++				char size[11];
++				screen_size_hex(size);
++				fb_reply("OKAY", size);
++			} else if (str_eq(var, "has-slot:hakios-screen")) {
++				fb_reply("OKAY", "no");
+ 			} else if (str_eq(var, "screen") && SCREEN.base != 0) {
+ 				/* width height bytes-per-row */
+ 				uint32_t mark = log_len;
+@@ -3921,23 +4074,35 @@ fb_command(char *cmd)
+ 				fb_reply("FAIL", "short download");
+ 			}
+ 		} else if (starts_with(cmd, "upload")) {
+-			uint64_t sent = 0;
+-			fb_reply_data(staged_len);
+-			while (sent < staged_len) {
+-				uint64_t chunk = staged_len - sent > USB_CHUNK ? USB_CHUNK : staged_len - sent;
+-				if (usb_tx((const uint8_t *)staged_data + sent, chunk) < 0) {
+-					break;
+-				}
+-				sent += chunk;
++		fb_send_data((const uint8_t *)staged_data, staged_len);
++		} else if (starts_with(cmd, "fetch:hakios-screen:")) {
++			screen_crc[0] = 0;
++			/* Fastboot asks for the whole virtual read-only image in one request. */
++			const char prefix[] = "fetch:hakios-screen:0x00000000:";
++			char size[11];
++			screen_size_hex(size);
++			if (SCREEN.base == 0 || !starts_with(cmd, prefix) || !str_eq(cmd + sizeof(prefix) - 1, size)) {
++				fb_reply("FAIL", "expected whole screen at offset zero");
++				return;
+ 			}
+-			fb_reply("OKAY", "");
++			const uint8_t *snapshot = screen_snapshot(busy);
++			if (snapshot == NULL) {
++				fb_reply("FAIL", "no completed screen snapshot");
++				return;
++			}
++			screen_hex(screen_crc, screen_crc32(snapshot, (uint64_t)SCREEN.stride * SCREEN.height));
++			fb_send_data(snapshot, (uint64_t)SCREEN.stride * SCREEN.height);
+ 		} else if (starts_with(cmd, "oem screenshot")) {
+-			/* stage the raw framebuffer; "getvar screen" gives its geometry */
+ 			if (SCREEN.base == 0) {
+ 				fb_reply("FAIL", "no display");
+ 				return;
+ 			}
+-			staged_data = (const char *)(uintptr_t)SCREEN.base;
++			const uint8_t *snapshot = screen_snapshot(busy);
++			if (snapshot == NULL) {
++				fb_reply("FAIL", "no completed screen snapshot");
++				return;
++			}
++			staged_data = (const char *)snapshot;
+ 			staged_len = (uint64_t)SCREEN.stride * SCREEN.height;
+ 			fb_reply("OKAY", "");
+ 		} else if (starts_with(cmd, "oem recording")) {
+@@ -4351,12 +4516,21 @@ efi_main(efi_handle image, efi_system_table *st)
+ 		print("display %d x %d at %x\n", (uint64_t)SCREEN.width, (uint64_t)SCREEN.height, SCREEN.base);
+ 	}
+ 	print("platform %s\n", PLAT->name);
++	reserve_display_buffers();
+ 
+ 	install_exception_hook();
+ 	wdt_arm();
+ 
+ 	int have_payload = parse_payload(&pi, 0);
+-	if (have_payload && pi.usb_mode && usb_start()) {
++	if (have_payload && pi.usb_mode) {
++		print("usb: starting XNULOADER command transport\n");
++		flush_log();  /* keep a breadcrumb even if the firmware's USB call hangs */
++		if (!usb_start()) {
++			print("usb: command transport failed; resetting\n");
++			flush_log();
++			reboot();
++			return 0;
++		}
+ 		flush_log();
+ 		usb_command_loop();
+ 	}
+@@ -4364,6 +4538,9 @@ efi_main(efi_handle image, efi_system_table *st)
+ 	/* One-shot mode: run the kernel that came with the image, then reset. */
+ 	if (have_payload) {
+ 		run_kernel(0, 0);
++	} else {
++		print("payload: no usable XNUP image; resetting\n");
++		flush_log();
+ 	}
+ 	reboot();
+ 	return 0;

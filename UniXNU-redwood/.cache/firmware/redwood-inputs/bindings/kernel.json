@@ -1,0 +1,5237 @@
+{
+ "slide": -16777216,
+ "extents": [
+  {
+   "module": "com.apple.kpi.bsd",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076566016,
+   "size": 32076
+  },
+  {
+   "module": "com.apple.kpi.libkern",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076566144,
+   "size": 42848
+  },
+  {
+   "module": "com.apple.kpi.mach",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076566272,
+   "size": 7056
+  },
+  {
+   "module": "com.apple.kpi.iokit",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076566400,
+   "size": 132380
+  },
+  {
+   "module": "com.apple.kpi.private",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076566528,
+   "size": 84280
+  },
+  {
+   "module": "com.apple.kpi.unsupported",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076566656,
+   "size": 12620
+  },
+  {
+   "module": "com.apple.iokit.IONetworkingFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076566784,
+   "size": 8789
+  },
+  {
+   "module": "com.apple.iokit.IONetworkingFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076566784,
+   "size": 8789
+  },
+  {
+   "module": "com.apple.iokit.IONetworkingFamily",
+   "segment": "__DATA",
+   "va": 18446744005118902272,
+   "size": 1288
+  },
+  {
+   "module": "com.apple.iokit.IONetworkingFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005103976448,
+   "size": 25912
+  },
+  {
+   "module": "com.apple.driver.mDNSOffloadUserClient-Embedded",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076575616,
+   "size": 5073
+  },
+  {
+   "module": "com.apple.driver.mDNSOffloadUserClient-Embedded",
+   "segment": "__TEXT",
+   "va": 18446744005076575616,
+   "size": 5073
+  },
+  {
+   "module": "com.apple.driver.mDNSOffloadUserClient-Embedded",
+   "segment": "__DATA",
+   "va": 18446744005118903616,
+   "size": 300
+  },
+  {
+   "module": "com.apple.driver.mDNSOffloadUserClient-Embedded",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104002368,
+   "size": 2800
+  },
+  {
+   "module": "com.apple.iokit.IOSkywalkFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076580736,
+   "size": 12128
+  },
+  {
+   "module": "com.apple.iokit.IOSkywalkFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076580736,
+   "size": 12128
+  },
+  {
+   "module": "com.apple.iokit.IOSkywalkFamily",
+   "segment": "__DATA",
+   "va": 18446744005118903936,
+   "size": 2100
+  },
+  {
+   "module": "com.apple.iokit.IOSkywalkFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104005184,
+   "size": 47104
+  },
+  {
+   "module": "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076592896,
+   "size": 3173
+  },
+  {
+   "module": "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076592896,
+   "size": 3173
+  },
+  {
+   "module": "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+   "segment": "__DATA",
+   "va": 18446744005118906048,
+   "size": 296
+  },
+  {
+   "module": "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104052288,
+   "size": 2456
+  },
+  {
+   "module": "com.apple.iokit.IOStorageFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076596096,
+   "size": 8144
+  },
+  {
+   "module": "com.apple.iokit.IOStorageFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076596096,
+   "size": 8144
+  },
+  {
+   "module": "com.apple.iokit.IOStorageFamily",
+   "segment": "__DATA",
+   "va": 18446744005118906368,
+   "size": 945
+  },
+  {
+   "module": "com.apple.iokit.IOStorageFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104054784,
+   "size": 23568
+  },
+  {
+   "module": "com.apple.iokit.IOReportFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076604288,
+   "size": 2806
+  },
+  {
+   "module": "com.apple.iokit.IOReportFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076604288,
+   "size": 2806
+  },
+  {
+   "module": "com.apple.iokit.IOReportFamily",
+   "segment": "__DATA",
+   "va": 18446744005118907328,
+   "size": 296
+  },
+  {
+   "module": "com.apple.iokit.IOReportFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104078400,
+   "size": 3816
+  },
+  {
+   "module": "com.apple.driver.AppleARMPlatform",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076607104,
+   "size": 64555
+  },
+  {
+   "module": "com.apple.driver.AppleARMPlatform",
+   "segment": "__TEXT",
+   "va": 18446744005076607104,
+   "size": 64555
+  },
+  {
+   "module": "com.apple.driver.AppleARMPlatform",
+   "segment": "__DATA",
+   "va": 18446744005118907648,
+   "size": 5113
+  },
+  {
+   "module": "com.apple.driver.AppleARMPlatform",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104082240,
+   "size": 100072
+  },
+  {
+   "module": "com.apple.iokit.IOTimeSyncFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076671680,
+   "size": 43528
+  },
+  {
+   "module": "com.apple.iokit.IOTimeSyncFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076671680,
+   "size": 43528
+  },
+  {
+   "module": "com.apple.iokit.IOTimeSyncFamily",
+   "segment": "__DATA",
+   "va": 18446744005118912768,
+   "size": 1849
+  },
+  {
+   "module": "com.apple.iokit.IOTimeSyncFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104182336,
+   "size": 53936
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSPI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076715264,
+   "size": 4701
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSPI",
+   "segment": "__TEXT",
+   "va": 18446744005076715264,
+   "size": 4701
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSPI",
+   "segment": "__DATA",
+   "va": 18446744005118914624,
+   "size": 304
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSPI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104236288,
+   "size": 2600
+  },
+  {
+   "module": "com.apple.iokit.CoreAnalyticsFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076720000,
+   "size": 14532
+  },
+  {
+   "module": "com.apple.iokit.CoreAnalyticsFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076720000,
+   "size": 14532
+  },
+  {
+   "module": "com.apple.iokit.CoreAnalyticsFamily",
+   "segment": "__DATA",
+   "va": 18446744005118914944,
+   "size": 464
+  },
+  {
+   "module": "com.apple.iokit.CoreAnalyticsFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104238912,
+   "size": 8448
+  },
+  {
+   "module": "com.apple.kpi.dsep",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076734592,
+   "size": 4456
+  },
+  {
+   "module": "com.apple.driver.ApplePMGR",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076734720,
+   "size": 58826
+  },
+  {
+   "module": "com.apple.driver.ApplePMGR",
+   "segment": "__TEXT",
+   "va": 18446744005076734720,
+   "size": 58826
+  },
+  {
+   "module": "com.apple.driver.ApplePMGR",
+   "segment": "__DATA",
+   "va": 18446744005118915456,
+   "size": 1296
+  },
+  {
+   "module": "com.apple.driver.ApplePMGR",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104247360,
+   "size": 31768
+  },
+  {
+   "module": "com.apple.kec.corecrypto",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076793600,
+   "size": 101768
+  },
+  {
+   "module": "com.apple.kec.corecrypto",
+   "segment": "__TEXT",
+   "va": 18446744005076793600,
+   "size": 101768
+  },
+  {
+   "module": "com.apple.kec.corecrypto",
+   "segment": "__DATA",
+   "va": 18446744005118916800,
+   "size": 22664
+  },
+  {
+   "module": "com.apple.kec.corecrypto",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104279168,
+   "size": 10960
+  },
+  {
+   "module": "com.apple.iokit.IOCryptoAcceleratorFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076895424,
+   "size": 2855
+  },
+  {
+   "module": "com.apple.iokit.IOCryptoAcceleratorFamily",
+   "segment": "__TEXT",
+   "va": 18446744005076895424,
+   "size": 2855
+  },
+  {
+   "module": "com.apple.iokit.IOCryptoAcceleratorFamily",
+   "segment": "__DATA",
+   "va": 18446744005118939520,
+   "size": 512
+  },
+  {
+   "module": "com.apple.iokit.IOCryptoAcceleratorFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104290176,
+   "size": 5880
+  },
+  {
+   "module": "com.apple.kext.CoreTrust",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076898304,
+   "size": 6775
+  },
+  {
+   "module": "com.apple.kext.CoreTrust",
+   "segment": "__TEXT",
+   "va": 18446744005076898304,
+   "size": 6775
+  },
+  {
+   "module": "com.apple.kext.CoreTrust",
+   "segment": "__DATA",
+   "va": 18446744005118940032,
+   "size": 232
+  },
+  {
+   "module": "com.apple.kext.CoreTrust",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104296064,
+   "size": 6840
+  },
+  {
+   "module": "com.apple.security.AppleImage4",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076905088,
+   "size": 51721
+  },
+  {
+   "module": "com.apple.security.AppleImage4",
+   "segment": "__TEXT",
+   "va": 18446744005076905088,
+   "size": 51721
+  },
+  {
+   "module": "com.apple.security.AppleImage4",
+   "segment": "__DATA",
+   "va": 18446744005118940288,
+   "size": 2272
+  },
+  {
+   "module": "com.apple.security.AppleImage4",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104302912,
+   "size": 44904
+  },
+  {
+   "module": "com.apple.driver.AppleMobileFileIntegrity",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005076956864,
+   "size": 45395
+  },
+  {
+   "module": "com.apple.driver.AppleMobileFileIntegrity",
+   "segment": "__TEXT",
+   "va": 18446744005076956864,
+   "size": 45395
+  },
+  {
+   "module": "com.apple.driver.AppleMobileFileIntegrity",
+   "segment": "__DATA",
+   "va": 18446744005118942592,
+   "size": 1257
+  },
+  {
+   "module": "com.apple.driver.AppleMobileFileIntegrity",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104347840,
+   "size": 24640
+  },
+  {
+   "module": "com.apple.iokit.IOHIDFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077002304,
+   "size": 26008
+  },
+  {
+   "module": "com.apple.iokit.IOHIDFamily",
+   "segment": "__TEXT",
+   "va": 18446744005077002304,
+   "size": 26008
+  },
+  {
+   "module": "com.apple.iokit.IOHIDFamily",
+   "segment": "__DATA",
+   "va": 18446744005118943872,
+   "size": 5104
+  },
+  {
+   "module": "com.apple.iokit.IOHIDFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104372480,
+   "size": 48144
+  },
+  {
+   "module": "com.apple.driver.IOSlaveProcessor",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077028352,
+   "size": 1686
+  },
+  {
+   "module": "com.apple.driver.IOSlaveProcessor",
+   "segment": "__TEXT",
+   "va": 18446744005077028352,
+   "size": 1686
+  },
+  {
+   "module": "com.apple.driver.IOSlaveProcessor",
+   "segment": "__DATA",
+   "va": 18446744005118948992,
+   "size": 456
+  },
+  {
+   "module": "com.apple.driver.IOSlaveProcessor",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104420672,
+   "size": 6480
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077030080,
+   "size": 4998
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP",
+   "segment": "__TEXT",
+   "va": 18446744005077030080,
+   "size": 4998
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP",
+   "segment": "__DATA",
+   "va": 18446744005118949504,
+   "size": 376
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104427200,
+   "size": 7864
+  },
+  {
+   "module": "com.apple.driver.RTBuddy",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077035136,
+   "size": 42211
+  },
+  {
+   "module": "com.apple.driver.RTBuddy",
+   "segment": "__TEXT",
+   "va": 18446744005077035136,
+   "size": 42211
+  },
+  {
+   "module": "com.apple.driver.RTBuddy",
+   "segment": "__DATA",
+   "va": 18446744005118949888,
+   "size": 3184
+  },
+  {
+   "module": "com.apple.driver.RTBuddy",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104435072,
+   "size": 50656
+  },
+  {
+   "module": "com.apple.driver.AppleFirmwareUpdateKext",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077077376,
+   "size": 3680
+  },
+  {
+   "module": "com.apple.driver.AppleFirmwareUpdateKext",
+   "segment": "__TEXT",
+   "va": 18446744005077077376,
+   "size": 3680
+  },
+  {
+   "module": "com.apple.driver.AppleFirmwareUpdateKext",
+   "segment": "__DATA",
+   "va": 18446744005118953088,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleFirmwareUpdateKext",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104485760,
+   "size": 3640
+  },
+  {
+   "module": "com.apple.driver.AppleSPU",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077081088,
+   "size": 27341
+  },
+  {
+   "module": "com.apple.driver.AppleSPU",
+   "segment": "__TEXT",
+   "va": 18446744005077081088,
+   "size": 27341
+  },
+  {
+   "module": "com.apple.driver.AppleSPU",
+   "segment": "__DATA",
+   "va": 18446744005118953408,
+   "size": 5816
+  },
+  {
+   "module": "com.apple.driver.AppleSPU",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104489408,
+   "size": 95024
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedLightSensor",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077108480,
+   "size": 24429
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedLightSensor",
+   "segment": "__TEXT",
+   "va": 18446744005077108480,
+   "size": 24429
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedLightSensor",
+   "segment": "__DATA",
+   "va": 18446744005118959232,
+   "size": 2032
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedLightSensor",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104584448,
+   "size": 20504
+  },
+  {
+   "module": "com.apple.kec.Libm",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077132928,
+   "size": 26520
+  },
+  {
+   "module": "com.apple.kec.Libm",
+   "segment": "__TEXT",
+   "va": 18446744005077132928,
+   "size": 26520
+  },
+  {
+   "module": "com.apple.kec.Libm",
+   "segment": "__DATA",
+   "va": 18446744005118961280,
+   "size": 220
+  },
+  {
+   "module": "com.apple.iokit.IOSurface",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077159488,
+   "size": 23541
+  },
+  {
+   "module": "com.apple.iokit.IOSurface",
+   "segment": "__TEXT",
+   "va": 18446744005077159488,
+   "size": 23541
+  },
+  {
+   "module": "com.apple.iokit.IOSurface",
+   "segment": "__DATA",
+   "va": 18446744005118961536,
+   "size": 1416
+  },
+  {
+   "module": "com.apple.iokit.IOSurface",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104604992,
+   "size": 22760
+  },
+  {
+   "module": "com.apple.iokit.IOGPUFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077183040,
+   "size": 30884
+  },
+  {
+   "module": "com.apple.iokit.IOGPUFamily",
+   "segment": "__TEXT",
+   "va": 18446744005077183040,
+   "size": 30884
+  },
+  {
+   "module": "com.apple.iokit.IOGPUFamily",
+   "segment": "__DATA",
+   "va": 18446744005118963008,
+   "size": 2881
+  },
+  {
+   "module": "com.apple.iokit.IOGPUFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104627776,
+   "size": 32368
+  },
+  {
+   "module": "com.apple.AGXG9G",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077213952,
+   "size": 54143
+  },
+  {
+   "module": "com.apple.AGXG9G",
+   "segment": "__TEXT",
+   "va": 18446744005077213952,
+   "size": 54143
+  },
+  {
+   "module": "com.apple.AGXG9G",
+   "segment": "__DATA",
+   "va": 18446744005118965952,
+   "size": 8824
+  },
+  {
+   "module": "com.apple.AGXG9G",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104660160,
+   "size": 61192
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8920XPWM",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077268096,
+   "size": 2268
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8920XPWM",
+   "segment": "__TEXT",
+   "va": 18446744005077268096,
+   "size": 2268
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8920XPWM",
+   "segment": "__DATA",
+   "va": 18446744005118974784,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8920XPWM",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104721408,
+   "size": 3720
+  },
+  {
+   "module": "com.apple.driver.AppleInputDeviceSupport",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077270400,
+   "size": 8786
+  },
+  {
+   "module": "com.apple.driver.AppleInputDeviceSupport",
+   "segment": "__TEXT",
+   "va": 18446744005077270400,
+   "size": 8786
+  },
+  {
+   "module": "com.apple.driver.AppleInputDeviceSupport",
+   "segment": "__DATA",
+   "va": 18446744005118975104,
+   "size": 936
+  },
+  {
+   "module": "com.apple.driver.AppleInputDeviceSupport",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104725184,
+   "size": 15920
+  },
+  {
+   "module": "com.apple.iokit.IOSerialFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077279232,
+   "size": 2687
+  },
+  {
+   "module": "com.apple.iokit.IOSerialFamily",
+   "segment": "__TEXT",
+   "va": 18446744005077279232,
+   "size": 2687
+  },
+  {
+   "module": "com.apple.iokit.IOSerialFamily",
+   "segment": "__DATA",
+   "va": 18446744005118976064,
+   "size": 936
+  },
+  {
+   "module": "com.apple.iokit.IOSerialFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104741120,
+   "size": 9432
+  },
+  {
+   "module": "com.apple.driver.AppleOnboardSerial",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077281920,
+   "size": 8136
+  },
+  {
+   "module": "com.apple.driver.AppleOnboardSerial",
+   "segment": "__TEXT",
+   "va": 18446744005077281920,
+   "size": 8136
+  },
+  {
+   "module": "com.apple.driver.AppleOnboardSerial",
+   "segment": "__DATA",
+   "va": 18446744005118977024,
+   "size": 1968
+  },
+  {
+   "module": "com.apple.driver.AppleOnboardSerial",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104750592,
+   "size": 15192
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryManager",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077290112,
+   "size": 133555
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryManager",
+   "segment": "__TEXT",
+   "va": 18446744005077290112,
+   "size": 133555
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryManager",
+   "segment": "__DATA",
+   "va": 18446744005118979008,
+   "size": 7890
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryManager",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104765824,
+   "size": 176920
+  },
+  {
+   "module": "com.apple.driver.AppleARMPMU",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077423680,
+   "size": 13254
+  },
+  {
+   "module": "com.apple.driver.AppleARMPMU",
+   "segment": "__TEXT",
+   "va": 18446744005077423680,
+   "size": 13254
+  },
+  {
+   "module": "com.apple.driver.AppleARMPMU",
+   "segment": "__DATA",
+   "va": 18446744005118986944,
+   "size": 880
+  },
+  {
+   "module": "com.apple.driver.AppleARMPMU",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104942784,
+   "size": 9656
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedTempSensor",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077436992,
+   "size": 13120
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedTempSensor",
+   "segment": "__TEXT",
+   "va": 18446744005077436992,
+   "size": 13120
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedTempSensor",
+   "segment": "__DATA",
+   "va": 18446744005118987840,
+   "size": 2040
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedTempSensor",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104952448,
+   "size": 32872
+  },
+  {
+   "module": "com.apple.driver.AppleSMC",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077450112,
+   "size": 32931
+  },
+  {
+   "module": "com.apple.driver.AppleSMC",
+   "segment": "__TEXT",
+   "va": 18446744005077450112,
+   "size": 32931
+  },
+  {
+   "module": "com.apple.driver.AppleSMC",
+   "segment": "__DATA",
+   "va": 18446744005118989888,
+   "size": 1352
+  },
+  {
+   "module": "com.apple.driver.AppleSMC",
+   "segment": "__DATA_CONST",
+   "va": 18446744005104985344,
+   "size": 33952
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransport",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077483072,
+   "size": 42100
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransport",
+   "segment": "__TEXT",
+   "va": 18446744005077483072,
+   "size": 42100
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransport",
+   "segment": "__DATA",
+   "va": 18446744005118991296,
+   "size": 1256
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransport",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105019328,
+   "size": 39088
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransportSPI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077525184,
+   "size": 33567
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransportSPI",
+   "segment": "__TEXT",
+   "va": 18446744005077525184,
+   "size": 33567
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransportSPI",
+   "segment": "__DATA",
+   "va": 18446744005118992576,
+   "size": 416
+  },
+  {
+   "module": "com.apple.driver.AppleHIDTransportSPI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105058432,
+   "size": 17464
+  },
+  {
+   "module": "com.apple.filesystems.lifs",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077558784,
+   "size": 14320
+  },
+  {
+   "module": "com.apple.filesystems.lifs",
+   "segment": "__TEXT",
+   "va": 18446744005077558784,
+   "size": 14320
+  },
+  {
+   "module": "com.apple.filesystems.lifs",
+   "segment": "__DATA",
+   "va": 18446744005118993024,
+   "size": 1880
+  },
+  {
+   "module": "com.apple.filesystems.lifs",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105075904,
+   "size": 10760
+  },
+  {
+   "module": "com.apple.driver.AppleIPAppender",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077573120,
+   "size": 3264
+  },
+  {
+   "module": "com.apple.driver.AppleIPAppender",
+   "segment": "__TEXT",
+   "va": 18446744005077573120,
+   "size": 3264
+  },
+  {
+   "module": "com.apple.driver.AppleIPAppender",
+   "segment": "__DATA",
+   "va": 18446744005118994944,
+   "size": 688
+  },
+  {
+   "module": "com.apple.driver.AppleIPAppender",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105086720,
+   "size": 5576
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchSPI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077576384,
+   "size": 19884
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchSPI",
+   "segment": "__TEXT",
+   "va": 18446744005077576384,
+   "size": 19884
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchSPI",
+   "segment": "__DATA",
+   "va": 18446744005118995648,
+   "size": 788
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchSPI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105092352,
+   "size": 14192
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricSensor",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077596288,
+   "size": 44293
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricSensor",
+   "segment": "__TEXT",
+   "va": 18446744005077596288,
+   "size": 44293
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricSensor",
+   "segment": "__DATA",
+   "va": 18446744005118996480,
+   "size": 848
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricSensor",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105106560,
+   "size": 17368
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHostMergeProperties",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077640640,
+   "size": 1601
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHostMergeProperties",
+   "segment": "__TEXT",
+   "va": 18446744005077640640,
+   "size": 1601
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHostMergeProperties",
+   "segment": "__DATA",
+   "va": 18446744005118997376,
+   "size": 257
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHostMergeProperties",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105123968,
+   "size": 1736
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBCommon",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077642304,
+   "size": 2436
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBCommon",
+   "segment": "__TEXT",
+   "va": 18446744005077642304,
+   "size": 2436
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBCommon",
+   "segment": "__DATA",
+   "va": 18446744005118997696,
+   "size": 440
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBCommon",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105125760,
+   "size": 3184
+  },
+  {
+   "module": "com.apple.iokit.IOUSBHostFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077644800,
+   "size": 76636
+  },
+  {
+   "module": "com.apple.iokit.IOUSBHostFamily",
+   "segment": "__TEXT",
+   "va": 18446744005077644800,
+   "size": 76636
+  },
+  {
+   "module": "com.apple.iokit.IOUSBHostFamily",
+   "segment": "__DATA",
+   "va": 18446744005118998144,
+   "size": 3144
+  },
+  {
+   "module": "com.apple.iokit.IOUSBHostFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105128960,
+   "size": 62344
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostPacketFilter",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077721472,
+   "size": 4473
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostPacketFilter",
+   "segment": "__TEXT",
+   "va": 18446744005077721472,
+   "size": 4473
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostPacketFilter",
+   "segment": "__DATA",
+   "va": 18446744005119001344,
+   "size": 288
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostPacketFilter",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105191360,
+   "size": 2240
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBEHCI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077725952,
+   "size": 34608
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBEHCI",
+   "segment": "__TEXT",
+   "va": 18446744005077725952,
+   "size": 34608
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBEHCI",
+   "segment": "__DATA",
+   "va": 18446744005119001664,
+   "size": 1136
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBEHCI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105193600,
+   "size": 16768
+  },
+  {
+   "module": "com.apple.iokit.IOPortFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077760576,
+   "size": 736
+  },
+  {
+   "module": "com.apple.iokit.IOPortFamily",
+   "segment": "__TEXT",
+   "va": 18446744005077760576,
+   "size": 736
+  },
+  {
+   "module": "com.apple.iokit.IOPortFamily",
+   "segment": "__DATA",
+   "va": 18446744005119002816,
+   "size": 216
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSB",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077761344,
+   "size": 5783
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSB",
+   "segment": "__TEXT",
+   "va": 18446744005077761344,
+   "size": 5783
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSB",
+   "segment": "__DATA",
+   "va": 18446744005119003072,
+   "size": 944
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSB",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105210368,
+   "size": 7480
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHSIC",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077767168,
+   "size": 7302
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHSIC",
+   "segment": "__TEXT",
+   "va": 18446744005077767168,
+   "size": 7302
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHSIC",
+   "segment": "__DATA",
+   "va": 18446744005119004032,
+   "size": 544
+  },
+  {
+   "module": "com.apple.driver.AppleUSBHSIC",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105217856,
+   "size": 4968
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBOHCI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077774528,
+   "size": 11240
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBOHCI",
+   "segment": "__TEXT",
+   "va": 18446744005077774528,
+   "size": 11240
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBOHCI",
+   "segment": "__DATA",
+   "va": 18446744005119004608,
+   "size": 832
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBOHCI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105222848,
+   "size": 13560
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBXHCI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077785792,
+   "size": 49740
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBXHCI",
+   "segment": "__TEXT",
+   "va": 18446744005077785792,
+   "size": 49740
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBXHCI",
+   "segment": "__DATA",
+   "va": 18446744005119005440,
+   "size": 1264
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBXHCI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105236416,
+   "size": 28016
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077835584,
+   "size": 3566
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+   "segment": "__TEXT",
+   "va": 18446744005077835584,
+   "size": 3566
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+   "segment": "__DATA",
+   "va": 18446744005119006720,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105264448,
+   "size": 2808
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHub",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077839168,
+   "size": 19789
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHub",
+   "segment": "__TEXT",
+   "va": 18446744005077839168,
+   "size": 19789
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHub",
+   "segment": "__DATA",
+   "va": 18446744005119007104,
+   "size": 616
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHub",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105267264,
+   "size": 20032
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSBHost",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077859008,
+   "size": 2972
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSBHost",
+   "segment": "__TEXT",
+   "va": 18446744005077859008,
+   "size": 2972
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSBHost",
+   "segment": "__DATA",
+   "va": 18446744005119007744,
+   "size": 512
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedUSBHost",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105287296,
+   "size": 11936
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostT8011",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077862016,
+   "size": 15656
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostT8011",
+   "segment": "__TEXT",
+   "va": 18446744005077862016,
+   "size": 15656
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostT8011",
+   "segment": "__DATA",
+   "va": 18446744005119008256,
+   "size": 736
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostT8011",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105299264,
+   "size": 31728
+  },
+  {
+   "module": "com.apple.driver.IODARTFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077877696,
+   "size": 9771
+  },
+  {
+   "module": "com.apple.driver.IODARTFamily",
+   "segment": "__TEXT",
+   "va": 18446744005077877696,
+   "size": 9771
+  },
+  {
+   "module": "com.apple.driver.IODARTFamily",
+   "segment": "__DATA",
+   "va": 18446744005119009024,
+   "size": 576
+  },
+  {
+   "module": "com.apple.driver.IODARTFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105331008,
+   "size": 12792
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XDART",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077887488,
+   "size": 5107
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XDART",
+   "segment": "__TEXT",
+   "va": 18446744005077887488,
+   "size": 5107
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XDART",
+   "segment": "__DATA",
+   "va": 18446744005119009600,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XDART",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105343808,
+   "size": 3288
+  },
+  {
+   "module": "com.apple.driver.DiskImages",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077892608,
+   "size": 4776
+  },
+  {
+   "module": "com.apple.driver.DiskImages",
+   "segment": "__TEXT",
+   "va": 18446744005077892608,
+   "size": 4776
+  },
+  {
+   "module": "com.apple.driver.DiskImages",
+   "segment": "__DATA",
+   "va": 18446744005119009856,
+   "size": 496
+  },
+  {
+   "module": "com.apple.driver.DiskImages",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105347136,
+   "size": 10576
+  },
+  {
+   "module": "com.apple.driver.DiskImages.KernelBacked",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077897408,
+   "size": 2362
+  },
+  {
+   "module": "com.apple.driver.DiskImages.KernelBacked",
+   "segment": "__TEXT",
+   "va": 18446744005077897408,
+   "size": 2362
+  },
+  {
+   "module": "com.apple.driver.DiskImages.KernelBacked",
+   "segment": "__DATA",
+   "va": 18446744005119010368,
+   "size": 500
+  },
+  {
+   "module": "com.apple.driver.DiskImages.KernelBacked",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105357760,
+   "size": 12560
+  },
+  {
+   "module": "com.apple.driver.DiskImages.RAMBackingStore",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077899776,
+   "size": 1584
+  },
+  {
+   "module": "com.apple.driver.DiskImages.RAMBackingStore",
+   "segment": "__TEXT",
+   "va": 18446744005077899776,
+   "size": 1584
+  },
+  {
+   "module": "com.apple.driver.DiskImages.RAMBackingStore",
+   "segment": "__DATA",
+   "va": 18446744005119010880,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.DiskImages.RAMBackingStore",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105370368,
+   "size": 1904
+  },
+  {
+   "module": "com.apple.driver.AppleJPEGDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077901376,
+   "size": 61943
+  },
+  {
+   "module": "com.apple.driver.AppleJPEGDriver",
+   "segment": "__TEXT",
+   "va": 18446744005077901376,
+   "size": 61943
+  },
+  {
+   "module": "com.apple.driver.AppleJPEGDriver",
+   "segment": "__DATA",
+   "va": 18446744005119011136,
+   "size": 29049
+  },
+  {
+   "module": "com.apple.driver.AppleJPEGDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105372288,
+   "size": 11080
+  },
+  {
+   "module": "com.apple.driver.ApplePencilDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077963328,
+   "size": 4841
+  },
+  {
+   "module": "com.apple.driver.ApplePencilDriver",
+   "segment": "__TEXT",
+   "va": 18446744005077963328,
+   "size": 4841
+  },
+  {
+   "module": "com.apple.driver.ApplePencilDriver",
+   "segment": "__DATA",
+   "va": 18446744005119040192,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.ApplePencilDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105383424,
+   "size": 6384
+  },
+  {
+   "module": "com.apple.driver.AppleIISController",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077968192,
+   "size": 3911
+  },
+  {
+   "module": "com.apple.driver.AppleIISController",
+   "segment": "__TEXT",
+   "va": 18446744005077968192,
+   "size": 3911
+  },
+  {
+   "module": "com.apple.driver.AppleIISController",
+   "segment": "__DATA",
+   "va": 18446744005119040576,
+   "size": 664
+  },
+  {
+   "module": "com.apple.driver.AppleIISController",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105389824,
+   "size": 7456
+  },
+  {
+   "module": "com.apple.driver.AppleAudioClockLibs",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077972160,
+   "size": 1995
+  },
+  {
+   "module": "com.apple.driver.AppleAudioClockLibs",
+   "segment": "__TEXT",
+   "va": 18446744005077972160,
+   "size": 1995
+  },
+  {
+   "module": "com.apple.driver.AppleAudioClockLibs",
+   "segment": "__DATA",
+   "va": 18446744005119041280,
+   "size": 240
+  },
+  {
+   "module": "com.apple.driver.AppleAudioClockLibs",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105397312,
+   "size": 56
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudioLibs",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077974208,
+   "size": 19945
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudioLibs",
+   "segment": "__TEXT",
+   "va": 18446744005077974208,
+   "size": 19945
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudioLibs",
+   "segment": "__DATA",
+   "va": 18446744005119041536,
+   "size": 632
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudioLibs",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105397376,
+   "size": 5184
+  },
+  {
+   "module": "com.apple.iokit.IOAudio2Family",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077994176,
+   "size": 3160
+  },
+  {
+   "module": "com.apple.iokit.IOAudio2Family",
+   "segment": "__TEXT",
+   "va": 18446744005077994176,
+   "size": 3160
+  },
+  {
+   "module": "com.apple.iokit.IOAudio2Family",
+   "segment": "__DATA",
+   "va": 18446744005119042176,
+   "size": 296
+  },
+  {
+   "module": "com.apple.iokit.IOAudio2Family",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105402560,
+   "size": 3984
+  },
+  {
+   "module": "com.apple.driver.ExclavesAudioKext",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005077997376,
+   "size": 13805
+  },
+  {
+   "module": "com.apple.driver.ExclavesAudioKext",
+   "segment": "__TEXT",
+   "va": 18446744005077997376,
+   "size": 13805
+  },
+  {
+   "module": "com.apple.driver.ExclavesAudioKext",
+   "segment": "__DATA",
+   "va": 18446744005119042496,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.ExclavesAudioKext",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105406592,
+   "size": 2232
+  },
+  {
+   "module": "com.apple.driver.IISAudioIsolatedStreamECProxy",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078011200,
+   "size": 2236
+  },
+  {
+   "module": "com.apple.driver.IISAudioIsolatedStreamECProxy",
+   "segment": "__TEXT",
+   "va": 18446744005078011200,
+   "size": 2236
+  },
+  {
+   "module": "com.apple.driver.IISAudioIsolatedStreamECProxy",
+   "segment": "__DATA",
+   "va": 18446744005119042816,
+   "size": 264
+  },
+  {
+   "module": "com.apple.driver.IISAudioIsolatedStreamECProxy",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105408832,
+   "size": 1752
+  },
+  {
+   "module": "com.apple.iokit.AppleARMIISAudio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078013440,
+   "size": 23656
+  },
+  {
+   "module": "com.apple.iokit.AppleARMIISAudio",
+   "segment": "__TEXT",
+   "va": 18446744005078013440,
+   "size": 23656
+  },
+  {
+   "module": "com.apple.iokit.AppleARMIISAudio",
+   "segment": "__DATA",
+   "va": 18446744005119043136,
+   "size": 488
+  },
+  {
+   "module": "com.apple.iokit.AppleARMIISAudio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105410624,
+   "size": 6280
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078037120,
+   "size": 30988
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudio",
+   "segment": "__TEXT",
+   "va": 18446744005078037120,
+   "size": 30988
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudio",
+   "segment": "__DATA",
+   "va": 18446744005119043648,
+   "size": 1888
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedAudio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105416960,
+   "size": 59248
+  },
+  {
+   "module": "com.apple.driver.AppleCSEmbeddedAudio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078068160,
+   "size": 3616
+  },
+  {
+   "module": "com.apple.driver.AppleCSEmbeddedAudio",
+   "segment": "__TEXT",
+   "va": 18446744005078068160,
+   "size": 3616
+  },
+  {
+   "module": "com.apple.driver.AppleCSEmbeddedAudio",
+   "segment": "__DATA",
+   "va": 18446744005119045568,
+   "size": 888
+  },
+  {
+   "module": "com.apple.driver.AppleCSEmbeddedAudio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105476224,
+   "size": 15984
+  },
+  {
+   "module": "com.apple.iokit.IOMikeyBusFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078071808,
+   "size": 7347
+  },
+  {
+   "module": "com.apple.iokit.IOMikeyBusFamily",
+   "segment": "__TEXT",
+   "va": 18446744005078071808,
+   "size": 7347
+  },
+  {
+   "module": "com.apple.iokit.IOMikeyBusFamily",
+   "segment": "__DATA",
+   "va": 18446744005119046464,
+   "size": 1552
+  },
+  {
+   "module": "com.apple.iokit.IOMikeyBusFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105492224,
+   "size": 23400
+  },
+  {
+   "module": "com.apple.driver.AppleTriStar",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078079168,
+   "size": 16734
+  },
+  {
+   "module": "com.apple.driver.AppleTriStar",
+   "segment": "__TEXT",
+   "va": 18446744005078079168,
+   "size": 16734
+  },
+  {
+   "module": "com.apple.driver.AppleTriStar",
+   "segment": "__DATA",
+   "va": 18446744005119048064,
+   "size": 1208
+  },
+  {
+   "module": "com.apple.driver.AppleTriStar",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105515648,
+   "size": 25576
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedMikeyBus",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078095936,
+   "size": 9696
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedMikeyBus",
+   "segment": "__TEXT",
+   "va": 18446744005078095936,
+   "size": 9696
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedMikeyBus",
+   "segment": "__DATA",
+   "va": 18446744005119049280,
+   "size": 1256
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedMikeyBus",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105541248,
+   "size": 24824
+  },
+  {
+   "module": "com.apple.driver.AppleMikeyBusAudio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078105664,
+   "size": 17042
+  },
+  {
+   "module": "com.apple.driver.AppleMikeyBusAudio",
+   "segment": "__TEXT",
+   "va": 18446744005078105664,
+   "size": 17042
+  },
+  {
+   "module": "com.apple.driver.AppleMikeyBusAudio",
+   "segment": "__DATA",
+   "va": 18446744005119050560,
+   "size": 872
+  },
+  {
+   "module": "com.apple.driver.AppleMikeyBusAudio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105566080,
+   "size": 9792
+  },
+  {
+   "module": "com.apple.driver.AppleCS42L83Audio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078122752,
+   "size": 3877
+  },
+  {
+   "module": "com.apple.driver.AppleCS42L83Audio",
+   "segment": "__TEXT",
+   "va": 18446744005078122752,
+   "size": 3877
+  },
+  {
+   "module": "com.apple.driver.AppleCS42L83Audio",
+   "segment": "__DATA",
+   "va": 18446744005119051456,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleCS42L83Audio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105575872,
+   "size": 6000
+  },
+  {
+   "module": "com.apple.iokit.IOHDCPFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078126656,
+   "size": 24623
+  },
+  {
+   "module": "com.apple.iokit.IOHDCPFamily",
+   "segment": "__TEXT",
+   "va": 18446744005078126656,
+   "size": 24623
+  },
+  {
+   "module": "com.apple.iokit.IOHDCPFamily",
+   "segment": "__DATA",
+   "va": 18446744005119051840,
+   "size": 580
+  },
+  {
+   "module": "com.apple.iokit.IOHDCPFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105581888,
+   "size": 8656
+  },
+  {
+   "module": "com.apple.iokit.IOCECFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078151296,
+   "size": 2411
+  },
+  {
+   "module": "com.apple.iokit.IOCECFamily",
+   "segment": "__TEXT",
+   "va": 18446744005078151296,
+   "size": 2411
+  },
+  {
+   "module": "com.apple.iokit.IOCECFamily",
+   "segment": "__DATA",
+   "va": 18446744005119052480,
+   "size": 336
+  },
+  {
+   "module": "com.apple.iokit.IOCECFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105590592,
+   "size": 5448
+  },
+  {
+   "module": "com.apple.iokit.IOAVFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078153728,
+   "size": 143758
+  },
+  {
+   "module": "com.apple.iokit.IOAVFamily",
+   "segment": "__TEXT",
+   "va": 18446744005078153728,
+   "size": 143758
+  },
+  {
+   "module": "com.apple.iokit.IOAVFamily",
+   "segment": "__DATA",
+   "va": 18446744005119052864,
+   "size": 2792
+  },
+  {
+   "module": "com.apple.iokit.IOAVFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105596096,
+   "size": 92416
+  },
+  {
+   "module": "com.apple.iokit.IODisplayPortFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078297536,
+   "size": 68680
+  },
+  {
+   "module": "com.apple.iokit.IODisplayPortFamily",
+   "segment": "__TEXT",
+   "va": 18446744005078297536,
+   "size": 68680
+  },
+  {
+   "module": "com.apple.iokit.IODisplayPortFamily",
+   "segment": "__DATA",
+   "va": 18446744005119055680,
+   "size": 1376
+  },
+  {
+   "module": "com.apple.iokit.IODisplayPortFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105688512,
+   "size": 59096
+  },
+  {
+   "module": "com.apple.driver.AppleDPDisplay",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078366272,
+   "size": 19472
+  },
+  {
+   "module": "com.apple.driver.AppleDPDisplay",
+   "segment": "__TEXT",
+   "va": 18446744005078366272,
+   "size": 19472
+  },
+  {
+   "module": "com.apple.driver.AppleDPDisplay",
+   "segment": "__DATA",
+   "va": 18446744005119057088,
+   "size": 1048
+  },
+  {
+   "module": "com.apple.driver.AppleDPDisplay",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105747648,
+   "size": 25072
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078385792,
+   "size": 22792
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchDriver",
+   "segment": "__TEXT",
+   "va": 18446744005078385792,
+   "size": 22792
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchDriver",
+   "segment": "__DATA",
+   "va": 18446744005119058176,
+   "size": 833
+  },
+  {
+   "module": "com.apple.driver.AppleMultitouchDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105772736,
+   "size": 21024
+  },
+  {
+   "module": "com.apple.driver.AppleGPIOICController",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078408640,
+   "size": 5433
+  },
+  {
+   "module": "com.apple.driver.AppleGPIOICController",
+   "segment": "__TEXT",
+   "va": 18446744005078408640,
+   "size": 5433
+  },
+  {
+   "module": "com.apple.driver.AppleGPIOICController",
+   "segment": "__DATA",
+   "va": 18446744005119059072,
+   "size": 512
+  },
+  {
+   "module": "com.apple.driver.AppleGPIOICController",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105793792,
+   "size": 9360
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8940XI2C",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078414080,
+   "size": 3537
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8940XI2C",
+   "segment": "__TEXT",
+   "va": 18446744005078414080,
+   "size": 3537
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8940XI2C",
+   "segment": "__DATA",
+   "va": 18446744005119059584,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8940XI2C",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105803200,
+   "size": 2032
+  },
+  {
+   "module": "com.apple.driver.AppleM2ScalerCSCDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078417664,
+   "size": 222703
+  },
+  {
+   "module": "com.apple.driver.AppleM2ScalerCSCDriver",
+   "segment": "__TEXT",
+   "va": 18446744005078417664,
+   "size": 222703
+  },
+  {
+   "module": "com.apple.driver.AppleM2ScalerCSCDriver",
+   "segment": "__DATA",
+   "va": 18446744005119059840,
+   "size": 96128
+  },
+  {
+   "module": "com.apple.driver.AppleM2ScalerCSCDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105805248,
+   "size": 124808
+  },
+  {
+   "module": "com.apple.driver.usb.networking",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078640384,
+   "size": 1970
+  },
+  {
+   "module": "com.apple.driver.usb.networking",
+   "segment": "__TEXT",
+   "va": 18446744005078640384,
+   "size": 1970
+  },
+  {
+   "module": "com.apple.driver.usb.networking",
+   "segment": "__DATA",
+   "va": 18446744005119155968,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.usb.networking",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105930112,
+   "size": 1552
+  },
+  {
+   "module": "com.apple.driver.usb.cdc",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078642368,
+   "size": 1909
+  },
+  {
+   "module": "com.apple.driver.usb.cdc",
+   "segment": "__TEXT",
+   "va": 18446744005078642368,
+   "size": 1909
+  },
+  {
+   "module": "com.apple.driver.usb.cdc",
+   "segment": "__DATA",
+   "va": 18446744005119156352,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.usb.cdc",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105931712,
+   "size": 3544
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ncm",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078644288,
+   "size": 4930
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ncm",
+   "segment": "__TEXT",
+   "va": 18446744005078644288,
+   "size": 4930
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ncm",
+   "segment": "__DATA",
+   "va": 18446744005119156672,
+   "size": 300
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ncm",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105935296,
+   "size": 4968
+  },
+  {
+   "module": "com.apple.iokit.IOUSBDeviceFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078649280,
+   "size": 18547
+  },
+  {
+   "module": "com.apple.iokit.IOUSBDeviceFamily",
+   "segment": "__TEXT",
+   "va": 18446744005078649280,
+   "size": 18547
+  },
+  {
+   "module": "com.apple.iokit.IOUSBDeviceFamily",
+   "segment": "__DATA",
+   "va": 18446744005119156992,
+   "size": 736
+  },
+  {
+   "module": "com.apple.iokit.IOUSBDeviceFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105940288,
+   "size": 17240
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetDevice",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078667840,
+   "size": 4567
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetDevice",
+   "segment": "__TEXT",
+   "va": 18446744005078667840,
+   "size": 4567
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetDevice",
+   "segment": "__DATA",
+   "va": 18446744005119157760,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetDevice",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105957568,
+   "size": 3712
+  },
+  {
+   "module": "com.apple.driver.AppleDialogPMU",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078672448,
+   "size": 2902
+  },
+  {
+   "module": "com.apple.driver.AppleDialogPMU",
+   "segment": "__TEXT",
+   "va": 18446744005078672448,
+   "size": 2902
+  },
+  {
+   "module": "com.apple.driver.AppleDialogPMU",
+   "segment": "__DATA",
+   "va": 18446744005119158144,
+   "size": 544
+  },
+  {
+   "module": "com.apple.driver.AppleDialogPMU",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105961280,
+   "size": 4136
+  },
+  {
+   "module": "com.apple.driver.AppleD2355Charger",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078675392,
+   "size": 8142
+  },
+  {
+   "module": "com.apple.driver.AppleD2355Charger",
+   "segment": "__TEXT",
+   "va": 18446744005078675392,
+   "size": 8142
+  },
+  {
+   "module": "com.apple.driver.AppleD2355Charger",
+   "segment": "__DATA",
+   "va": 18446744005119158720,
+   "size": 664
+  },
+  {
+   "module": "com.apple.driver.AppleD2355Charger",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105965440,
+   "size": 7184
+  },
+  {
+   "module": "com.apple.plugin.IOgPTPPlugin",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078683584,
+   "size": 134342
+  },
+  {
+   "module": "com.apple.plugin.IOgPTPPlugin",
+   "segment": "__TEXT",
+   "va": 18446744005078683584,
+   "size": 134342
+  },
+  {
+   "module": "com.apple.plugin.IOgPTPPlugin",
+   "segment": "__DATA",
+   "va": 18446744005119159424,
+   "size": 1704
+  },
+  {
+   "module": "com.apple.plugin.IOgPTPPlugin",
+   "segment": "__DATA_CONST",
+   "va": 18446744005105972672,
+   "size": 65872
+  },
+  {
+   "module": "com.apple.driver.FairPlayIOKit",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005078817984,
+   "size": 289152
+  },
+  {
+   "module": "com.apple.driver.FairPlayIOKit",
+   "segment": "__TEXT",
+   "va": 18446744005078817984,
+   "size": 289152
+  },
+  {
+   "module": "com.apple.driver.FairPlayIOKit",
+   "segment": "__DATA",
+   "va": 18446744005119161152,
+   "size": 29192
+  },
+  {
+   "module": "com.apple.driver.FairPlayIOKit",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106038592,
+   "size": 75224
+  },
+  {
+   "module": "com.apple.driver.AppleD5500",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079107136,
+   "size": 228336
+  },
+  {
+   "module": "com.apple.driver.AppleD5500",
+   "segment": "__TEXT",
+   "va": 18446744005079107136,
+   "size": 228336
+  },
+  {
+   "module": "com.apple.driver.AppleD5500",
+   "segment": "__DATA",
+   "va": 18446744005119190400,
+   "size": 956
+  },
+  {
+   "module": "com.apple.driver.AppleD5500",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106113856,
+   "size": 12296
+  },
+  {
+   "module": "com.apple.driver.AppleOrion",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079335488,
+   "size": 10020
+  },
+  {
+   "module": "com.apple.driver.AppleOrion",
+   "segment": "__TEXT",
+   "va": 18446744005079335488,
+   "size": 10020
+  },
+  {
+   "module": "com.apple.driver.AppleOrion",
+   "segment": "__DATA",
+   "va": 18446744005119191360,
+   "size": 1000
+  },
+  {
+   "module": "com.apple.driver.AppleOrion",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106126208,
+   "size": 17512
+  },
+  {
+   "module": "com.apple.driver.AppleHighVoltageCharger",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079345536,
+   "size": 6552
+  },
+  {
+   "module": "com.apple.driver.AppleHighVoltageCharger",
+   "segment": "__TEXT",
+   "va": 18446744005079345536,
+   "size": 6552
+  },
+  {
+   "module": "com.apple.driver.AppleHighVoltageCharger",
+   "segment": "__DATA",
+   "va": 18446744005119192384,
+   "size": 648
+  },
+  {
+   "module": "com.apple.driver.AppleHighVoltageCharger",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106143744,
+   "size": 5080
+  },
+  {
+   "module": "com.apple.driver.AppleSEPManager",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079352128,
+   "size": 88992
+  },
+  {
+   "module": "com.apple.driver.AppleSEPManager",
+   "segment": "__TEXT",
+   "va": 18446744005079352128,
+   "size": 88992
+  },
+  {
+   "module": "com.apple.driver.AppleSEPManager",
+   "segment": "__DATA",
+   "va": 18446744005119193088,
+   "size": 3582
+  },
+  {
+   "module": "com.apple.driver.AppleSEPManager",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106148864,
+   "size": 43648
+  },
+  {
+   "module": "com.apple.driver.AppleSSE",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079441152,
+   "size": 7376
+  },
+  {
+   "module": "com.apple.driver.AppleSSE",
+   "segment": "__TEXT",
+   "va": 18446744005079441152,
+   "size": 7376
+  },
+  {
+   "module": "com.apple.driver.AppleSSE",
+   "segment": "__DATA",
+   "va": 18446744005119196672,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleSSE",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106192512,
+   "size": 5512
+  },
+  {
+   "module": "com.apple.driver.ASIOKit",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079448576,
+   "size": 34256
+  },
+  {
+   "module": "com.apple.driver.ASIOKit",
+   "segment": "__TEXT",
+   "va": 18446744005079448576,
+   "size": 34256
+  },
+  {
+   "module": "com.apple.driver.ASIOKit",
+   "segment": "__DATA",
+   "va": 18446744005119197056,
+   "size": 312
+  },
+  {
+   "module": "com.apple.driver.ASIOKit",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106198080,
+   "size": 11616
+  },
+  {
+   "module": "com.apple.kec.Compression",
+   "segment": "__TEXT",
+   "va": 18446744005079482880,
+   "size": 1100
+  },
+  {
+   "module": "com.apple.kec.Compression",
+   "segment": "__DATA",
+   "va": 18446744005119197376,
+   "size": 220
+  },
+  {
+   "module": "com.apple.kec.Compression",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106209728,
+   "size": 128
+  },
+  {
+   "module": "com.apple.driver.AppleS8000DWI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079484032,
+   "size": 1999
+  },
+  {
+   "module": "com.apple.driver.AppleS8000DWI",
+   "segment": "__TEXT",
+   "va": 18446744005079484032,
+   "size": 1999
+  },
+  {
+   "module": "com.apple.driver.AppleS8000DWI",
+   "segment": "__DATA",
+   "va": 18446744005119197632,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleS8000DWI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106209856,
+   "size": 2640
+  },
+  {
+   "module": "com.apple.iokit.IOSCSIArchitectureModelFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079486080,
+   "size": 6818
+  },
+  {
+   "module": "com.apple.iokit.IOSCSIArchitectureModelFamily",
+   "segment": "__TEXT",
+   "va": 18446744005079486080,
+   "size": 6818
+  },
+  {
+   "module": "com.apple.iokit.IOSCSIArchitectureModelFamily",
+   "segment": "__DATA",
+   "va": 18446744005119198016,
+   "size": 1608
+  },
+  {
+   "module": "com.apple.iokit.IOSCSIArchitectureModelFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106212544,
+   "size": 20704
+  },
+  {
+   "module": "com.apple.iokit.IOSCSIBlockCommandsDevice",
+   "segment": "__TEXT",
+   "va": 18446744005079492928,
+   "size": 3173
+  },
+  {
+   "module": "com.apple.iokit.IOSCSIBlockCommandsDevice",
+   "segment": "__DATA",
+   "va": 18446744005119199680,
+   "size": 836
+  },
+  {
+   "module": "com.apple.iokit.IOSCSIBlockCommandsDevice",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106233280,
+   "size": 8128
+  },
+  {
+   "module": "com.apple.iokit.IOUserEthernet",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079496128,
+   "size": 4138
+  },
+  {
+   "module": "com.apple.iokit.IOUserEthernet",
+   "segment": "__TEXT",
+   "va": 18446744005079496128,
+   "size": 4138
+  },
+  {
+   "module": "com.apple.iokit.IOUserEthernet",
+   "segment": "__DATA",
+   "va": 18446744005119200576,
+   "size": 400
+  },
+  {
+   "module": "com.apple.iokit.IOUserEthernet",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106241408,
+   "size": 8608
+  },
+  {
+   "module": "com.apple.driver.AppleUSBAudio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079500288,
+   "size": 14928
+  },
+  {
+   "module": "com.apple.driver.AppleUSBAudio",
+   "segment": "__TEXT",
+   "va": 18446744005079500288,
+   "size": 14928
+  },
+  {
+   "module": "com.apple.driver.AppleUSBAudio",
+   "segment": "__DATA",
+   "va": 18446744005119201024,
+   "size": 1776
+  },
+  {
+   "module": "com.apple.driver.AppleUSBAudio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106250048,
+   "size": 45024
+  },
+  {
+   "module": "com.apple.driver.DiskImages.UDIFDiskImage",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079515264,
+   "size": 14780
+  },
+  {
+   "module": "com.apple.driver.DiskImages.UDIFDiskImage",
+   "segment": "__TEXT",
+   "va": 18446744005079515264,
+   "size": 14780
+  },
+  {
+   "module": "com.apple.driver.DiskImages.UDIFDiskImage",
+   "segment": "__DATA",
+   "va": 18446744005119202816,
+   "size": 416
+  },
+  {
+   "module": "com.apple.driver.DiskImages.UDIFDiskImage",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106295104,
+   "size": 10888
+  },
+  {
+   "module": "com.apple.driver.AppleLMBacklight",
+   "segment": "__TEXT",
+   "va": 18446744005079530048,
+   "size": 2687
+  },
+  {
+   "module": "com.apple.driver.AppleLMBacklight",
+   "segment": "__DATA",
+   "va": 18446744005119203264,
+   "size": 456
+  },
+  {
+   "module": "com.apple.driver.AppleLMBacklight",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106306048,
+   "size": 4912
+  },
+  {
+   "module": "com.apple.driver.AppleMAX98723Amp",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079532736,
+   "size": 3352
+  },
+  {
+   "module": "com.apple.driver.AppleMAX98723Amp",
+   "segment": "__TEXT",
+   "va": 18446744005079532736,
+   "size": 3352
+  },
+  {
+   "module": "com.apple.driver.AppleMAX98723Amp",
+   "segment": "__DATA",
+   "va": 18446744005119203776,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleMAX98723Amp",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106310976,
+   "size": 6688
+  },
+  {
+   "module": "com.apple.driver.AppleD2400PMU",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079536128,
+   "size": 7769
+  },
+  {
+   "module": "com.apple.driver.AppleD2400PMU",
+   "segment": "__TEXT",
+   "va": 18446744005079536128,
+   "size": 7769
+  },
+  {
+   "module": "com.apple.driver.AppleD2400PMU",
+   "segment": "__DATA",
+   "va": 18446744005119204096,
+   "size": 1280
+  },
+  {
+   "module": "com.apple.driver.AppleD2400PMU",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106317696,
+   "size": 9392
+  },
+  {
+   "module": "com.apple.iokit.IOPCIFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079543936,
+   "size": 23789
+  },
+  {
+   "module": "com.apple.iokit.IOPCIFamily",
+   "segment": "__TEXT",
+   "va": 18446744005079543936,
+   "size": 23789
+  },
+  {
+   "module": "com.apple.iokit.IOPCIFamily",
+   "segment": "__DATA",
+   "va": 18446744005119205376,
+   "size": 744
+  },
+  {
+   "module": "com.apple.iokit.IOPCIFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106327104,
+   "size": 18832
+  },
+  {
+   "module": "com.apple.iokit.IOUSBMassStorageDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079567744,
+   "size": 11998
+  },
+  {
+   "module": "com.apple.iokit.IOUSBMassStorageDriver",
+   "segment": "__TEXT",
+   "va": 18446744005079567744,
+   "size": 11998
+  },
+  {
+   "module": "com.apple.iokit.IOUSBMassStorageDriver",
+   "segment": "__DATA",
+   "va": 18446744005119206144,
+   "size": 768
+  },
+  {
+   "module": "com.apple.iokit.IOUSBMassStorageDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106345984,
+   "size": 13128
+  },
+  {
+   "module": "com.apple.driver.AppleUSBCardReader",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079579776,
+   "size": 6488
+  },
+  {
+   "module": "com.apple.driver.AppleUSBCardReader",
+   "segment": "__TEXT",
+   "va": 18446744005079579776,
+   "size": 6488
+  },
+  {
+   "module": "com.apple.driver.AppleUSBCardReader",
+   "segment": "__DATA",
+   "va": 18446744005119206912,
+   "size": 1576
+  },
+  {
+   "module": "com.apple.driver.AppleUSBCardReader",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106359168,
+   "size": 10152
+  },
+  {
+   "module": "com.apple.driver.usb.IOUSBHostHIDDevice",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079586304,
+   "size": 6699
+  },
+  {
+   "module": "com.apple.driver.usb.IOUSBHostHIDDevice",
+   "segment": "__TEXT",
+   "va": 18446744005079586304,
+   "size": 6699
+  },
+  {
+   "module": "com.apple.driver.usb.IOUSBHostHIDDevice",
+   "segment": "__DATA",
+   "va": 18446744005119208512,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.usb.IOUSBHostHIDDevice",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106369344,
+   "size": 4792
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysMIPIDSI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079593024,
+   "size": 11522
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysMIPIDSI",
+   "segment": "__TEXT",
+   "va": 18446744005079593024,
+   "size": 11522
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysMIPIDSI",
+   "segment": "__DATA",
+   "va": 18446744005119208832,
+   "size": 376
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysMIPIDSI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106374144,
+   "size": 4680
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedGPS",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079604608,
+   "size": 2505
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedGPS",
+   "segment": "__TEXT",
+   "va": 18446744005079604608,
+   "size": 2505
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedGPS",
+   "segment": "__DATA",
+   "va": 18446744005119209216,
+   "size": 513
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedGPS",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106378880,
+   "size": 7184
+  },
+  {
+   "module": "com.apple.driver.AppleSerialShim",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079607168,
+   "size": 1855
+  },
+  {
+   "module": "com.apple.driver.AppleSerialShim",
+   "segment": "__TEXT",
+   "va": 18446744005079607168,
+   "size": 1855
+  },
+  {
+   "module": "com.apple.driver.AppleSerialShim",
+   "segment": "__DATA",
+   "va": 18446744005119209792,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleSerialShim",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106386112,
+   "size": 1736
+  },
+  {
+   "module": "com.apple.driver.AppleHurricaneErrorHandler",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079609024,
+   "size": 4479
+  },
+  {
+   "module": "com.apple.driver.AppleHurricaneErrorHandler",
+   "segment": "__TEXT",
+   "va": 18446744005079609024,
+   "size": 4479
+  },
+  {
+   "module": "com.apple.driver.AppleHurricaneErrorHandler",
+   "segment": "__DATA",
+   "va": 18446744005119210048,
+   "size": 257
+  },
+  {
+   "module": "com.apple.driver.AppleHurricaneErrorHandler",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106387904,
+   "size": 1896
+  },
+  {
+   "module": "com.apple.nke.ppp",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079613504,
+   "size": 8668
+  },
+  {
+   "module": "com.apple.nke.ppp",
+   "segment": "__TEXT",
+   "va": 18446744005079613504,
+   "size": 8668
+  },
+  {
+   "module": "com.apple.nke.ppp",
+   "segment": "__DATA",
+   "va": 18446744005119210368,
+   "size": 924
+  },
+  {
+   "module": "com.apple.nke.ppp",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106389824,
+   "size": 1776
+  },
+  {
+   "module": "com.apple.nke.l2tp",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079622208,
+   "size": 4336
+  },
+  {
+   "module": "com.apple.nke.l2tp",
+   "segment": "__TEXT",
+   "va": 18446744005079622208,
+   "size": 4336
+  },
+  {
+   "module": "com.apple.nke.l2tp",
+   "segment": "__DATA",
+   "va": 18446744005119211328,
+   "size": 4824
+  },
+  {
+   "module": "com.apple.nke.l2tp",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106391616,
+   "size": 1464
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysOTGDevice",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079626560,
+   "size": 17664
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysOTGDevice",
+   "segment": "__TEXT",
+   "va": 18446744005079626560,
+   "size": 17664
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysOTGDevice",
+   "segment": "__DATA",
+   "va": 18446744005119216192,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleSynopsysOTGDevice",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106393088,
+   "size": 5776
+  },
+  {
+   "module": "com.apple.driver.AppleUSBTopCaseDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079644224,
+   "size": 1890
+  },
+  {
+   "module": "com.apple.driver.AppleUSBTopCaseDriver",
+   "segment": "__TEXT",
+   "va": 18446744005079644224,
+   "size": 1890
+  },
+  {
+   "module": "com.apple.driver.AppleUSBTopCaseDriver",
+   "segment": "__DATA",
+   "va": 18446744005119216576,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleUSBTopCaseDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106398912,
+   "size": 2120
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PDMAudio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079646144,
+   "size": 6352
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PDMAudio",
+   "segment": "__TEXT",
+   "va": 18446744005079646144,
+   "size": 6352
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PDMAudio",
+   "segment": "__DATA",
+   "va": 18446744005119216832,
+   "size": 456
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PDMAudio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106401088,
+   "size": 12600
+  },
+  {
+   "module": "com.apple.driver.AppleUSBXDCI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079652544,
+   "size": 34936
+  },
+  {
+   "module": "com.apple.driver.AppleUSBXDCI",
+   "segment": "__TEXT",
+   "va": 18446744005079652544,
+   "size": 34936
+  },
+  {
+   "module": "com.apple.driver.AppleUSBXDCI",
+   "segment": "__DATA",
+   "va": 18446744005119217344,
+   "size": 456
+  },
+  {
+   "module": "com.apple.driver.AppleUSBXDCI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106413696,
+   "size": 6072
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USBXDCI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079687488,
+   "size": 4360
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USBXDCI",
+   "segment": "__TEXT",
+   "va": 18446744005079687488,
+   "size": 4360
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USBXDCI",
+   "segment": "__DATA",
+   "va": 18446744005119217856,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USBXDCI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106419776,
+   "size": 2688
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMassStorageInterfaceNub",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079691904,
+   "size": 2067
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMassStorageInterfaceNub",
+   "segment": "__TEXT",
+   "va": 18446744005079691904,
+   "size": 2067
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMassStorageInterfaceNub",
+   "segment": "__DATA",
+   "va": 18446744005119218112,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMassStorageInterfaceNub",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106422464,
+   "size": 1840
+  },
+  {
+   "module": "com.apple.AUC",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079694016,
+   "size": 3952
+  },
+  {
+   "module": "com.apple.AUC",
+   "segment": "__TEXT",
+   "va": 18446744005079694016,
+   "size": 3952
+  },
+  {
+   "module": "com.apple.AUC",
+   "segment": "__DATA",
+   "va": 18446744005119218368,
+   "size": 376
+  },
+  {
+   "module": "com.apple.AUC",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106424320,
+   "size": 5368
+  },
+  {
+   "module": "com.apple.driver.AppleALSColorSensor",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079697984,
+   "size": 15485
+  },
+  {
+   "module": "com.apple.driver.AppleALSColorSensor",
+   "segment": "__TEXT",
+   "va": 18446744005079697984,
+   "size": 15485
+  },
+  {
+   "module": "com.apple.driver.AppleALSColorSensor",
+   "segment": "__DATA",
+   "va": 18446744005119218752,
+   "size": 856
+  },
+  {
+   "module": "com.apple.driver.AppleALSColorSensor",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106429696,
+   "size": 24560
+  },
+  {
+   "module": "com.apple.IOTextEncryptionFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079713472,
+   "size": 2071
+  },
+  {
+   "module": "com.apple.IOTextEncryptionFamily",
+   "segment": "__TEXT",
+   "va": 18446744005079713472,
+   "size": 2071
+  },
+  {
+   "module": "com.apple.IOTextEncryptionFamily",
+   "segment": "__DATA",
+   "va": 18446744005119219648,
+   "size": 384
+  },
+  {
+   "module": "com.apple.IOTextEncryptionFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106454272,
+   "size": 4176
+  },
+  {
+   "module": "com.apple.driver.AppleAstrisGpioProbe",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079715584,
+   "size": 3553
+  },
+  {
+   "module": "com.apple.driver.AppleAstrisGpioProbe",
+   "segment": "__TEXT",
+   "va": 18446744005079715584,
+   "size": 3553
+  },
+  {
+   "module": "com.apple.driver.AppleAstrisGpioProbe",
+   "segment": "__DATA",
+   "va": 18446744005119220032,
+   "size": 828
+  },
+  {
+   "module": "com.apple.driver.AppleAstrisGpioProbe",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106458496,
+   "size": 4224
+  },
+  {
+   "module": "com.apple.iokit.IONetworkFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079719168,
+   "size": 1483
+  },
+  {
+   "module": "com.apple.iokit.IONetworkFamily",
+   "segment": "__TEXT",
+   "va": 18446744005079719168,
+   "size": 1483
+  },
+  {
+   "module": "com.apple.iokit.IONetworkFamily",
+   "segment": "__DATA",
+   "va": 18446744005119220864,
+   "size": 256
+  },
+  {
+   "module": "com.apple.iokit.IONetworkFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106462720,
+   "size": 2104
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostiOSDevice",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079720704,
+   "size": 1819
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostiOSDevice",
+   "segment": "__TEXT",
+   "va": 18446744005079720704,
+   "size": 1819
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostiOSDevice",
+   "segment": "__DATA",
+   "va": 18446744005119221120,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.usb.AppleUSBHostiOSDevice",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106464832,
+   "size": 1784
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMike",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079722560,
+   "size": 7120
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMike",
+   "segment": "__TEXT",
+   "va": 18446744005079722560,
+   "size": 7120
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMike",
+   "segment": "__DATA",
+   "va": 18446744005119221376,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleUSBMike",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106466624,
+   "size": 2888
+  },
+  {
+   "module": "com.apple.driver.AppleMobileApNonce",
+   "segment": "__TEXT",
+   "va": 18446744005079729728,
+   "size": 4360
+  },
+  {
+   "module": "com.apple.driver.AppleMobileApNonce",
+   "segment": "__DATA",
+   "va": 18446744005119221760,
+   "size": 304
+  },
+  {
+   "module": "com.apple.driver.AppleMobileApNonce",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106469568,
+   "size": 3792
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableStorage",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079734144,
+   "size": 6832
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableStorage",
+   "segment": "__TEXT",
+   "va": 18446744005079734144,
+   "size": 6832
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableStorage",
+   "segment": "__DATA",
+   "va": 18446744005119222080,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableStorage",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106473408,
+   "size": 4312
+  },
+  {
+   "module": "com.apple.driver.AppleSEPKeyStore",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079740992,
+   "size": 18788
+  },
+  {
+   "module": "com.apple.driver.AppleSEPKeyStore",
+   "segment": "__TEXT",
+   "va": 18446744005079740992,
+   "size": 18788
+  },
+  {
+   "module": "com.apple.driver.AppleSEPKeyStore",
+   "segment": "__DATA",
+   "va": 18446744005119222400,
+   "size": 1733
+  },
+  {
+   "module": "com.apple.driver.AppleSEPKeyStore",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106477760,
+   "size": 19832
+  },
+  {
+   "module": "com.apple.audio.IOBorealisOwl",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079759808,
+   "size": 43469
+  },
+  {
+   "module": "com.apple.audio.IOBorealisOwl",
+   "segment": "__TEXT",
+   "va": 18446744005079759808,
+   "size": 43469
+  },
+  {
+   "module": "com.apple.audio.IOBorealisOwl",
+   "segment": "__DATA",
+   "va": 18446744005119224192,
+   "size": 879
+  },
+  {
+   "module": "com.apple.audio.IOBorealisOwl",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106497600,
+   "size": 7696
+  },
+  {
+   "module": "com.apple.driver.DiskImages.FileBackingStore",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079803328,
+   "size": 2055
+  },
+  {
+   "module": "com.apple.driver.DiskImages.FileBackingStore",
+   "segment": "__TEXT",
+   "va": 18446744005079803328,
+   "size": 2055
+  },
+  {
+   "module": "com.apple.driver.DiskImages.FileBackingStore",
+   "segment": "__DATA",
+   "va": 18446744005119225088,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.DiskImages.FileBackingStore",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106505344,
+   "size": 2104
+  },
+  {
+   "module": "com.apple.driver.ApplePMP",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079805440,
+   "size": 7096
+  },
+  {
+   "module": "com.apple.driver.ApplePMP",
+   "segment": "__TEXT",
+   "va": 18446744005079805440,
+   "size": 7096
+  },
+  {
+   "module": "com.apple.driver.ApplePMP",
+   "segment": "__DATA",
+   "va": 18446744005119225344,
+   "size": 1096
+  },
+  {
+   "module": "com.apple.driver.ApplePMP",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106507456,
+   "size": 14904
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XNCO",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079812544,
+   "size": 1640
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XNCO",
+   "segment": "__TEXT",
+   "va": 18446744005079812544,
+   "size": 1640
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XNCO",
+   "segment": "__DATA",
+   "va": 18446744005119226496,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XNCO",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106522368,
+   "size": 2240
+  },
+  {
+   "module": "com.apple.iokit.IOStreamFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079814208,
+   "size": 2220
+  },
+  {
+   "module": "com.apple.iokit.IOStreamFamily",
+   "segment": "__TEXT",
+   "va": 18446744005079814208,
+   "size": 2220
+  },
+  {
+   "module": "com.apple.iokit.IOStreamFamily",
+   "segment": "__DATA",
+   "va": 18446744005119226816,
+   "size": 376
+  },
+  {
+   "module": "com.apple.iokit.IOStreamFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106524608,
+   "size": 5992
+  },
+  {
+   "module": "com.apple.driver.AppleD2401PMU",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079816448,
+   "size": 5541
+  },
+  {
+   "module": "com.apple.driver.AppleD2401PMU",
+   "segment": "__TEXT",
+   "va": 18446744005079816448,
+   "size": 5541
+  },
+  {
+   "module": "com.apple.driver.AppleD2401PMU",
+   "segment": "__DATA",
+   "va": 18446744005119227200,
+   "size": 664
+  },
+  {
+   "module": "com.apple.driver.AppleD2401PMU",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106530624,
+   "size": 6264
+  },
+  {
+   "module": "com.apple.driver.AppleHIDKeyboard",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079822016,
+   "size": 5840
+  },
+  {
+   "module": "com.apple.driver.AppleHIDKeyboard",
+   "segment": "__TEXT",
+   "va": 18446744005079822016,
+   "size": 5840
+  },
+  {
+   "module": "com.apple.driver.AppleHIDKeyboard",
+   "segment": "__DATA",
+   "va": 18446744005119227904,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleHIDKeyboard",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106536896,
+   "size": 6984
+  },
+  {
+   "module": "com.apple.driver.AppleTopCaseHIDEventDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079827904,
+   "size": 8716
+  },
+  {
+   "module": "com.apple.driver.AppleTopCaseHIDEventDriver",
+   "segment": "__TEXT",
+   "va": 18446744005079827904,
+   "size": 8716
+  },
+  {
+   "module": "com.apple.driver.AppleTopCaseHIDEventDriver",
+   "segment": "__DATA",
+   "va": 18446744005119228288,
+   "size": 376
+  },
+  {
+   "module": "com.apple.driver.AppleTopCaseHIDEventDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106543936,
+   "size": 9200
+  },
+  {
+   "module": "com.apple.kec.pthread",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079836672,
+   "size": 3584
+  },
+  {
+   "module": "com.apple.kec.pthread",
+   "segment": "__TEXT",
+   "va": 18446744005079836672,
+   "size": 3584
+  },
+  {
+   "module": "com.apple.kec.pthread",
+   "segment": "__DATA",
+   "va": 18446744005119228672,
+   "size": 385
+  },
+  {
+   "module": "com.apple.kec.pthread",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106553152,
+   "size": 1608
+  },
+  {
+   "module": "com.apple.driver.driverkit.serial",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079840256,
+   "size": 2376
+  },
+  {
+   "module": "com.apple.driver.driverkit.serial",
+   "segment": "__TEXT",
+   "va": 18446744005079840256,
+   "size": 2376
+  },
+  {
+   "module": "com.apple.driver.driverkit.serial",
+   "segment": "__DATA",
+   "va": 18446744005119229120,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.driverkit.serial",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106554816,
+   "size": 3728
+  },
+  {
+   "module": "com.apple.driver.AppleStockholmControl",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079842688,
+   "size": 19760
+  },
+  {
+   "module": "com.apple.driver.AppleStockholmControl",
+   "segment": "__TEXT",
+   "va": 18446744005079842688,
+   "size": 19760
+  },
+  {
+   "module": "com.apple.driver.AppleStockholmControl",
+   "segment": "__DATA",
+   "va": 18446744005119229440,
+   "size": 966
+  },
+  {
+   "module": "com.apple.driver.AppleStockholmControl",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106558592,
+   "size": 9960
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSerial",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079862464,
+   "size": 1911
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSerial",
+   "segment": "__TEXT",
+   "va": 18446744005079862464,
+   "size": 1911
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSerial",
+   "segment": "__DATA",
+   "va": 18446744005119230464,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleSamsungSerial",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106568576,
+   "size": 2064
+  },
+  {
+   "module": "com.apple.driver.AppleBSDKextStarter",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079864384,
+   "size": 1562
+  },
+  {
+   "module": "com.apple.driver.AppleBSDKextStarter",
+   "segment": "__TEXT",
+   "va": 18446744005079864384,
+   "size": 1562
+  },
+  {
+   "module": "com.apple.driver.AppleBSDKextStarter",
+   "segment": "__DATA",
+   "va": 18446744005119230720,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleBSDKextStarter",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106570688,
+   "size": 1712
+  },
+  {
+   "module": "com.apple.driver.AppleT8010SOCTuner",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079865984,
+   "size": 2424
+  },
+  {
+   "module": "com.apple.driver.AppleT8010SOCTuner",
+   "segment": "__TEXT",
+   "va": 18446744005079865984,
+   "size": 2424
+  },
+  {
+   "module": "com.apple.driver.AppleT8010SOCTuner",
+   "segment": "__DATA",
+   "va": 18446744005119230976,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleT8010SOCTuner",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106572416,
+   "size": 3728
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ecm",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079868416,
+   "size": 2420
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ecm",
+   "segment": "__TEXT",
+   "va": 18446744005079868416,
+   "size": 2420
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ecm",
+   "segment": "__DATA",
+   "va": 18446744005119231296,
+   "size": 628
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.ecm",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106576192,
+   "size": 6896
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedPCIE",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079870848,
+   "size": 23840
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedPCIE",
+   "segment": "__TEXT",
+   "va": 18446744005079870848,
+   "size": 23840
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedPCIE",
+   "segment": "__DATA",
+   "va": 18446744005119231936,
+   "size": 1384
+  },
+  {
+   "module": "com.apple.driver.AppleEmbeddedPCIE",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106583104,
+   "size": 13456
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandN71",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079894720,
+   "size": 16560
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandN71",
+   "segment": "__TEXT",
+   "va": 18446744005079894720,
+   "size": 16560
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandN71",
+   "segment": "__DATA",
+   "va": 18446744005119233344,
+   "size": 873
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandN71",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106596608,
+   "size": 15304
+  },
+  {
+   "module": "com.apple.driver.AppleARMWatchdogTimer",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079911296,
+   "size": 6047
+  },
+  {
+   "module": "com.apple.driver.AppleARMWatchdogTimer",
+   "segment": "__TEXT",
+   "va": 18446744005079911296,
+   "size": 6047
+  },
+  {
+   "module": "com.apple.driver.AppleARMWatchdogTimer",
+   "segment": "__DATA",
+   "va": 18446744005119234240,
+   "size": 486
+  },
+  {
+   "module": "com.apple.driver.AppleARMWatchdogTimer",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106611968,
+   "size": 6432
+  },
+  {
+   "module": "com.apple.filesystems.apfs",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005079917376,
+   "size": 290289
+  },
+  {
+   "module": "com.apple.filesystems.apfs",
+   "segment": "__TEXT",
+   "va": 18446744005079917376,
+   "size": 290289
+  },
+  {
+   "module": "com.apple.filesystems.apfs",
+   "segment": "__DATA",
+   "va": 18446744005119234752,
+   "size": 4840
+  },
+  {
+   "module": "com.apple.filesystems.apfs",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106618432,
+   "size": 58592
+  },
+  {
+   "module": "com.apple.kext.AppleMatch",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080207680,
+   "size": 1574
+  },
+  {
+   "module": "com.apple.kext.AppleMatch",
+   "segment": "__TEXT",
+   "va": 18446744005080207680,
+   "size": 1574
+  },
+  {
+   "module": "com.apple.kext.AppleMatch",
+   "segment": "__DATA",
+   "va": 18446744005119239616,
+   "size": 220
+  },
+  {
+   "module": "com.apple.kext.AppleMatch",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106677056,
+   "size": 728
+  },
+  {
+   "module": "com.apple.iokit.IOMobileGraphicsFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080209280,
+   "size": 38664
+  },
+  {
+   "module": "com.apple.iokit.IOMobileGraphicsFamily",
+   "segment": "__TEXT",
+   "va": 18446744005080209280,
+   "size": 38664
+  },
+  {
+   "module": "com.apple.iokit.IOMobileGraphicsFamily",
+   "segment": "__DATA",
+   "va": 18446744005119239872,
+   "size": 127688
+  },
+  {
+   "module": "com.apple.iokit.IOMobileGraphicsFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106677824,
+   "size": 25536
+  },
+  {
+   "module": "com.apple.driver.AppleANXDPTX",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080248000,
+   "size": 53760
+  },
+  {
+   "module": "com.apple.driver.AppleANXDPTX",
+   "segment": "__TEXT",
+   "va": 18446744005080248000,
+   "size": 53760
+  },
+  {
+   "module": "com.apple.driver.AppleANXDPTX",
+   "segment": "__DATA",
+   "va": 18446744005119367616,
+   "size": 1688
+  },
+  {
+   "module": "com.apple.driver.AppleANXDPTX",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106703360,
+   "size": 77688
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableBlockDevice",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080301760,
+   "size": 1742
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableBlockDevice",
+   "segment": "__TEXT",
+   "va": 18446744005080301760,
+   "size": 1742
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableBlockDevice",
+   "segment": "__DATA",
+   "va": 18446744005119369344,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleEffaceableBlockDevice",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106781056,
+   "size": 1904
+  },
+  {
+   "module": "com.apple.driver.AppleS8000AES",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080303552,
+   "size": 6344
+  },
+  {
+   "module": "com.apple.driver.AppleS8000AES",
+   "segment": "__TEXT",
+   "va": 18446744005080303552,
+   "size": 6344
+  },
+  {
+   "module": "com.apple.driver.AppleS8000AES",
+   "segment": "__DATA",
+   "va": 18446744005119369600,
+   "size": 584
+  },
+  {
+   "module": "com.apple.driver.AppleS8000AES",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106782976,
+   "size": 2392
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceAudioController",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080309952,
+   "size": 2324
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceAudioController",
+   "segment": "__TEXT",
+   "va": 18446744005080309952,
+   "size": 2324
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceAudioController",
+   "segment": "__DATA",
+   "va": 18446744005119370240,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceAudioController",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106785408,
+   "size": 3576
+  },
+  {
+   "module": "com.apple.iokit.AppleSEPGenericTransfer",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080312320,
+   "size": 4712
+  },
+  {
+   "module": "com.apple.iokit.AppleSEPGenericTransfer",
+   "segment": "__TEXT",
+   "va": 18446744005080312320,
+   "size": 4712
+  },
+  {
+   "module": "com.apple.iokit.AppleSEPGenericTransfer",
+   "segment": "__DATA",
+   "va": 18446744005119370560,
+   "size": 336
+  },
+  {
+   "module": "com.apple.iokit.AppleSEPGenericTransfer",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106788992,
+   "size": 1480
+  },
+  {
+   "module": "com.apple.iokit.IOBiometricFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080317056,
+   "size": 13368
+  },
+  {
+   "module": "com.apple.iokit.IOBiometricFamily",
+   "segment": "__TEXT",
+   "va": 18446744005080317056,
+   "size": 13368
+  },
+  {
+   "module": "com.apple.iokit.IOBiometricFamily",
+   "segment": "__DATA",
+   "va": 18446744005119370944,
+   "size": 1168
+  },
+  {
+   "module": "com.apple.iokit.IOBiometricFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106790528,
+   "size": 15520
+  },
+  {
+   "module": "com.apple.driver.AppleMesaSEPDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080330432,
+   "size": 28907
+  },
+  {
+   "module": "com.apple.driver.AppleMesaSEPDriver",
+   "segment": "__TEXT",
+   "va": 18446744005080330432,
+   "size": 28907
+  },
+  {
+   "module": "com.apple.driver.AppleMesaSEPDriver",
+   "segment": "__DATA",
+   "va": 18446744005119372160,
+   "size": 500
+  },
+  {
+   "module": "com.apple.driver.AppleMesaSEPDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106806080,
+   "size": 8528
+  },
+  {
+   "module": "com.apple.driver.AppleBluetooth",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080359360,
+   "size": 2040
+  },
+  {
+   "module": "com.apple.driver.AppleBluetooth",
+   "segment": "__TEXT",
+   "va": 18446744005080359360,
+   "size": 2040
+  },
+  {
+   "module": "com.apple.driver.AppleBluetooth",
+   "segment": "__DATA",
+   "va": 18446744005119372672,
+   "size": 728
+  },
+  {
+   "module": "com.apple.driver.AppleBluetooth",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106814656,
+   "size": 1792
+  },
+  {
+   "module": "com.apple.driver.AppleGameControllerPersonality",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080361408,
+   "size": 1839
+  },
+  {
+   "module": "com.apple.driver.AppleGameControllerPersonality",
+   "segment": "__TEXT",
+   "va": 18446744005080361408,
+   "size": 1839
+  },
+  {
+   "module": "com.apple.driver.AppleGameControllerPersonality",
+   "segment": "__DATA",
+   "va": 18446744005119373440,
+   "size": 264
+  },
+  {
+   "module": "com.apple.driver.AppleGameControllerPersonality",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106816448,
+   "size": 2144
+  },
+  {
+   "module": "com.apple.driver.usb.ethernet.asix",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080363264,
+   "size": 5728
+  },
+  {
+   "module": "com.apple.driver.usb.ethernet.asix",
+   "segment": "__TEXT",
+   "va": 18446744005080363264,
+   "size": 5728
+  },
+  {
+   "module": "com.apple.driver.usb.ethernet.asix",
+   "segment": "__DATA",
+   "va": 18446744005119373760,
+   "size": 720
+  },
+  {
+   "module": "com.apple.driver.usb.ethernet.asix",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106818624,
+   "size": 10328
+  },
+  {
+   "module": "com.apple.driver.corecapture",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080369024,
+   "size": 25846
+  },
+  {
+   "module": "com.apple.driver.corecapture",
+   "segment": "__TEXT",
+   "va": 18446744005080369024,
+   "size": 25846
+  },
+  {
+   "module": "com.apple.driver.corecapture",
+   "segment": "__DATA",
+   "va": 18446744005119374528,
+   "size": 1568
+  },
+  {
+   "module": "com.apple.driver.corecapture",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106828992,
+   "size": 33904
+  },
+  {
+   "module": "com.apple.driver.AppleOLYHAL",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080394880,
+   "size": 20602
+  },
+  {
+   "module": "com.apple.driver.AppleOLYHAL",
+   "segment": "__TEXT",
+   "va": 18446744005080394880,
+   "size": 20602
+  },
+  {
+   "module": "com.apple.driver.AppleOLYHAL",
+   "segment": "__DATA",
+   "va": 18446744005119376128,
+   "size": 780
+  },
+  {
+   "module": "com.apple.driver.AppleOLYHAL",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106862912,
+   "size": 7384
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCI",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080415488,
+   "size": 36641
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCI",
+   "segment": "__TEXT",
+   "va": 18446744005080415488,
+   "size": 36641
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCI",
+   "segment": "__DATA",
+   "va": 18446744005119376960,
+   "size": 14160
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCI",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106870336,
+   "size": 77016
+  },
+  {
+   "module": "com.apple.driver.AppleSEPCredentialManager",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080452160,
+   "size": 69140
+  },
+  {
+   "module": "com.apple.driver.AppleSEPCredentialManager",
+   "segment": "__TEXT",
+   "va": 18446744005080452160,
+   "size": 69140
+  },
+  {
+   "module": "com.apple.driver.AppleSEPCredentialManager",
+   "segment": "__DATA",
+   "va": 18446744005119391168,
+   "size": 18505
+  },
+  {
+   "module": "com.apple.driver.AppleSEPCredentialManager",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106947392,
+   "size": 14624
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMPFirmware",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080521344,
+   "size": 2577
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMPFirmware",
+   "segment": "__TEXT",
+   "va": 18446744005080521344,
+   "size": 2577
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMPFirmware",
+   "segment": "__DATA",
+   "va": 18446744005119410176,
+   "size": 131680
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMPFirmware",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106962048,
+   "size": 3488
+  },
+  {
+   "module": "com.apple.driver.AppleAVE2",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005080523968,
+   "size": 513014
+  },
+  {
+   "module": "com.apple.driver.AppleAVE2",
+   "segment": "__TEXT",
+   "va": 18446744005080523968,
+   "size": 513014
+  },
+  {
+   "module": "com.apple.driver.AppleAVE2",
+   "segment": "__DATA",
+   "va": 18446744005119541888,
+   "size": 1480
+  },
+  {
+   "module": "com.apple.driver.AppleAVE2",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106965568,
+   "size": 26992
+  },
+  {
+   "module": "com.apple.driver.AppleInterruptController",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005081036992,
+   "size": 3372
+  },
+  {
+   "module": "com.apple.driver.AppleInterruptController",
+   "segment": "__TEXT",
+   "va": 18446744005081036992,
+   "size": 3372
+  },
+  {
+   "module": "com.apple.driver.AppleInterruptController",
+   "segment": "__DATA",
+   "va": 18446744005119543424,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleInterruptController",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106992576,
+   "size": 2672
+  },
+  {
+   "module": "com.apple.driver.AppleAuthCP",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005081040384,
+   "size": 15779
+  },
+  {
+   "module": "com.apple.driver.AppleAuthCP",
+   "segment": "__TEXT",
+   "va": 18446744005081040384,
+   "size": 15779
+  },
+  {
+   "module": "com.apple.driver.AppleAuthCP",
+   "segment": "__DATA",
+   "va": 18446744005119543744,
+   "size": 890
+  },
+  {
+   "module": "com.apple.driver.AppleAuthCP",
+   "segment": "__DATA_CONST",
+   "va": 18446744005106995264,
+   "size": 23176
+  },
+  {
+   "module": "com.apple.driver.AppleSPUSphere",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005081056192,
+   "size": 1928
+  },
+  {
+   "module": "com.apple.driver.AppleSPUSphere",
+   "segment": "__TEXT",
+   "va": 18446744005081056192,
+   "size": 1928
+  },
+  {
+   "module": "com.apple.driver.AppleSPUSphere",
+   "segment": "__DATA",
+   "va": 18446744005119544640,
+   "size": 488
+  },
+  {
+   "module": "com.apple.driver.AppleSPUSphere",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107018496,
+   "size": 2320
+  },
+  {
+   "module": "com.apple.driver.AppleT8011SmartIO",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005081058176,
+   "size": 20620
+  },
+  {
+   "module": "com.apple.driver.AppleT8011SmartIO",
+   "segment": "__TEXT",
+   "va": 18446744005081058176,
+   "size": 20620
+  },
+  {
+   "module": "com.apple.driver.AppleT8011SmartIO",
+   "segment": "__DATA",
+   "va": 18446744005119545344,
+   "size": 561848
+  },
+  {
+   "module": "com.apple.driver.AppleT8011SmartIO",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107020864,
+   "size": 15136
+  },
+  {
+   "module": "com.apple.security.sandbox",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005081078848,
+   "size": 1538612
+  },
+  {
+   "module": "com.apple.security.sandbox",
+   "segment": "__TEXT",
+   "va": 18446744005081078848,
+   "size": 1538612
+  },
+  {
+   "module": "com.apple.security.sandbox",
+   "segment": "__DATA",
+   "va": 18446744005120107200,
+   "size": 83632
+  },
+  {
+   "module": "com.apple.security.sandbox",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107036032,
+   "size": 19776
+  },
+  {
+   "module": "com.apple.driver.AppleHDQGasGaugeControl",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082617472,
+   "size": 8708
+  },
+  {
+   "module": "com.apple.driver.AppleHDQGasGaugeControl",
+   "segment": "__TEXT",
+   "va": 18446744005082617472,
+   "size": 8708
+  },
+  {
+   "module": "com.apple.driver.AppleHDQGasGaugeControl",
+   "segment": "__DATA",
+   "va": 18446744005120190848,
+   "size": 913
+  },
+  {
+   "module": "com.apple.driver.AppleHDQGasGaugeControl",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107055808,
+   "size": 4232
+  },
+  {
+   "module": "com.apple.driver.AppleH9CameraInterface",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082626240,
+   "size": 33668
+  },
+  {
+   "module": "com.apple.driver.AppleH9CameraInterface",
+   "segment": "__TEXT",
+   "va": 18446744005082626240,
+   "size": 33668
+  },
+  {
+   "module": "com.apple.driver.AppleH9CameraInterface",
+   "segment": "__DATA",
+   "va": 18446744005120191808,
+   "size": 544
+  },
+  {
+   "module": "com.apple.driver.AppleH9CameraInterface",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107060096,
+   "size": 13960
+  },
+  {
+   "module": "com.apple.driver.usb.serial",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082659968,
+   "size": 2020
+  },
+  {
+   "module": "com.apple.driver.usb.serial",
+   "segment": "__TEXT",
+   "va": 18446744005082659968,
+   "size": 2020
+  },
+  {
+   "module": "com.apple.driver.usb.serial",
+   "segment": "__DATA",
+   "va": 18446744005120192384,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.usb.serial",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107074112,
+   "size": 4304
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.acm",
+   "segment": "__TEXT",
+   "va": 18446744005082662016,
+   "size": 2000
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.acm",
+   "segment": "__DATA",
+   "va": 18446744005120192704,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.usb.cdc.acm",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107078464,
+   "size": 4016
+  },
+  {
+   "module": "com.apple.driver.AppleAE2Audio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082664064,
+   "size": 5182
+  },
+  {
+   "module": "com.apple.driver.AppleAE2Audio",
+   "segment": "__TEXT",
+   "va": 18446744005082664064,
+   "size": 5182
+  },
+  {
+   "module": "com.apple.driver.AppleAE2Audio",
+   "segment": "__DATA",
+   "va": 18446744005120193024,
+   "size": 376
+  },
+  {
+   "module": "com.apple.driver.AppleAE2Audio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107082496,
+   "size": 7600
+  },
+  {
+   "module": "com.apple.driver.AppleTemperatureSensor",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082669248,
+   "size": 5568
+  },
+  {
+   "module": "com.apple.driver.AppleTemperatureSensor",
+   "segment": "__TEXT",
+   "va": 18446744005082669248,
+   "size": 5568
+  },
+  {
+   "module": "com.apple.driver.AppleTemperatureSensor",
+   "segment": "__DATA",
+   "va": 18446744005120193408,
+   "size": 1200
+  },
+  {
+   "module": "com.apple.driver.AppleTemperatureSensor",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107090112,
+   "size": 19056
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMGR",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082674816,
+   "size": 12139
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMGR",
+   "segment": "__TEXT",
+   "va": 18446744005082674816,
+   "size": 12139
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMGR",
+   "segment": "__DATA",
+   "va": 18446744005120194624,
+   "size": 472
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PMGR",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107109184,
+   "size": 6584
+  },
+  {
+   "module": "com.apple.driver.AppleNANDConfigAccess",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082686976,
+   "size": 1451
+  },
+  {
+   "module": "com.apple.driver.AppleNANDConfigAccess",
+   "segment": "__TEXT",
+   "va": 18446744005082686976,
+   "size": 1451
+  },
+  {
+   "module": "com.apple.driver.AppleNANDConfigAccess",
+   "segment": "__DATA",
+   "va": 18446744005120195136,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleNANDConfigAccess",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107115776,
+   "size": 1696
+  },
+  {
+   "module": "com.apple.iokit.IONVMeFamily",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082688448,
+   "size": 66200
+  },
+  {
+   "module": "com.apple.iokit.IONVMeFamily",
+   "segment": "__TEXT",
+   "va": 18446744005082688448,
+   "size": 66200
+  },
+  {
+   "module": "com.apple.iokit.IONVMeFamily",
+   "segment": "__DATA",
+   "va": 18446744005120195392,
+   "size": 2632
+  },
+  {
+   "module": "com.apple.iokit.IONVMeFamily",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107117504,
+   "size": 55416
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PCIe",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082754688,
+   "size": 7290
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PCIe",
+   "segment": "__TEXT",
+   "va": 18446744005082754688,
+   "size": 7290
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PCIe",
+   "segment": "__DATA",
+   "va": 18446744005120198080,
+   "size": 496
+  },
+  {
+   "module": "com.apple.driver.AppleT8011PCIe",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107172928,
+   "size": 12792
+  },
+  {
+   "module": "com.apple.driver.AppleSRSDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082761984,
+   "size": 16178
+  },
+  {
+   "module": "com.apple.driver.AppleSRSDriver",
+   "segment": "__TEXT",
+   "va": 18446744005082761984,
+   "size": 16178
+  },
+  {
+   "module": "com.apple.driver.AppleSRSDriver",
+   "segment": "__DATA",
+   "va": 18446744005120198592,
+   "size": 16712
+  },
+  {
+   "module": "com.apple.driver.AppleSRSDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107185728,
+   "size": 5768
+  },
+  {
+   "module": "com.apple.driver.AppleHawkingAudio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082778176,
+   "size": 1832
+  },
+  {
+   "module": "com.apple.driver.AppleHawkingAudio",
+   "segment": "__TEXT",
+   "va": 18446744005082778176,
+   "size": 1832
+  },
+  {
+   "module": "com.apple.driver.AppleHawkingAudio",
+   "segment": "__DATA",
+   "va": 18446744005120215360,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.AppleHawkingAudio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107191552,
+   "size": 3112
+  },
+  {
+   "module": "com.apple.driver.AppleActuatorDriver",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082780032,
+   "size": 7228
+  },
+  {
+   "module": "com.apple.driver.AppleActuatorDriver",
+   "segment": "__TEXT",
+   "va": 18446744005082780032,
+   "size": 7228
+  },
+  {
+   "module": "com.apple.driver.AppleActuatorDriver",
+   "segment": "__DATA",
+   "va": 18446744005120215616,
+   "size": 440
+  },
+  {
+   "module": "com.apple.driver.AppleActuatorDriver",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107194688,
+   "size": 8392
+  },
+  {
+   "module": "com.apple.driver.IOAudioCodecs",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082787264,
+   "size": 12800
+  },
+  {
+   "module": "com.apple.driver.IOAudioCodecs",
+   "segment": "__TEXT",
+   "va": 18446744005082787264,
+   "size": 12800
+  },
+  {
+   "module": "com.apple.driver.IOAudioCodecs",
+   "segment": "__DATA",
+   "va": 18446744005120216064,
+   "size": 24872
+  },
+  {
+   "module": "com.apple.driver.IOAudioCodecs",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107203136,
+   "size": 12360
+  },
+  {
+   "module": "com.apple.driver.DiskImages.ReadWriteDiskImage",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082800064,
+   "size": 1456
+  },
+  {
+   "module": "com.apple.driver.DiskImages.ReadWriteDiskImage",
+   "segment": "__TEXT",
+   "va": 18446744005082800064,
+   "size": 1456
+  },
+  {
+   "module": "com.apple.driver.DiskImages.ReadWriteDiskImage",
+   "segment": "__DATA",
+   "va": 18446744005120240960,
+   "size": 256
+  },
+  {
+   "module": "com.apple.driver.DiskImages.ReadWriteDiskImage",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107215552,
+   "size": 1816
+  },
+  {
+   "module": "com.apple.driver.AppleCS46L10Audio",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082801536,
+   "size": 5476
+  },
+  {
+   "module": "com.apple.driver.AppleCS46L10Audio",
+   "segment": "__TEXT",
+   "va": 18446744005082801536,
+   "size": 5476
+  },
+  {
+   "module": "com.apple.driver.AppleCS46L10Audio",
+   "segment": "__DATA",
+   "va": 18446744005120241216,
+   "size": 464
+  },
+  {
+   "module": "com.apple.driver.AppleCS46L10Audio",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107217408,
+   "size": 17360
+  },
+  {
+   "module": "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082807040,
+   "size": 18445
+  },
+  {
+   "module": "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+   "segment": "__TEXT",
+   "va": 18446744005082807040,
+   "size": 18445
+  },
+  {
+   "module": "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+   "segment": "__DATA",
+   "va": 18446744005120241728,
+   "size": 257
+  },
+  {
+   "module": "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107234816,
+   "size": 6496
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceNCM",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082825536,
+   "size": 4313
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceNCM",
+   "segment": "__TEXT",
+   "va": 18446744005082825536,
+   "size": 4313
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceNCM",
+   "segment": "__DATA",
+   "va": 18446744005120242048,
+   "size": 336
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceNCM",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107241344,
+   "size": 6904
+  },
+  {
+   "module": "com.apple.filesystems.hfs.kext",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082829888,
+   "size": 49973
+  },
+  {
+   "module": "com.apple.filesystems.hfs.kext",
+   "segment": "__TEXT",
+   "va": 18446744005082829888,
+   "size": 49973
+  },
+  {
+   "module": "com.apple.filesystems.hfs.kext",
+   "segment": "__DATA",
+   "va": 18446744005120242432,
+   "size": 1668
+  },
+  {
+   "module": "com.apple.filesystems.hfs.kext",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107248256,
+   "size": 21984
+  },
+  {
+   "module": "com.apple.driver.AppleM68Buttons",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082879872,
+   "size": 22932
+  },
+  {
+   "module": "com.apple.driver.AppleM68Buttons",
+   "segment": "__TEXT",
+   "va": 18446744005082879872,
+   "size": 22932
+  },
+  {
+   "module": "com.apple.driver.AppleM68Buttons",
+   "segment": "__DATA",
+   "va": 18446744005120244160,
+   "size": 497
+  },
+  {
+   "module": "com.apple.driver.AppleM68Buttons",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107270272,
+   "size": 9968
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceMux",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082902848,
+   "size": 6487
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceMux",
+   "segment": "__TEXT",
+   "va": 18446744005082902848,
+   "size": 6487
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceMux",
+   "segment": "__DATA",
+   "va": 18446744005120244672,
+   "size": 308
+  },
+  {
+   "module": "com.apple.driver.AppleUSBDeviceMux",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107280256,
+   "size": 3728
+  },
+  {
+   "module": "com.apple.driver.AppleMobileDispH9G",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005082909376,
+   "size": 110224
+  },
+  {
+   "module": "com.apple.driver.AppleMobileDispH9G",
+   "segment": "__TEXT",
+   "va": 18446744005082909376,
+   "size": 110224
+  },
+  {
+   "module": "com.apple.driver.AppleMobileDispH9G",
+   "segment": "__DATA",
+   "va": 18446744005120244992,
+   "size": 15561
+  },
+  {
+   "module": "com.apple.driver.AppleMobileDispH9G",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107284032,
+   "size": 70648
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVControl",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083019648,
+   "size": 16126
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVControl",
+   "segment": "__TEXT",
+   "va": 18446744005083019648,
+   "size": 16126
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVControl",
+   "segment": "__DATA",
+   "va": 18446744005120260608,
+   "size": 6520
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVControl",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107354688,
+   "size": 39864
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryPortUSB",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083035776,
+   "size": 3080
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryPortUSB",
+   "segment": "__TEXT",
+   "va": 18446744005083035776,
+   "size": 3080
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryPortUSB",
+   "segment": "__DATA",
+   "va": 18446744005120267136,
+   "size": 600
+  },
+  {
+   "module": "com.apple.iokit.IOAccessoryPortUSB",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107394560,
+   "size": 2104
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP-AKFWrap-v2",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083038912,
+   "size": 3523
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP-AKFWrap-v2",
+   "segment": "__TEXT",
+   "va": 18446744005083038912,
+   "size": 3523
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP-AKFWrap-v2",
+   "segment": "__DATA",
+   "va": 18446744005120267776,
+   "size": 376
+  },
+  {
+   "module": "com.apple.driver.AppleA7IOP-AKFWrap-v2",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107396672,
+   "size": 8248
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XUSB",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083042496,
+   "size": 2689
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XUSB",
+   "segment": "__TEXT",
+   "va": 18446744005083042496,
+   "size": 2689
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XUSB",
+   "segment": "__DATA",
+   "va": 18446744005120268160,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleS5L8960XUSB",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107404928,
+   "size": 3648
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USB",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083045248,
+   "size": 2949
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USB",
+   "segment": "__TEXT",
+   "va": 18446744005083045248,
+   "size": 2949
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USB",
+   "segment": "__DATA",
+   "va": 18446744005120268480,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleT8011USB",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107408576,
+   "size": 3704
+  },
+  {
+   "module": "com.apple.filesystems.tmpfs",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083048256,
+   "size": 3626
+  },
+  {
+   "module": "com.apple.filesystems.tmpfs",
+   "segment": "__TEXT",
+   "va": 18446744005083048256,
+   "size": 3626
+  },
+  {
+   "module": "com.apple.filesystems.tmpfs",
+   "segment": "__DATA",
+   "va": 18446744005120268800,
+   "size": 1448
+  },
+  {
+   "module": "com.apple.filesystems.tmpfs",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107412288,
+   "size": 3208
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextRTBuddy",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083051904,
+   "size": 2354
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextRTBuddy",
+   "segment": "__TEXT",
+   "va": 18446744005083051904,
+   "size": 2354
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextRTBuddy",
+   "segment": "__DATA",
+   "va": 18446744005120270272,
+   "size": 304
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextRTBuddy",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107415552,
+   "size": 2096
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextG9GRTBuddy",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083054272,
+   "size": 380031
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextG9GRTBuddy",
+   "segment": "__TEXT",
+   "va": 18446744005083054272,
+   "size": 380031
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextG9GRTBuddy",
+   "segment": "__DATA",
+   "va": 18446744005120270592,
+   "size": 304
+  },
+  {
+   "module": "com.apple.AGXFirmwareKextG9GRTBuddy",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107417664,
+   "size": 1832
+  },
+  {
+   "module": "com.apple.driver.AppleT8011",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083434304,
+   "size": 8061
+  },
+  {
+   "module": "com.apple.driver.AppleT8011",
+   "segment": "__TEXT",
+   "va": 18446744005083434304,
+   "size": 8061
+  },
+  {
+   "module": "com.apple.driver.AppleT8011",
+   "segment": "__DATA",
+   "va": 18446744005120270912,
+   "size": 4192
+  },
+  {
+   "module": "com.apple.driver.AppleT8011",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107419520,
+   "size": 9208
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetHost",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083442368,
+   "size": 4564
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetHost",
+   "segment": "__TEXT",
+   "va": 18446744005083442368,
+   "size": 4564
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetHost",
+   "segment": "__DATA",
+   "va": 18446744005120275136,
+   "size": 532
+  },
+  {
+   "module": "com.apple.driver.AppleUSBEthernetHost",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107428736,
+   "size": 5296
+  },
+  {
+   "module": "com.apple.driver.AppleT8010CLPC",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083446976,
+   "size": 28640
+  },
+  {
+   "module": "com.apple.driver.AppleT8010CLPC",
+   "segment": "__TEXT",
+   "va": 18446744005083446976,
+   "size": 28640
+  },
+  {
+   "module": "com.apple.driver.AppleT8010CLPC",
+   "segment": "__DATA",
+   "va": 18446744005120275712,
+   "size": 10144
+  },
+  {
+   "module": "com.apple.driver.AppleT8010CLPC",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107434048,
+   "size": 39800
+  },
+  {
+   "module": "com.apple.driver.AppleIDAMInterface",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083475648,
+   "size": 3016
+  },
+  {
+   "module": "com.apple.driver.AppleIDAMInterface",
+   "segment": "__TEXT",
+   "va": 18446744005083475648,
+   "size": 3016
+  },
+  {
+   "module": "com.apple.driver.AppleIDAMInterface",
+   "segment": "__DATA",
+   "va": 18446744005120285888,
+   "size": 264
+  },
+  {
+   "module": "com.apple.driver.AppleIDAMInterface",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107473856,
+   "size": 1776
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVPDP",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083478720,
+   "size": 5319
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVPDP",
+   "segment": "__TEXT",
+   "va": 18446744005083478720,
+   "size": 5319
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVPDP",
+   "segment": "__DATA",
+   "va": 18446744005120286208,
+   "size": 672
+  },
+  {
+   "module": "com.apple.driver.AppleBasebandPCIMAVPDP",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107475648,
+   "size": 16344
+  },
+  {
+   "module": "com.apple.driver.AppleDiagnosticDataAccessReadOnly",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083484096,
+   "size": 1852
+  },
+  {
+   "module": "com.apple.driver.AppleDiagnosticDataAccessReadOnly",
+   "segment": "__TEXT",
+   "va": 18446744005083484096,
+   "size": 1852
+  },
+  {
+   "module": "com.apple.driver.AppleDiagnosticDataAccessReadOnly",
+   "segment": "__DATA",
+   "va": 18446744005120286912,
+   "size": 296
+  },
+  {
+   "module": "com.apple.driver.AppleDiagnosticDataAccessReadOnly",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107492032,
+   "size": 1840
+  },
+  {
+   "module": "com.apple.driver.AppleLockdownMode",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083485952,
+   "size": 19561
+  },
+  {
+   "module": "com.apple.driver.AppleLockdownMode",
+   "segment": "__TEXT",
+   "va": 18446744005083485952,
+   "size": 19561
+  },
+  {
+   "module": "com.apple.driver.AppleLockdownMode",
+   "segment": "__DATA",
+   "va": 18446744005120287232,
+   "size": 289
+  },
+  {
+   "module": "com.apple.driver.AppleLockdownMode",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107493888,
+   "size": 7736
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricServices",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083505536,
+   "size": 3366
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricServices",
+   "segment": "__TEXT",
+   "va": 18446744005083505536,
+   "size": 3366
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricServices",
+   "segment": "__DATA",
+   "va": 18446744005120287552,
+   "size": 328
+  },
+  {
+   "module": "com.apple.driver.AppleBiometricServices",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107501632,
+   "size": 3544
+  },
+  {
+   "module": "com.apple.driver.AppleTCA7408GPIOIC",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083508928,
+   "size": 2218
+  },
+  {
+   "module": "com.apple.driver.AppleTCA7408GPIOIC",
+   "segment": "__TEXT",
+   "va": 18446744005083508928,
+   "size": 2218
+  },
+  {
+   "module": "com.apple.driver.AppleTCA7408GPIOIC",
+   "segment": "__DATA",
+   "va": 18446744005120287936,
+   "size": 528
+  },
+  {
+   "module": "com.apple.driver.AppleTCA7408GPIOIC",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107505216,
+   "size": 3888
+  },
+  {
+   "module": "com.apple.driver.AppleDiskImages2",
+   "segment": "__TEXT_EXEC",
+   "va": 18446744005083511168,
+   "size": 14528
+  },
+  {
+   "module": "com.apple.driver.AppleDiskImages2",
+   "segment": "__TEXT",
+   "va": 18446744005083511168,
+   "size": 14528
+  },
+  {
+   "module": "com.apple.driver.AppleDiskImages2",
+   "segment": "__DATA",
+   "va": 18446744005120288512,
+   "size": 1457
+  },
+  {
+   "module": "com.apple.driver.AppleDiskImages2",
+   "segment": "__DATA_CONST",
+   "va": 18446744005107509120,
+   "size": 8976
+  }
+ ]
+}

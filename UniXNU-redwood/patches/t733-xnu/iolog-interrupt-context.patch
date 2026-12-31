@@ -1,0 +1,35 @@
+Subject: [PATCH] iokit: do not assert on IOLog from interrupt-disabled contexts
+
+IOLog() ends with
+
+    assertf(ml_get_interrupts_enabled() || ml_is_quiescing() ||
+        debug_mode_active() || !gCPUsRunning,
+        "IOLog called with interrupts disabled");
+
+which is fine on Apple's release kernels (the assert compiles out) but this
+personality is DEVELOPMENT, so every bring-up log line printed from an
+interrupt-disabled context panics the kernel: NativeUfs window discovery,
+the ArmCpu secondary CPU startup and the USB debug transport all log from
+there, and the boot stops at "panic stage 7".
+
+The console writer below the assertion only appends to the log ring and the
+polled console, which is safe with interrupts off, so drop the assertion.
+
+---
+--- a/iokit/Kernel/IOLib.cpp
++++ b/iokit/Kernel/IOLib.cpp
+@@ -1587,9 +1587,11 @@
+ 	}
+ 	va_end(ap2);
+ 
+-	assertf(ml_get_interrupts_enabled() || ml_is_quiescing() ||
+-	    debug_mode_active() || !gCPUsRunning,
+-	    "IOLog called with interrupts disabled");
++	/* Bring-up logs from interrupt-disabled contexts on purpose: NativeUfs discovery, the ArmCpu secondary CPU
++	 * startup and the USB debug transport all print from there, and the console writer below is written to be safe
++	 * with interrupts off (it only appends to the ring and to the polled console). The assertion turned every one of
++	 * those lines into "Assertion failed: ... IOLog called with interrupts disabled" and stopped the boot. */
++	(void)0;
+ }
+ 
+ #if !__LP64__

@@ -1,0 +1,785 @@
+The system is: Linux - 6.18.54.1-microsoft-standard-WSL2 - x86_64
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: /usr/local/bin/clang 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+
+The C compiler identification is Clang, found in "/root/ccdl/apple-libdispatch/build/CMakeFiles/3.22.1/CompilerIdC/a.out"
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: /usr/local/bin/clang++ 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+
+The CXX compiler identification is Clang, found in "/root/ccdl/apple-libdispatch/build/CMakeFiles/3.22.1/CompilerIdCXX/a.out"
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_05949/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_05949.dir/build.make CMakeFiles/cmTC_05949.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o
+/usr/local/bin/clang   -v -MD -MT CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.22/Modules/CMakeCCompilerABI.c
+Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/bin
+Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Candidate multilib: .;@m64
+Selected multilib: .;@m64
+ (in-process)
+ "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -v -fcoverage-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -sys-header-deps -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -dwarf-debug-flags "/usr/lib/llvm-18/bin/clang -v -MD -MT CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.22/Modules/CMakeCCompilerABI.c" -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -x c /usr/share/cmake-3.22/Modules/CMakeCCompilerABI.c
+clang -cc1 version 18.1.8 based upon LLVM 18.1.8 default target x86_64-pc-linux-gnu
+ignoring nonexistent directory "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include"
+ignoring nonexistent directory "/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /usr/lib/llvm-18/lib/clang/18/include
+ /usr/local/include
+ /usr/include/x86_64-linux-gnu
+ /usr/include
+End of search list.
+Linking C executable cmTC_05949
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_05949.dir/link.txt --verbose=1
+/usr/local/bin/clang  -v CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -o cmTC_05949 
+Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/bin
+Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Candidate multilib: .;@m64
+Selected multilib: .;@m64
+ "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_05949 /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/11 -L/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o /lib/x86_64-linux-gnu/crtn.o
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed C implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/usr/lib/llvm-18/lib/clang/18/include]
+    add: [/usr/local/include]
+    add: [/usr/include/x86_64-linux-gnu]
+    add: [/usr/include]
+  end of search list found
+  collapse include dir [/usr/lib/llvm-18/lib/clang/18/include] ==> [/usr/lib/llvm-18/lib/clang/18/include]
+  collapse include dir [/usr/local/include] ==> [/usr/local/include]
+  collapse include dir [/usr/include/x86_64-linux-gnu] ==> [/usr/include/x86_64-linux-gnu]
+  collapse include dir [/usr/include] ==> [/usr/include]
+  implicit include dirs: [/usr/lib/llvm-18/lib/clang/18/include;/usr/local/include;/usr/include/x86_64-linux-gnu;/usr/include]
+
+
+Parsed C implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld\.lld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_05949/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_05949.dir/build.make CMakeFiles/cmTC_05949.dir/build]
+  ignore line: [gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp']
+  ignore line: [Building C object CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o]
+  ignore line: [/usr/local/bin/clang   -v -MD -MT CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.22/Modules/CMakeCCompilerABI.c]
+  ignore line: [Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /usr/local/bin]
+  ignore line: [Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Candidate multilib: .]
+  ignore line: [@m64]
+  ignore line: [Selected multilib: .]
+  ignore line: [@m64]
+  ignore line: [ (in-process)]
+  ignore line: [ "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -v -fcoverage-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -sys-header-deps -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -dwarf-debug-flags "/usr/lib/llvm-18/bin/clang -v -MD -MT CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.22/Modules/CMakeCCompilerABI.c" -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -x c /usr/share/cmake-3.22/Modules/CMakeCCompilerABI.c]
+  ignore line: [clang -cc1 version 18.1.8 based upon LLVM 18.1.8 default target x86_64-pc-linux-gnu]
+  ignore line: [ignoring nonexistent directory "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include"]
+  ignore line: [ignoring nonexistent directory "/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /usr/lib/llvm-18/lib/clang/18/include]
+  ignore line: [ /usr/local/include]
+  ignore line: [ /usr/include/x86_64-linux-gnu]
+  ignore line: [ /usr/include]
+  ignore line: [End of search list.]
+  ignore line: [Linking C executable cmTC_05949]
+  ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_05949.dir/link.txt --verbose=1]
+  ignore line: [/usr/local/bin/clang  -v CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -o cmTC_05949 ]
+  ignore line: [Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /usr/local/bin]
+  ignore line: [Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Candidate multilib: .]
+  ignore line: [@m64]
+  ignore line: [Selected multilib: .]
+  ignore line: [@m64]
+  link line: [ "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_05949 /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/11 -L/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o /lib/x86_64-linux-gnu/crtn.o]
+    arg [/usr/bin/ld] ==> ignore
+    arg [-zrelro] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [--build-id] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [elf_x86_64] ==> ignore
+    arg [-pie] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_05949] ==> ignore
+    arg [/lib/x86_64-linux-gnu/Scrt1.o] ==> obj [/lib/x86_64-linux-gnu/Scrt1.o]
+    arg [/lib/x86_64-linux-gnu/crti.o] ==> obj [/lib/x86_64-linux-gnu/crti.o]
+    arg [/usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o]
+    arg [-L/usr/lib/gcc/x86_64-linux-gnu/11] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/11]
+    arg [-L/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64]
+    arg [-L/lib/x86_64-linux-gnu] ==> dir [/lib/x86_64-linux-gnu]
+    arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+    arg [-L/usr/lib/x86_64-linux-gnu] ==> dir [/usr/lib/x86_64-linux-gnu]
+    arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+    arg [-L/lib] ==> dir [/lib]
+    arg [-L/usr/lib] ==> dir [/usr/lib]
+    arg [CMakeFiles/cmTC_05949.dir/CMakeCCompilerABI.c.o] ==> ignore
+    arg [-lgcc] ==> lib [gcc]
+    arg [--as-needed] ==> ignore
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [--no-as-needed] ==> ignore
+    arg [-lc] ==> lib [c]
+    arg [-lgcc] ==> lib [gcc]
+    arg [--as-needed] ==> ignore
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [--no-as-needed] ==> ignore
+    arg [/usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o]
+    arg [/lib/x86_64-linux-gnu/crtn.o] ==> obj [/lib/x86_64-linux-gnu/crtn.o]
+  collapse library dir [/usr/lib/gcc/x86_64-linux-gnu/11] ==> [/usr/lib/gcc/x86_64-linux-gnu/11]
+  collapse library dir [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64] ==> [/usr/lib64]
+  collapse library dir [/lib/x86_64-linux-gnu] ==> [/lib/x86_64-linux-gnu]
+  collapse library dir [/lib/../lib64] ==> [/lib64]
+  collapse library dir [/usr/lib/x86_64-linux-gnu] ==> [/usr/lib/x86_64-linux-gnu]
+  collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+  collapse library dir [/lib] ==> [/lib]
+  collapse library dir [/usr/lib] ==> [/usr/lib]
+  implicit libs: [gcc;gcc_s;c;gcc;gcc_s]
+  implicit objs: [/lib/x86_64-linux-gnu/Scrt1.o;/lib/x86_64-linux-gnu/crti.o;/usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o;/usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o;/lib/x86_64-linux-gnu/crtn.o]
+  implicit dirs: [/usr/lib/gcc/x86_64-linux-gnu/11;/usr/lib64;/lib/x86_64-linux-gnu;/lib64;/usr/lib/x86_64-linux-gnu;/lib;/usr/lib]
+  implicit fwks: []
+
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_02c49/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_02c49.dir/build.make CMakeFiles/cmTC_02c49.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o
+/usr/local/bin/clang++   -v -MD -MT CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp
+Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/bin
+Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Candidate multilib: .;@m64
+Selected multilib: .;@m64
+ (in-process)
+ "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -v -fcoverage-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11 -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/x86_64-linux-gnu/c++/11 -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/backward -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -fdeprecated-macro -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -dwarf-debug-flags "/usr/lib/llvm-18/bin/clang --driver-mode=g++ -v -MD -MT CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp" -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -x c++ /usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp
+clang -cc1 version 18.1.8 based upon LLVM 18.1.8 default target x86_64-pc-linux-gnu
+ignoring nonexistent directory "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include"
+ignoring nonexistent directory "/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11
+ /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/x86_64-linux-gnu/c++/11
+ /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/backward
+ /usr/lib/llvm-18/lib/clang/18/include
+ /usr/local/include
+ /usr/include/x86_64-linux-gnu
+ /usr/include
+End of search list.
+Linking CXX executable cmTC_02c49
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_02c49.dir/link.txt --verbose=1
+/usr/local/bin/clang++  -v CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_02c49 
+Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/bin
+Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11
+Candidate multilib: .;@m64
+Selected multilib: .;@m64
+ "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_02c49 /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/11 -L/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o /lib/x86_64-linux-gnu/crtn.o
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed CXX implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11]
+    add: [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/x86_64-linux-gnu/c++/11]
+    add: [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/backward]
+    add: [/usr/lib/llvm-18/lib/clang/18/include]
+    add: [/usr/local/include]
+    add: [/usr/include/x86_64-linux-gnu]
+    add: [/usr/include]
+  end of search list found
+  collapse include dir [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11] ==> [/usr/include/c++/11]
+  collapse include dir [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/x86_64-linux-gnu/c++/11] ==> [/usr/include/x86_64-linux-gnu/c++/11]
+  collapse include dir [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/backward] ==> [/usr/include/c++/11/backward]
+  collapse include dir [/usr/lib/llvm-18/lib/clang/18/include] ==> [/usr/lib/llvm-18/lib/clang/18/include]
+  collapse include dir [/usr/local/include] ==> [/usr/local/include]
+  collapse include dir [/usr/include/x86_64-linux-gnu] ==> [/usr/include/x86_64-linux-gnu]
+  collapse include dir [/usr/include] ==> [/usr/include]
+  implicit include dirs: [/usr/include/c++/11;/usr/include/x86_64-linux-gnu/c++/11;/usr/include/c++/11/backward;/usr/lib/llvm-18/lib/clang/18/include;/usr/local/include;/usr/include/x86_64-linux-gnu;/usr/include]
+
+
+Parsed CXX implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld\.lld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_02c49/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_02c49.dir/build.make CMakeFiles/cmTC_02c49.dir/build]
+  ignore line: [gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp']
+  ignore line: [Building CXX object CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o]
+  ignore line: [/usr/local/bin/clang++   -v -MD -MT CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /usr/local/bin]
+  ignore line: [Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Candidate multilib: .]
+  ignore line: [@m64]
+  ignore line: [Selected multilib: .]
+  ignore line: [@m64]
+  ignore line: [ (in-process)]
+  ignore line: [ "/usr/lib/llvm-18/bin/clang" -cc1 -triple x86_64-pc-linux-gnu -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -v -fcoverage-compilation-dir=/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp -resource-dir /usr/lib/llvm-18/lib/clang/18 -dependency-file CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11 -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/x86_64-linux-gnu/c++/11 -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/backward -internal-isystem /usr/lib/llvm-18/lib/clang/18/include -internal-isystem /usr/local/include -internal-isystem /usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -fdeprecated-macro -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -dwarf-debug-flags "/usr/lib/llvm-18/bin/clang --driver-mode=g++ -v -MD -MT CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp" -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -x c++ /usr/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [clang -cc1 version 18.1.8 based upon LLVM 18.1.8 default target x86_64-pc-linux-gnu]
+  ignore line: [ignoring nonexistent directory "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../x86_64-linux-gnu/include"]
+  ignore line: [ignoring nonexistent directory "/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11]
+  ignore line: [ /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/x86_64-linux-gnu/c++/11]
+  ignore line: [ /usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/backward]
+  ignore line: [ /usr/lib/llvm-18/lib/clang/18/include]
+  ignore line: [ /usr/local/include]
+  ignore line: [ /usr/include/x86_64-linux-gnu]
+  ignore line: [ /usr/include]
+  ignore line: [End of search list.]
+  ignore line: [Linking CXX executable cmTC_02c49]
+  ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_02c49.dir/link.txt --verbose=1]
+  ignore line: [/usr/local/bin/clang++  -v CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_02c49 ]
+  ignore line: [Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /usr/local/bin]
+  ignore line: [Found candidate GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Selected GCC installation: /usr/lib/gcc/x86_64-linux-gnu/11]
+  ignore line: [Candidate multilib: .]
+  ignore line: [@m64]
+  ignore line: [Selected multilib: .]
+  ignore line: [@m64]
+  link line: [ "/usr/bin/ld" -z relro --hash-style=gnu --build-id --eh-frame-hdr -m elf_x86_64 -pie -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_02c49 /lib/x86_64-linux-gnu/Scrt1.o /lib/x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/11 -L/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/lib -L/usr/lib CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o /lib/x86_64-linux-gnu/crtn.o]
+    arg [/usr/bin/ld] ==> ignore
+    arg [-zrelro] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [--build-id] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [elf_x86_64] ==> ignore
+    arg [-pie] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_02c49] ==> ignore
+    arg [/lib/x86_64-linux-gnu/Scrt1.o] ==> obj [/lib/x86_64-linux-gnu/Scrt1.o]
+    arg [/lib/x86_64-linux-gnu/crti.o] ==> obj [/lib/x86_64-linux-gnu/crti.o]
+    arg [/usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o]
+    arg [-L/usr/lib/gcc/x86_64-linux-gnu/11] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/11]
+    arg [-L/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64]
+    arg [-L/lib/x86_64-linux-gnu] ==> dir [/lib/x86_64-linux-gnu]
+    arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+    arg [-L/usr/lib/x86_64-linux-gnu] ==> dir [/usr/lib/x86_64-linux-gnu]
+    arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+    arg [-L/lib] ==> dir [/lib]
+    arg [-L/usr/lib] ==> dir [/usr/lib]
+    arg [CMakeFiles/cmTC_02c49.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+    arg [-lstdc++] ==> lib [stdc++]
+    arg [-lm] ==> lib [m]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-lc] ==> lib [c]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [/usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o]
+    arg [/lib/x86_64-linux-gnu/crtn.o] ==> obj [/lib/x86_64-linux-gnu/crtn.o]
+  collapse library dir [/usr/lib/gcc/x86_64-linux-gnu/11] ==> [/usr/lib/gcc/x86_64-linux-gnu/11]
+  collapse library dir [/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64] ==> [/usr/lib64]
+  collapse library dir [/lib/x86_64-linux-gnu] ==> [/lib/x86_64-linux-gnu]
+  collapse library dir [/lib/../lib64] ==> [/lib64]
+  collapse library dir [/usr/lib/x86_64-linux-gnu] ==> [/usr/lib/x86_64-linux-gnu]
+  collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+  collapse library dir [/lib] ==> [/lib]
+  collapse library dir [/usr/lib] ==> [/usr/lib]
+  implicit libs: [stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+  implicit objs: [/lib/x86_64-linux-gnu/Scrt1.o;/lib/x86_64-linux-gnu/crti.o;/usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o;/usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o;/lib/x86_64-linux-gnu/crtn.o]
+  implicit dirs: [/usr/lib/gcc/x86_64-linux-gnu/11;/usr/lib64;/lib/x86_64-linux-gnu;/lib64;/usr/lib/x86_64-linux-gnu;/lib;/usr/lib]
+  implicit fwks: []
+
+
+Determining if the include file pthread.h exists passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_70ecb/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_70ecb.dir/build.make CMakeFiles/cmTC_70ecb.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_70ecb.dir/CheckIncludeFile.c.o
+/usr/local/bin/clang   -std=gnu11 -MD -MT CMakeFiles/cmTC_70ecb.dir/CheckIncludeFile.c.o -MF CMakeFiles/cmTC_70ecb.dir/CheckIncludeFile.c.o.d -o CMakeFiles/cmTC_70ecb.dir/CheckIncludeFile.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+Linking C executable cmTC_70ecb
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_70ecb.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_70ecb.dir/CheckIncludeFile.c.o -o cmTC_70ecb 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD succeeded with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_8ec87/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_8ec87.dir/build.make CMakeFiles/cmTC_8ec87.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_8ec87.dir/src.c.o
+/usr/local/bin/clang -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu11 -MD -MT CMakeFiles/cmTC_8ec87.dir/src.c.o -MF CMakeFiles/cmTC_8ec87.dir/src.c.o.d -o CMakeFiles/cmTC_8ec87.dir/src.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_8ec87
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8ec87.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_8ec87.dir/src.c.o -o cmTC_8ec87 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+Source file was:
+#include <pthread.h>
+
+static void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_cancel(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+
+Performing C SOURCE FILE Test LINKER_SUPPORTS_BUILD_ID succeeded with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_56e6f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_56e6f.dir/build.make CMakeFiles/cmTC_56e6f.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_56e6f.dir/src.c.o
+/usr/local/bin/clang -DLINKER_SUPPORTS_BUILD_ID  -std=gnu11 -MD -MT CMakeFiles/cmTC_56e6f.dir/src.c.o -MF CMakeFiles/cmTC_56e6f.dir/src.c.o.d -o CMakeFiles/cmTC_56e6f.dir/src.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_56e6f
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_56e6f.dir/link.txt --verbose=1
+/usr/local/bin/clang -Xlinker --build-id=sha1 CMakeFiles/cmTC_56e6f.dir/src.c.o -o cmTC_56e6f 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+Source file was:
+int main() { return 0; }
+Determining if the __GNU_LIBRARY__ exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_4bce4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_4bce4.dir/build.make CMakeFiles/cmTC_4bce4.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_4bce4.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang   -std=gnu11 -MD -MT CMakeFiles/cmTC_4bce4.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_4bce4.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_4bce4.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+Linking C executable cmTC_4bce4
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4bce4.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_4bce4.dir/CheckSymbolExists.c.o -o cmTC_4bce4 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <features.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef __GNU_LIBRARY__
+  return ((int*)(&__GNU_LIBRARY__))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Performing C SOURCE FILE Test __BUILTIN_TRAP succeeded with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_7bac0/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_7bac0.dir/build.make CMakeFiles/cmTC_7bac0.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_7bac0.dir/src.c.o
+/usr/local/bin/clang -D_GNU_SOURCE -D__BUILTIN_TRAP  -std=gnu11 -MD -MT CMakeFiles/cmTC_7bac0.dir/src.c.o -MF CMakeFiles/cmTC_7bac0.dir/src.c.o.d -o CMakeFiles/cmTC_7bac0.dir/src.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/src.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/src.c:1:1: warning: return type of 'main' is not 'int' [-Wmain-return-type]
+    1 | void __attribute__((__noreturn__)) main() { __builtin_trap(); }
+      | ^
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/src.c:1:1: note: change return type to 'int'
+    1 | void __attribute__((__noreturn__)) main() { __builtin_trap(); }
+      | ^~~~
+      | int
+1 warning generated.
+Linking C executable cmTC_7bac0
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7bac0.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_7bac0.dir/src.c.o -o cmTC_7bac0 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+Source file was:
+void __attribute__((__noreturn__)) main() { __builtin_trap(); }
+Determining if the function posix_fadvise exists passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f099a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f099a.dir/build.make CMakeFiles/cmTC_f099a.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_f099a.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=posix_fadvise -std=gnu11 -MD -MT CMakeFiles/cmTC_f099a.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_f099a.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_f099a.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_f099a
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f099a.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=posix_fadvise CMakeFiles/cmTC_f099a.dir/CheckFunctionExists.c.o -o cmTC_f099a 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if the function posix_spawnp exists passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_585b3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_585b3.dir/build.make CMakeFiles/cmTC_585b3.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_585b3.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=posix_spawnp -std=gnu11 -MD -MT CMakeFiles/cmTC_585b3.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_585b3.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_585b3.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_585b3
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_585b3.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=posix_spawnp CMakeFiles/cmTC_585b3.dir/CheckFunctionExists.c.o -o cmTC_585b3 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if the function sysconf exists passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_44c90/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_44c90.dir/build.make CMakeFiles/cmTC_44c90.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_44c90.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=sysconf -std=gnu11 -MD -MT CMakeFiles/cmTC_44c90.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_44c90.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_44c90.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_44c90
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_44c90.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=sysconf CMakeFiles/cmTC_44c90.dir/CheckFunctionExists.c.o -o cmTC_44c90 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files dlfcn.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_b2764/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_b2764.dir/build.make CMakeFiles/cmTC_b2764.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_b2764.dir/HAVE_DLFCN_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_b2764.dir/HAVE_DLFCN_H.c.o -MF CMakeFiles/cmTC_b2764.dir/HAVE_DLFCN_H.c.o.d -o CMakeFiles/cmTC_b2764.dir/HAVE_DLFCN_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_DLFCN_H.c
+Linking C executable cmTC_b2764
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b2764.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_b2764.dir/HAVE_DLFCN_H.c.o -o cmTC_b2764 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files fcntl.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_357aa/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_357aa.dir/build.make CMakeFiles/cmTC_357aa.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_357aa.dir/HAVE_FCNTL_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_357aa.dir/HAVE_FCNTL_H.c.o -MF CMakeFiles/cmTC_357aa.dir/HAVE_FCNTL_H.c.o.d -o CMakeFiles/cmTC_357aa.dir/HAVE_FCNTL_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_FCNTL_H.c
+Linking C executable cmTC_357aa
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_357aa.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_357aa.dir/HAVE_FCNTL_H.c.o -o cmTC_357aa 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files inttypes.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_34a68/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_34a68.dir/build.make CMakeFiles/cmTC_34a68.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_34a68.dir/HAVE_INTTYPES_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_34a68.dir/HAVE_INTTYPES_H.c.o -MF CMakeFiles/cmTC_34a68.dir/HAVE_INTTYPES_H.c.o.d -o CMakeFiles/cmTC_34a68.dir/HAVE_INTTYPES_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_INTTYPES_H.c
+Linking C executable cmTC_34a68
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_34a68.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_34a68.dir/HAVE_INTTYPES_H.c.o -o cmTC_34a68 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files memory.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c3452/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c3452.dir/build.make CMakeFiles/cmTC_c3452.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_c3452.dir/HAVE_MEMORY_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_c3452.dir/HAVE_MEMORY_H.c.o -MF CMakeFiles/cmTC_c3452.dir/HAVE_MEMORY_H.c.o.d -o CMakeFiles/cmTC_c3452.dir/HAVE_MEMORY_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_MEMORY_H.c
+Linking C executable cmTC_c3452
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c3452.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_c3452.dir/HAVE_MEMORY_H.c.o -o cmTC_c3452 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files pthread_workqueue.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_5d3b3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_5d3b3.dir/build.make CMakeFiles/cmTC_5d3b3.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_5d3b3.dir/HAVE_PTHREAD_WORKQUEUE_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_5d3b3.dir/HAVE_PTHREAD_WORKQUEUE_H.c.o -MF CMakeFiles/cmTC_5d3b3.dir/HAVE_PTHREAD_WORKQUEUE_H.c.o.d -o CMakeFiles/cmTC_5d3b3.dir/HAVE_PTHREAD_WORKQUEUE_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_WORKQUEUE_H.c
+Linking C executable cmTC_5d3b3
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5d3b3.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_5d3b3.dir/HAVE_PTHREAD_WORKQUEUE_H.c.o -o cmTC_5d3b3 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files stdint.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f9f8d/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f9f8d.dir/build.make CMakeFiles/cmTC_f9f8d.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_f9f8d.dir/HAVE_STDINT_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_f9f8d.dir/HAVE_STDINT_H.c.o -MF CMakeFiles/cmTC_f9f8d.dir/HAVE_STDINT_H.c.o.d -o CMakeFiles/cmTC_f9f8d.dir/HAVE_STDINT_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_STDINT_H.c
+Linking C executable cmTC_f9f8d
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f9f8d.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_f9f8d.dir/HAVE_STDINT_H.c.o -o cmTC_f9f8d 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files stdlib.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_65fc4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_65fc4.dir/build.make CMakeFiles/cmTC_65fc4.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_65fc4.dir/HAVE_STDLIB_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_65fc4.dir/HAVE_STDLIB_H.c.o -MF CMakeFiles/cmTC_65fc4.dir/HAVE_STDLIB_H.c.o.d -o CMakeFiles/cmTC_65fc4.dir/HAVE_STDLIB_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_STDLIB_H.c
+Linking C executable cmTC_65fc4
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_65fc4.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_65fc4.dir/HAVE_STDLIB_H.c.o -o cmTC_65fc4 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files string.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_b6852/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_b6852.dir/build.make CMakeFiles/cmTC_b6852.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_b6852.dir/HAVE_STRING_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_b6852.dir/HAVE_STRING_H.c.o -MF CMakeFiles/cmTC_b6852.dir/HAVE_STRING_H.c.o.d -o CMakeFiles/cmTC_b6852.dir/HAVE_STRING_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_STRING_H.c
+Linking C executable cmTC_b6852
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b6852.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_b6852.dir/HAVE_STRING_H.c.o -o cmTC_b6852 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files strings.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_759f7/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_759f7.dir/build.make CMakeFiles/cmTC_759f7.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_759f7.dir/HAVE_STRINGS_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_759f7.dir/HAVE_STRINGS_H.c.o -MF CMakeFiles/cmTC_759f7.dir/HAVE_STRINGS_H.c.o.d -o CMakeFiles/cmTC_759f7.dir/HAVE_STRINGS_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_STRINGS_H.c
+Linking C executable cmTC_759f7
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_759f7.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_759f7.dir/HAVE_STRINGS_H.c.o -o cmTC_759f7 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files sys/stat.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_0a74a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_0a74a.dir/build.make CMakeFiles/cmTC_0a74a.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_0a74a.dir/HAVE_SYS_STAT_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_0a74a.dir/HAVE_SYS_STAT_H.c.o -MF CMakeFiles/cmTC_0a74a.dir/HAVE_SYS_STAT_H.c.o.d -o CMakeFiles/cmTC_0a74a.dir/HAVE_SYS_STAT_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_STAT_H.c
+Linking C executable cmTC_0a74a
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0a74a.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_0a74a.dir/HAVE_SYS_STAT_H.c.o -o cmTC_0a74a 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if files sys/types.h exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_238b0/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_238b0.dir/build.make CMakeFiles/cmTC_238b0.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_238b0.dir/HAVE_SYS_TYPES_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_238b0.dir/HAVE_SYS_TYPES_H.c.o -MF CMakeFiles/cmTC_238b0.dir/HAVE_SYS_TYPES_H.c.o.d -o CMakeFiles/cmTC_238b0.dir/HAVE_SYS_TYPES_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_TYPES_H.c
+Linking C executable cmTC_238b0
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_238b0.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_238b0.dir/HAVE_SYS_TYPES_H.c.o -o cmTC_238b0 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if the function sem_init exists in the pthread passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_4b81f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_4b81f.dir/build.make CMakeFiles/cmTC_4b81f.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_4b81f.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=sem_init -std=gnu11 -MD -MT CMakeFiles/cmTC_4b81f.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_4b81f.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_4b81f.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_4b81f
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4b81f.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=sem_init CMakeFiles/cmTC_4b81f.dir/CheckFunctionExists.c.o -o cmTC_4b81f  -lpthread 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+
+Determining if the CLOCK_MONOTONIC exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_2e756/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_2e756.dir/build.make CMakeFiles/cmTC_2e756.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_2e756.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_2e756.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_2e756.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_2e756.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+Linking C executable cmTC_2e756
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2e756.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_2e756.dir/CheckSymbolExists.c.o -o cmTC_2e756 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <time.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef CLOCK_MONOTONIC
+  return ((int*)(&CLOCK_MONOTONIC))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the CLOCK_REALTIME exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_5c7f0/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_5c7f0.dir/build.make CMakeFiles/cmTC_5c7f0.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_5c7f0.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_5c7f0.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_5c7f0.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_5c7f0.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+Linking C executable cmTC_5c7f0
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5c7f0.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_5c7f0.dir/CheckSymbolExists.c.o -o cmTC_5c7f0 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <time.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef CLOCK_REALTIME
+  return ((int*)(&CLOCK_REALTIME))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the CLOCK_MONOTONIC_COARSE exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_4fe6c/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_4fe6c.dir/build.make CMakeFiles/cmTC_4fe6c.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_4fe6c.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_4fe6c.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_4fe6c.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_4fe6c.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+Linking C executable cmTC_4fe6c
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4fe6c.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_4fe6c.dir/CheckSymbolExists.c.o -o cmTC_4fe6c 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <time.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef CLOCK_MONOTONIC_COARSE
+  return ((int*)(&CLOCK_MONOTONIC_COARSE))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the program_invocation_name exist passed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f2b6a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f2b6a.dir/build.make CMakeFiles/cmTC_f2b6a.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_f2b6a.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_f2b6a.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_f2b6a.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_f2b6a.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+Linking C executable cmTC_f2b6a
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f2b6a.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_f2b6a.dir/CheckSymbolExists.c.o -o cmTC_f2b6a 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <errno.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef program_invocation_name
+  return ((int*)(&program_invocation_name))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Performing C SOURCE FILE Test C_SUPPORTS_OMIT_LEAF_FRAME_POINTER succeeded with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_185bf/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_185bf.dir/build.make CMakeFiles/cmTC_185bf.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_185bf.dir/src.c.o
+/usr/local/bin/clang -DC_SUPPORTS_OMIT_LEAF_FRAME_POINTER  -momit-leaf-frame-pointer -Werror -Wall -O3 -std=gnu11 -MD -MT CMakeFiles/cmTC_185bf.dir/src.c.o -MF CMakeFiles/cmTC_185bf.dir/src.c.o.d -o CMakeFiles/cmTC_185bf.dir/src.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_185bf
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_185bf.dir/link.txt --verbose=1
+/usr/local/bin/clang CMakeFiles/cmTC_185bf.dir/src.c.o -o cmTC_185bf 
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+
+
+Source file was:
+int main(void) { return 0; }

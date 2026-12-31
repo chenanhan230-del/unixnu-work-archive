@@ -1,0 +1,43 @@
+{
+  "image": "/root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/userdata/userdata-root.img",
+  "file_bytes": 9382658048,
+  "capacity": 241214402560,
+  "manifest": {
+    "version": 1,
+    "count": 2,
+    "image_bytes": 9382658048,
+    "header_sha256": "db1c517a4d5c5a86608c109192b37922a02a3f5e1bc1245ae4e374b2ed28ddc7",
+    "entries": [
+      {
+        "name": "OS",
+        "offset": 1048576,
+        "size": 6077580800,
+        "block_size": 512,
+        "flags": 1,
+        "sha256": "e5634d04a8ac35f024845f583394e0a35deb26a04cb0c00286a8674e25a9a4f2",
+        "recomputed_sha256": "e5634d04a8ac35f024845f583394e0a35deb26a04cb0c00286a8674e25a9a4f2",
+        "content_probe": {
+          "apfs_at": 17440,
+          "gpt_at": 512,
+          "protective_mbr": true
+        }
+      },
+      {
+        "name": "SystemOS",
+        "offset": 6079643648,
+        "size": 3303014400,
+        "block_size": 512,
+        "flags": 1,
+        "sha256": "b4908cde41d23e6bc05e6af51a2c9eeb00cf0f863a6a18b1600c96a3fd70414f",
+        "recomputed_sha256": "b4908cde41d23e6bc05e6af51a2c9eeb00cf0f863a6a18b1600c96a3fd70414f",
+        "content_probe": {
+          "apfs_at": 32,
+          "gpt_at": -1,
+          "protective_mbr": false
+        }
+      }
+    ]
+  },
+  "failures": [],
+  "passed": true
+}

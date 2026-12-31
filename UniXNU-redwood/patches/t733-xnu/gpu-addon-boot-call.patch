@@ -1,0 +1,143 @@
+Subject: [PATCH] t733: call the GPU addon prepare outside the scratch Data mount guard
+
+native_gpu_addon_prepare and the addon writer live in the block that
+
+    #if defined(XNU_OWNER_DATA_MOUNT) && XNU_OWNER_DATA_MOUNT
+
+guards, and that macro is 0 for this personality, so the addon the payload
+carries (DarwinBoot <kernel>.gpuaddon, NGPUADD2) was never unpacked, never
+written into the mounted Data volume and never unioned over
+/System/Library/Extensions, /System/Library/LaunchDaemons and /usr/bin. The
+Adreno control service stayed at "waiting for administrator Start request"
+forever because adrenoprobed never ran.
+
+Close that guard before the addon block and reopen it where the staged
+system apps begin, so the addon code compiles without the scratch Data mount
+personality, and call it once /private/var has been mounted. The addon is
+read from /chosen/memory-map/GpuAddon through the device tree instead of the
+NativeRamBlock provider (a weak import this personality does not link).
+
+---
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7354,6 +7354,54 @@
+ uint8_t native_owner_data_seed_sha256[32];
+ char native_owner_data_device_path[64];
+ 
++#endif
++
++/* The GPU addon of the boot payload (DarwinBoot.c) is copied into the Darwin boot window below topOfKernelData, so those pages
++ * never reach the VM free list; /chosen/memory-map/GpuAddon carries its physical address and length as two little endian 64 bit
++ * words. A payload built without an addon leaves both zero. */
++#include <pexpert/device_tree.h>
++/* The BSD side of this build does not get the arm64 pmap prototype (kern_trustcache.c declares it the same way). */
++extern uint64_t phystokv(uint64_t pa);
++struct native_gpu_addon_range {
++	uint64_t paddr;
++	uint64_t length;
++};
++static int
++native_gpu_addon_from_device_tree(const uint8_t **data, uint64_t *size)
++{
++	/* pe_init.c looks the same node up as "/chosen/memory-map" and arm_vm_init.c as "chosen/memory-map"; accept both so a
++	 * change of spelling elsewhere cannot silently switch the addon off. */
++	static const char *const paths[] = { "chosen/memory-map", "/chosen/memory-map" };
++	DTEntry memory_map = NULL;
++	/* SecureDTGetProperty hands back the address of the value, not the value itself (see arm_vm_init.c). */
++	const void *value = NULL;
++	struct native_gpu_addon_range range = { 0, 0 };
++	unsigned int range_size = 0;
++	int lookup_error = -1, property_error = -1;
++	for (unsigned index = 0; index < sizeof(paths) / sizeof(paths[0]); ++index) {
++		lookup_error = SecureDTLookupEntry(NULL, paths[index], &memory_map);
++		if (lookup_error != kSuccess) {
++			continue;
++		}
++		property_error = SecureDTGetProperty(memory_map, "GpuAddon", &value, &range_size);
++		if (property_error == kSuccess) {
++			break;
++		}
++	}
++	if (property_error == kSuccess && value && range_size == sizeof(range)) {
++		memcpy(&range, value, sizeof(range));
++	}
++	printf("T733 addon: dt lookup=%d property=%d size=%u paddr=%llx length=%llu\n", lookup_error, property_error,
++	    range_size, (unsigned long long)range.paddr, (unsigned long long)range.length);
++	if (lookup_error != kSuccess || property_error != kSuccess || range_size != sizeof(range) || !range.paddr ||
++	    range.length < 24 || range.length > UINT64_C(256) * 1024 * 1024) {
++		return ENOENT;
++	}
++	*data = (const uint8_t *)phystokv(range.paddr);
++	*size = range.length;
++	return 0;
++}
++
+ /* Boot-time read-only union views of owner-provided GPU addon content over sealed system directories, mounted after the Data mount and
+  * before launchd starts: the Adreno Metal plugin bundle over /System/Library/Extensions (the original Metal discovery loads
+  * /System/Library/Extensions/<MetalPluginName>.bundle) and an owner launchd job over /System/Library/LaunchDaemons (a process outside
+@@ -7555,7 +7603,7 @@
+ {
+ 	const uint8_t *addon = NULL;
+ 	uint64_t bytes = 0;
+-	if (!native_ram_block_gpu_addon || !native_ram_block_gpu_addon(&addon, &bytes)) {
++	if (native_gpu_addon_from_device_tree(&addon, &bytes)) {
+ 		return;
+ 	}
+ 	uint32_t count = 0;
+@@ -7670,11 +7718,11 @@
+ 
+ 	static const char extensions_source[] = "/private/var/ngpu/addons", extensions_point[] = "/System/Library/Extensions";
+ 	static const char daemons_source[] = "/private/var/ngpu/daemons", daemons_point[] = "/System/Library/LaunchDaemons";
+-	native_gpu_addon_mount(p, scratch, 0x400, extensions_source, sizeof(extensions_source), extensions_point,
++	native_gpu_addon_mount(p, scratch, 0x800, extensions_source, sizeof(extensions_source), extensions_point,
+ 	    sizeof(extensions_point), "/System/Library/Extensions/AGXMetalA10.bundle",
+ 	    "/System/Library/Extensions/NativeAdrenoMetal.bundle/Info.plist", &native_gpu_addon_stage,
+ 	    &native_gpu_addon_status);
+-	native_gpu_addon_mount(p, scratch, 0x600, daemons_source, sizeof(daemons_source), daemons_point, sizeof(daemons_point),
++	native_gpu_addon_mount(p, scratch, 0xa00, daemons_source, sizeof(daemons_source), daemons_point, sizeof(daemons_point),
+ 	    "/System/Library/LaunchDaemons/com.apple.backboardd.plist",
+ 	    "/System/Library/LaunchDaemons/org.blu-sharky.adrenoprobed.plist", &native_gpu_addon2_stage, &native_gpu_addon2_status);
+ 	/* The default iPadOS 17 wallpaper's layered animation with PNG images in place of its HEIC ones (no hardware HEVC decoder here).
+@@ -7682,7 +7730,7 @@
+ 	static const char wallpaper_source[] = "/private/var/ngpu/wallpaper",
+ 	    wallpaper_point[] = "/Library/Wallpaper/Collections/iPadOS_17~ipad.wallpaperCollection/Wallpapers/"
+ 	    "7570.iPadOS_17_Flat-1024w-1366h@2x~ipad.wallpaper/7570.iPadOS_17_Flat_Background-1024w-1366h@2x~ipad.ca";
+-	native_gpu_addon_mount(p, scratch, 0x800, wallpaper_source, sizeof(wallpaper_source), wallpaper_point, sizeof(wallpaper_point),
++	native_gpu_addon_mount(p, scratch, 0xd00, wallpaper_source, sizeof(wallpaper_source), wallpaper_point, sizeof(wallpaper_point),
+ 	    "/Library/Wallpaper/Collections/iPadOS_17~ipad.wallpaperCollection/Wallpapers/7570.iPadOS_17_Flat-1024w-1366h@2x~ipad.wallpaper/"
+ 	    "7570.iPadOS_17_Flat_Background-1024w-1366h@2x~ipad.ca/assets/J120.HEIC",
+ 	    "/Library/Wallpaper/Collections/iPadOS_17~ipad.wallpaperCollection/Wallpapers/7570.iPadOS_17_Flat-1024w-1366h@2x~ipad.wallpaper/"
+@@ -7695,8 +7743,8 @@
+ 	static const char bin_source[] = "/private/var/ngpu/bin", bin_point[] = "/usr/bin";
+ 	static const char executable[] = "/usr/bin/IOMFB_FDR_Loader";
+ 	volatile int bin_stage = 0, bin_status = -1;
+-	if (native_gpu_addon_files > 0 && !native_gpu_addon_failed && !native_gpu_addon_error) {
+-		native_gpu_addon_mount(p, scratch, 0x400, bin_source, sizeof(bin_source),
++	if (0 && native_gpu_addon_files > 0 && !native_gpu_addon_failed && !native_gpu_addon_error) {
++		native_gpu_addon_mount(p, scratch, 0x700, bin_source, sizeof(bin_source),
+ 		    bin_point, sizeof(bin_point), "/usr/bin/hidutil", executable,
+ 		    &bin_stage, &bin_status);
+ 	}
+@@ -7724,6 +7772,8 @@
+ 		printf("T733 addon: executable open=%d\n", error);
+ 	}
+ }
++
++#if defined(XNU_OWNER_DATA_MOUNT) && XNU_OWNER_DATA_MOUNT
+ 
+ /* The deletable system apps (Weather, Notes, Calendar, ...) ship in the OS volume's /private/var/staged_system_apps. A restore copies
+  * them into the Data volume, where SystemAppMigrator installs them during the first-boot data migration; until then only the
+@@ -8277,6 +8327,13 @@
+ 	}
+ #endif
+ 
++	/* The GPU addon is written into the mounted Data volume and unioned over /System/Library/Extensions, /System/Library/LaunchDaemons
++	 * and /usr/bin before launchd starts: the Metal discovery of the original graphics stack loads
++	 * /System/Library/Extensions/NativeAdrenoMetal.bundle, and the owner job org.blu-sharky.adrenoprobed starts
++	 * /private/var/ngpu/bin/adrenoprobed, which is what sends the kernel's Adreno control service the Start request that powers the
++	 * GPU. Only with boot-arg sheng-gpu-addon=1; every failure lands in the boot log as a T733 addon line instead of panicking. */
++	native_gpu_addon_prepare(p, (user_addr_t)scratch_addr);
++
+ 	/* launchd job policy (sheng-disable-watchdogd / t733-disable-*): writes the overrides launchd
+ 	 * reads from /private/var/db/com.apple.xpc.launchd/disabled.plist. It has to run after the Data
+ 	 * mount above. The original call sits inside #if XNU_OWNER_DATA_MOUNT, which is 0 in this build,

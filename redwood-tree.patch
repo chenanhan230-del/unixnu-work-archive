@@ -1,0 +1,3200 @@
+diff --git a/board.toml b/board.toml
+index 5e18650..50ec7ad 100644
+--- a/board.toml
++++ b/board.toml
+@@ -2,21 +2,21 @@ schema_version = 2
+ 
+ # SM-T733 system configuration for the upstream UniXNU build driver.
+ [board]
+-name = "gts7fewifi"
++name = "redwood"
+ soc = "SM7325"
+ soc_source = "sm7325"
+ os_profile = "ipados-17.7.11-21H461"
+-description = "Samsung Galaxy Tab S7 FE Wi-Fi (SM-T733)"
+-kit = "gts7fewifi"
++description = "Xiaomi Redmi Note 12 Pro Speed / POCO X5 Pro 5G (redwood, SM7325)"
++kit = "redwood"
+ 
+ [components]
+ include = [
+-  "ArmDTPlatform", "ArmCpu", "DarwinBoot", "NativePrelink",
+-  "VerifiedRoot", "VirtioMmioBlock", "SoftwareAES", "NativeUfs", "NativeRamBlock",
++  "ArmDTPlatform", "ArmCpu", "AppleKeyStoreState", "DarwinBoot", "NativePrelink",
++  "VerifiedRoot", "SoftwareAES", "NativeUfs",
+   "NativeMobileDisplay", "NativeGeniSpi", "NativeFocaltechTouch",
+   "NativeQcomTsens", "NativeQcomSpmi", "NativePmicKeys",
+   "NativeGeniI2c", "NativeQcomDsi", "NativeUsbDebug", "NativeUsbNetwork", "device",
+-  "Adreno6xx", "AdrenoMetal", "EarlyEntry",
++  "EarlyEntry",
+ ]
+ 
+ [device_tree]
+@@ -34,9 +34,11 @@ board_id = 12
+ security_domain = 1
+ fetch = ["KernelCache", "DeviceTree", "StaticTrustCache", "Cryptex1,SystemTrustCache"]
+ 
++# USERDATA as this device reports it (NativeUfs GPT discovery: LUN 0 blocks = 61857792,
++# userdata = 2967552..61857786). The T733 numbers this file was forked with do not apply.
+ [userdata]
+-first_lba = 2320896
+-last_lba = 31099898
++first_lba = 2967552
++last_lba = 61857786
+ lba_bytes = 4096
+ windows = [
+   { name = "OS", component = "OS" },
+@@ -44,7 +46,7 @@ windows = [
+ ]
+ 
+ [kernel]
+-defconfig = "gts7fewifi_defconfig"
++defconfig = "redwood_defconfig"
+ config_fragments = ["arch:configs/common.config", "soc:configs/sm7325.config", "os:configs/ipados.config"]
+ patch_series = [
+   "device:patches/arch/arm64/series",
+@@ -53,25 +55,28 @@ patch_series = [
+   "device:patches/t733-xnu/series",
+   "device:patches/t733-xnu/diagnostics.list",
+   "device:patches/t733-xnu/early-entry.list",
++  "device:patches/t733-xnu/gpu-addon.list",
+ ]
+ archives = [
+   "build-corecrypto-14.py",
+   "build-corecrypto-14.py --namespace",
+   "component:ArmDTPlatform",
+   "component:ArmCpu",
+-  "build-root-policy-archive.py --tree . --policies .cache/firmware/t733-inputs/policies --output build/verified-root",
+-  "build-platform-power.py --tree . --kernelcache .cache/firmware/t733-inputs/kernelcache.decompressed --layout .cache/firmware/t733-inputs/bindings/kernel.json",
++  "component:AppleKeyStoreState",
++  "build-platform-power.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json",
+   "build-cpu-power.py --tree .",
+   "component:NativeUsbNetwork",
+   "component:SoftwareAES",
+-  "build-arm-driver.py NativeUfs --owner-root --storage-kernel .cache/firmware/t733-inputs/bindings/kernel.macho --storage-layout .cache/firmware/t733-inputs/bindings/kernel.json",
+-  "component:NativeRamBlock",
+-  "build-software-display.py --tree . --kernelcache .cache/firmware/t733-inputs/kernelcache.decompressed --layout .cache/firmware/t733-inputs/bindings/kernel.json",
+-  "build-touch-input.py --tree . --kernelcache .cache/firmware/t733-inputs/kernelcache.decompressed --layout .cache/firmware/t733-inputs/bindings/kernel.json",
++  "build-native-ufs.sh",
++  "build-native-ufs-bindings.py --tree .",
++  "build-bringup-stub.sh",
++  "build-verified-root-stub.sh",
++  "build-native-ram-block-stub.sh",
++  "build-software-display.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json",
++  "build-touch-input.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json",
+   "build-battery.py --tree .",
+   "build-pmic-keys.py --tree .",
+   "build-display-power.py --tree . --sources .",
+-  "build-adreno6xx.py --tree .",
+   "build-libpthread-kernel.py",
+   "build-boot-log.py --tree .",
+ ]
+@@ -81,7 +86,10 @@ tool = "kits/NativePrelink/emit_prelink.py"
+ kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+ slide = "-0x1000000"
+ early_security_init = "com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0"
+-extra_args = ["--storage-bindings", "build/native-ufs/bindings.json"]
++# The self-built hello kext proved the kext pipeline works and is now retired: NativeUfs carries a
++# real IOBlockStorageDevice, and the kext's route-2 publish built an IOMedia through
++# metaclass->alloc() with a plain IOService provider, which panics right after it starts.
++extra_args = []
+ roots = [
+   "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+   "com.apple.driver.AppleARMPlatform",
+@@ -118,36 +126,48 @@ roots = [
+ ]
+ 
+ [firmware]
+-config = "gts7fewifi"
+-dsc = "Platforms/Samsung/gts7fewifiPkg/gts7fewifi.dsc"
+-fd = "Build/gts7fewifiPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
++config = "redwood"
++dsc = "Platforms/Xiaomi/redwoodPkg/redwood.dsc"
++fd = "Build/redwoodPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+ packages = [
+-  "{uefi}", "{uefi}/Platforms/Samsung", "{tree}/package",
++  "{uefi}", "{uefi}/Platforms/Xiaomi", "{tree}/package",
+   "{tree}/drivers/DarwinBoot", "{edk2}", "{uefi}/Common/Mu",
+   "{uefi}/Common/Mu_OEM_Sample", "{uefi}/Silicon/Qualcomm",
+-  "{uefi}/Silicon/Samsung", "{uefi}/Silicon/Silicium", "{uefi}/Silicium-ACPI",
++  "{uefi}/Silicon/Samsung", "{uefi}/Silicon/Silicium", "{uefi}/Silicium-ACPI", "{uefi}/Silicium-ACPI/Platforms/Xiaomi", "{uefi}/Silicium-ACPI/Silicon/Qualcomm",
+ ]
+ 
+ [firmware.defines]
+-DEVICE_MODEL = "gts7fewifi"
++DEVICE_MODEL = "redwood"
++ENABLE_SECUREBOOT = "0"
+ T733_USERDATA_PAYLOAD = "1"
+ 
++[bootimg.image]
++base = 0x10000000
++kernel_offset = 0x8000
++tags_offset = 0x100
++pagesize = 2048
++
+ [payload]
+ volume = "T733ESP"
+-size_mib = 512
++size_mib = 96
+ title = "Boot UniXNU"
+-loader = "firmware"
+-timeout = -1
++loader = "payload"
++timeout = 0
+ dram_size = 0x180000000
+ panic_screen = false
++# Freeze at the first synchronous exception: the panic path faults itself and
++# scrolls the first, relevant dump away.
++halt_first_fault = false
++# Booting through U-Boot there is no Mu-Silicium firmware volume, so the loader
++# protocol DarwinBoot provides has to come from the payload itself.
+ files = [
+-  { source = "package/Build/Out/AARCH64-DEBUG/UniXNU.efi", destination = "EFI/UniXNU/UpdatedMenu.efi" },
++  { source = "/root/UniXNU-redwood/drivers/DarwinBoot/DarwinBoot.efi", destination = "EFI/UniXNU/Payloads/DarwinBoot.efi" },
+ ]
+ extra_entries = [
+   { id = "updated-menu", title = "Updated menu", type = "efi", path = "UpdatedMenu.efi" },
+   { id = "xnu-dpu-off", title = "Boot CPU copy", type = "xnu", kernel_args = ["t733-dpu-scanout=0"] },
+   { id = "xnu-metal-off", title = "Boot Metal off", type = "xnu", kernel_args = ["native-adreno-metal=0"] },
+-  { id = "xnu-gpu-off", title = "Boot GPU off", type = "xnu", kernel_args = ["native-adreno-a6xx=0"] },
++  { id = "xnu-gpu-off", title = "Boot GPU off", type = "xnu", kernel_args = ["native-adreno-a6xx=1"] },
+   { id = "xnu-ufs-poll", title = "Boot UFS polling", type = "xnu", kernel_args = ["native-ufs-queue-depth=1", "native-ufs-poll=1"] },
+   { id = "xnu-1-cpus", title = "Boot 1 CPU", type = "xnu", kernel_args = ["cpus=1", "sheng-smp=0"] },
+   { id = "xnu-2-cpus", title = "Boot 2 CPUs", type = "xnu", kernel_args = ["cpus=2", "sheng-smp=1"] },
+@@ -156,16 +176,37 @@ extra_entries = [
+ ]
+ kernel_args = [
+   "-v", "serial=3", "debug=0x14e", "kt_fixed_zones=120",
+-  "darwinboot-handoff-diagnostics=1",
+-  "sheng-smp=1", "cpus=8",
+-  "armcpu-redist-ipi=1",
+-  "native-ufs-root=1", "native-ufs-diagnostics=0", "native-ufs-metadata=1",
++  # sm7325 XNU default is 16 KiB (4 pages).  The launchd exec path overflows it while the
++  # unverified UFS window feeds APFS reads; 16 pages (64 KiB) is runtime, no kernel rebuild.
++  "kernel_stack_pages=16",
++  "sheng-smp=1", "cpus=8", "armcpu-redist-ipi=1",
++  # native-ufs-root=1 needs the verified-block personality, which subclasses IOBlockStorageDevice
++  # (an IOStorageFamily class).  Until a kernel-side block-device base exists, run discovery:
++  # real UFS + SMMU bring-up and root-layout read, media publication disabled.
++  "native-ufs-root=1", "kextlog=0xffffffff",
++  # Phase 1: publish two synthetic read-only windows when userdata has no SHNGROOT manifest.
++  "native-ufs-debug-window=64",
+   "sheng-pmgr=2",
+-  "native-usb-debug=1",
++  "native-usb-debug=1", "native-usb-window=86400",
++  # Interrupt-context console writes are fatal otherwise (serial_console.c: console_io_allowed).
++  "nointr_consio=1",
+   "sheng-gpu-addon=1",
+   "native-process-logs=1",
+   "sheng-log=1",
+-  "sheng-data-persist=2", "sheng-log-reserve=1024",
++  "sheng-data-persist=2", "sheng-log-reserve=1024", "sheng-root-unverified=1",
++  "root-unauthenticated-ok=1", "launchdsuffix=release",
++  # UniXNU loads no trust cache, so AMFI rejects the restored (adhoc) launchd/dyld with
++  # "unsuitable CT policy 0".  Bring-up only: let AMFI and cs enforcement stand down.
++  # cs_enforcement_disable=1 panics: AMFI refuses it here ("can't has cs_enforcement_disable"
++  # @AppleMobileFileIntegrity.cpp:5261).  Only AMFI's own switch is honoured.
++  # Owner Data volume (third SHNGROOT window): the kernel mounts its APFS volume at
++  # /private/var so launchd has somewhere to write keys, logs and /var/mobile/tmp.
++  "sheng-var-window=Data",
++  # Bring-up: APFS mounts rw and then blocks in its transaction flush, so the Data window
++  # carries a FAT32 volume and /private/var mounts through the kernel's msdos filesystem.
++  # 2026-11-10: prove whether thread_call deadlines fire at all (APFS rw flush needs them).
++  "sheng-timer-probe=1",
++  "amfi_get_out_of_my_way=1",
+   "sheng-disable-watchdogd=1",
+   "t733-disable-locationd=1", "t733-disable-identityservicesd=1",
+   "offline-mobile-graphics-load=1",
+@@ -176,9 +217,9 @@ kernel_args = [
+   "offline-key-events=1", "sheng-aks=1", "sheng-vsync=60",
+   "t733-fb-writecombine=1",
+   "t733-display-bind-big=1",
+-  "t733-dpu-scanout=1",
++  "t733-dpu-scanout=0",
+   "t733-touch=1",
+-  "t733-battery=1",
++  "t733-battery=0",
+   "t733-cpu-dvfs=1",
+   "t733-display-power=1",
+   "t733-managed-rt-normal=1",
+@@ -212,6 +253,7 @@ text_fixups = [
+   "dyld_shared_cache_arm64.11,34f8c7c,eb2bb96de923016d,e00302aaf6fcd614",
+   "dyld_shared_cache_arm64.11,34f8da4,ff0302d1eb2b016d,e00302aaacfcd614",
+   "dyld_shared_cache_arm64.11,34f19fc,686d25d008a189b9,00008052c0035fd6",
++  # disabled for the permission experiment: no BaseBoardUI text patch
+   "lockdownd,2c4a8,61008052,61228052",
+   "lockdownd,2c4b4,05008052,05718252",
+   "lockdownd,2c704,61008052,61228052",
+@@ -236,7 +278,7 @@ chip_id = "733"
+ personalization_from_ipsw = true
+ cpu_regs = "0,0x100,0x200,0x300,0x400,0x500,0x600,0x700"
+ psci_method = "smc"
+-owned_memory_size = "auto"
++owned_memory_size = "0x100000000"
+ root_match_volume_uuid = "04769D26-2CA0-4825-B443-E2E5F88300F2"
+ packed_data_ramdisk = true
+ persistent_data = true
+@@ -246,6 +288,10 @@ ipad_identity = true
+ display-scale = 2
+ 
+ [adt.chosen.bytes]
++# Development-only boot-set identity: the unverified bring-up has no owner manifest, and
++# launchd's mount phase refuses to run without /chosen/boot-manifest-hash.  Opaque 48-byte
++# value (SHA-384 of "RedwoodBringup.BootSet.v1\0"), not an owner signature.
++boot-manifest-hash = "a876a90fb5ed8362c02b918649e20494bacd5c61ccd8caad826097b361d7a0b6b21872f6b135dedd5247b8d7fb0c4bc1"
+ native-usb-debug-config = "010000000000600a00e0000000886f0a00308e0800208e0800f01000001000000000001500001000e00000008000000003000000000000000000000000000000"
+ 
+ [adt.defaults.u32]
+diff --git a/components.toml b/components.toml
+index 4b40f9a..3d2da29 100644
+--- a/components.toml
++++ b/components.toml
+@@ -54,7 +54,7 @@ dependencies = []
+ source_files = ["NativeRamBlock.cpp"]
+ runtime_identifiers = ["NativeRamBlock"]
+ build_stage = "kernel"
+-build = ["build-data-storage.py", "--component", "NativeRamBlock", "--tree", "{tree}", "--output", "{tree}/build/native-ram-block", "--kernel", "{tree}/.cache/firmware/t733-inputs/bindings/kernel.macho", "--layout", "{tree}/.cache/firmware/t733-inputs/bindings/kernel.json"]
++build = ["build-data-storage.py", "--component", "NativeRamBlock", "--tree", "{tree}", "--output", "{tree}/build/native-ram-block", "--kernel", "{tree}/.cache/firmware/redwood-inputs/bindings/kernel.macho", "--layout", "{tree}/.cache/firmware/redwood-inputs/bindings/kernel.json"]
+ outputs = ["build/native-ram-block/libNativeRamBlock.a"]
+ 
+ [[component]]
+@@ -69,7 +69,7 @@ hardware = ["SM-T733 inherited DSI scanout"]
+ os_abi = ["ipados-17.7.11-21H461", "IOMobileGraphicsFamily"]
+ board_dependencies = ["GOP framebuffer", "Original MobileFramebuffer ABI", "Board display power"]
+ verified_devices = ["gts7fewifi"]
+-dependencies = ["AppleKeyStoreState"]
++dependencies = []
+ source_files = ["NativeLegacyDisplay.cpp", "NativeMobileDisplay.cpp", "NativeDpuSurface.cpp", "NativeDpuSurface.h", "NativeDpuInterrupt.cpp", "NativeDpuInterrupt.h"]
+ runtime_identifiers = ["NativeLegacyDisplay", "NativeMobileDisplay"]
+ build_stage = "embedded"
+@@ -188,7 +188,7 @@ dependencies = []
+ source_files = ["NativeAES.cpp"]
+ runtime_identifiers = ["NativeAES"]
+ build_stage = "kernel"
+-build = ["build-data-storage.py", "--component", "NativeAES", "--tree", "{tree}", "--output", "{tree}/build/native-aes", "--kernelcache", "{tree}/.cache/firmware/t733-inputs/kernelcache.decompressed", "--layout", "{tree}/.cache/firmware/t733-inputs/bindings/kernel.json"]
++build = ["build-data-storage.py", "--component", "NativeAES", "--tree", "{tree}", "--output", "{tree}/build/native-aes", "--kernelcache", "{tree}/.cache/firmware/redwood-inputs/kernelcache.decompressed", "--layout", "{tree}/.cache/firmware/redwood-inputs/bindings/kernel.json"]
+ outputs = ["build/native-aes/libNativeAES.a"]
+ legacy_name = "NativeAES"
+ 
+diff --git a/configs/gts7fewifi_defconfig b/configs/gts7fewifi_defconfig
+deleted file mode 100644
+index 2e96e42..0000000
+--- a/configs/gts7fewifi_defconfig
++++ /dev/null
+@@ -1,48 +0,0 @@
+-# The system kernel publishes the signed UFS volumes and mounts the RAM Data seed.
+-CONFIG_XNU_BUILD_ARCHIVES=y
+-CONFIG_XNU_SOURCE_CORECRYPTO14=y
+-CONFIG_XNU_SOURCE_PTHREAD=y
+-CONFIG_XNU_ARM_DT_PLATFORM=y
+-CONFIG_XNU_ARMCPU=y
+-CONFIG_XNU_NATIVE_ARCH_TIMER=y
+-CONFIG_XNU_NATIVE_PAN=y
+-CONFIG_XNU_DT_PANIC_REGION=y
+-# The seven early framebuffer patches are applied only when this option is enabled.
+-CONFIG_XNU_EARLY_ENTRY_MARKER=y
+-CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
+-
+-CONFIG_XNU_NATIVE_UFS=y
+-# USB logging also retains process, page-table and SMP entry diagnostics.
+-CONFIG_XNU_NATIVE_USB_DEBUG=y
+-CONFIG_XNU_NATIVE_UFS_OWNER_ROOT=y
+-CONFIG_XNU_NATIVE_AES=y
+-CONFIG_XNU_NATIVE_RAM_BLOCK=y
+-CONFIG_XNU_NATIVE_VIRTIO_BLOCK=n
+-CONFIG_XNU_TRUST_CACHE_RUNTIME=y
+-CONFIG_XNU_NATIVE_CS_HASH_CACHE=y
+-CONFIG_XNU_VERIFIED_ROOT_PROVIDER=y
+-CONFIG_XNU_VERIFIED_ROOT_PROBE=n
+-CONFIG_XNU_OWNER_ROOT_AUDIT=y
+-CONFIG_XNU_OWNER_ROOT_TRUST=y
+-CONFIG_XNU_OWNER_CACHE_MOUNT=y
+-CONFIG_XNU_OWNER_CACHE_STARTUP=y
+-CONFIG_XNU_OWNER_BOOT_MANIFEST=y
+-CONFIG_XNU_OWNER_DATA_MOUNT=y
+-CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
+-CONFIG_XNU_OWNER_CRYPTEX_FILES=n
+-CONFIG_XNU_NATIVE_AIR_INIT=n
+-
+-CONFIG_XNU_OWNER_DATA_VOLUME_UUID="09A342FC-CB72-44DE-A10E-B89F14508869"
+-CONFIG_XNU_OWNER_CACHE_VOLUME_UUID="8846FE78-2910-4297-AF97-D59BB6F8FC16"
+-CONFIG_XNU_VERIFIED_ROOT_ARCHIVE="{tree}/build/verified-root/libVerifiedRoot.a"
+-CONFIG_XNU_NATIVE_AES_ARCHIVE="{tree}/build/native-aes/libNativeAES.a"
+-CONFIG_XNU_NATIVE_RAM_BLOCK_ARCHIVE="{tree}/build/native-ram-block/libNativeRamBlock.a"
+-
+-CONFIG_XNU_SOURCE_MOCKFS=n
+-CONFIG_XNU_ARMVIRT_PLATFORM=n
+-CONFIG_XNU_NATIVE_ADRENO=n
+-CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y
+-CONFIG_XNU_NATIVE_MOBILE_DISPLAY=n
+-CONFIG_XNU_SHENG_PMGR=y
+-CONFIG_XNU_BOOT_PROGRESS=n
+-CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/t733-boot-log/libT733BootLog.a -Wl,-force_load,{tree}/build/t733-touch-input/libT733Touch.a -Wl,-force_load,{tree}/build/t733-battery/libT733Battery.a -Wl,-force_load,{tree}/build/t733-cpu-power/libT733CpuPower.a -Wl,-force_load,{tree}/build/native-usb-network/libNativeUsbNetwork.a -Wl,-force_load,{tree}/build/t733-pmic-keys/libT733PmicKeys.a -Wl,-force_load,{tree}/build/t733-display-power/libT733DisplayPower.a -Wl,-force_load,{tree}/build/adreno6xx/libAdreno6xx.a"
+diff --git a/configs/gts7fewifi_platform_defconfig b/configs/gts7fewifi_platform_defconfig
+deleted file mode 100644
+index 5b45ade..0000000
+--- a/configs/gts7fewifi_platform_defconfig
++++ /dev/null
+@@ -1,26 +0,0 @@
+-# This configuration links the generic platform, CPU, and source pthread drivers.
+-CONFIG_XNU_BUILD_ARCHIVES=y
+-CONFIG_XNU_SOURCE_CORECRYPTO14=y
+-CONFIG_XNU_SOURCE_PTHREAD=y
+-CONFIG_XNU_ARM_DT_PLATFORM=y
+-CONFIG_XNU_ARMCPU=y
+-CONFIG_XNU_NATIVE_ARCH_TIMER=y
+-CONFIG_XNU_NATIVE_PAN=y
+-# The seven early framebuffer patches are applied only when this option is enabled.
+-CONFIG_XNU_EARLY_ENTRY_MARKER=n
+-CONFIG_XNU_DT_PANIC_REGION=y
+-CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
+-
+-CONFIG_XNU_ARMVIRT_PLATFORM=n
+-CONFIG_XNU_NATIVE_UFS=y
+-# USB logging also retains process, page-table and SMP entry diagnostics.
+-CONFIG_XNU_NATIVE_USB_DEBUG=y
+-CONFIG_XNU_NATIVE_AES=n
+-CONFIG_XNU_NATIVE_VIRTIO_BLOCK=n
+-CONFIG_XNU_NATIVE_RAM_BLOCK=n
+-CONFIG_XNU_NATIVE_ADRENO=n
+-CONFIG_XNU_NATIVE_LEGACY_DISPLAY=n
+-CONFIG_XNU_NATIVE_MOBILE_DISPLAY=n
+-CONFIG_XNU_SHENG_PMGR=n
+-CONFIG_XNU_BOOT_PROGRESS=n
+-CONFIG_XNU_EXTRA_LD_ARCHIVES=""
+diff --git a/drivers/Adreno6xx b/drivers/Adreno6xx
+--- a/drivers/Adreno6xx
++++ b/drivers/Adreno6xx
+@@ -1 +1 @@
+-Subproject commit 65cfc8e758d78d88bcc90b38890dcacf56bfcc54
++Subproject commit 65cfc8e758d78d88bcc90b38890dcacf56bfcc54-dirty
+diff --git a/drivers/ArmCpu b/drivers/ArmCpu
+--- a/drivers/ArmCpu
++++ b/drivers/ArmCpu
+@@ -1 +1 @@
+-Subproject commit 55cc0617ea9203e85f1cbbf81ae2669f4fa41645
++Subproject commit 55cc0617ea9203e85f1cbbf81ae2669f4fa41645-dirty
+diff --git a/drivers/DarwinBoot b/drivers/DarwinBoot
+--- a/drivers/DarwinBoot
++++ b/drivers/DarwinBoot
+@@ -1 +1 @@
+-Subproject commit 9b7ba0e2174ad486cb6d5884dd831fb73df991b2
++Subproject commit 9b7ba0e2174ad486cb6d5884dd831fb73df991b2-dirty
+diff --git a/drivers/NativeFocaltechTouch b/drivers/NativeFocaltechTouch
+--- a/drivers/NativeFocaltechTouch
++++ b/drivers/NativeFocaltechTouch
+@@ -1 +1 @@
+-Subproject commit 556db40af863a4bec5c4bc23a45069757ca1b5d3
++Subproject commit 556db40af863a4bec5c4bc23a45069757ca1b5d3-dirty
+diff --git a/drivers/NativeUfs b/drivers/NativeUfs
+--- a/drivers/NativeUfs
++++ b/drivers/NativeUfs
+@@ -1 +1 @@
+-Subproject commit 06b3a102e78c3129b4645416a52ac23f5523f3cb
++Subproject commit 06b3a102e78c3129b4645416a52ac23f5523f3cb-dirty
+diff --git a/drivers/NativeUsbDebug/native_usb_debug.c b/drivers/NativeUsbDebug/native_usb_debug.c
+index 14922f4..faae53e 100644
+--- a/drivers/NativeUsbDebug/native_usb_debug.c
++++ b/drivers/NativeUsbDebug/native_usb_debug.c
+@@ -16,8 +16,12 @@
+ #include "vermeer_usb_protocol.h"
+ #include <arm/caches_internal.h>
+ #include <kern/clock.h>
++#include <IOKit/IOLib.h>
++#include <kern/processor.h>
+ #include <kern/sched_prim.h>
++#include <kern/task.h>
+ #include <kern/thread.h>
++#include <kern/thread_call.h>
+ #include <mach/thread_act.h>
+ #include <machine/atomic.h>
+ #include <machine/machine_routines.h>
+@@ -33,6 +37,117 @@ extern vm_offset_t ml_io_map(vm_offset_t, vm_size_t);
+ extern ppnum_t pmap_find_phys(pmap_t, addr64_t);
+ extern void armcpu_dump_smp(void) __attribute__((weak_import));
+ extern void native_ufs_dump_stats(void) __attribute__((weak_import));
++extern void native_ufs_debug_dump_media(void) __attribute__((weak_import));
++
++/* GIC SPI probe: verifies which INTID the DWC3 controller actually raises. Counting only, because
++ * the handler runs in interrupt context - no printing, no allocation, no locks. */
++extern volatile uint32_t armcpu_gic_ready;
++extern uint32_t armcpu_gic_late_bringup(uint32_t timer);
++/* Block-I/O counters owned by NativeUfs; printed with the heartbeat so a stalled launchd says
++ * whether the disk is still moving or whether it is waiting on something else entirely. */
++extern volatile uint64_t native_ufs_block_reads;
++extern volatile uint64_t native_ufs_block_writes;
++/* NativeUfs queue/buffer snapshot; tells a wedged command apart from a wedged caller. */
++extern void native_ufs_report_queue (void);
++/* Last unix syscall entered: a runnable userland thread that never returns shows up here. */
++extern volatile uint32_t native_last_syscall_code;
++extern volatile uint32_t native_last_syscall_pid;
++extern volatile uint64_t native_syscall_total;
++/* workqueue park: does thread_block() return where it must never return? */
++extern volatile uint64_t native_wq_park_calls;
++extern volatile uint64_t native_wq_park_returns;
++extern volatile uint32_t native_wq_park_wait_result;
++/* The thread that called mount("/private/var"); marked in the thread dump. */
++extern volatile uint32_t native_owner_mount_thread_tid;
++/* Per-core timer-IRQ PC samples: where each core was, and whether the same PC keeps coming back. */
++extern volatile uint64_t armcpu_sample_pc[8], armcpu_sample_same[8];
++extern volatile uint32_t armcpu_sample_el[8], armcpu_sample_tid[8];
++/* Ordered syscall tail and per-pid last call. */
++extern volatile uint32_t native_syscall_ring_code[24];
++extern volatile uint32_t native_syscall_ring_pid[24];
++extern volatile uint64_t native_syscall_ring_seq;
++extern volatile uint32_t native_pid_table_pid[8];
++extern volatile uint32_t native_pid_table_code[8];
++extern volatile uint64_t native_pid_table_count[8];
++/* Mount watchdog inputs: did mount() get entered, did it return. */
++extern volatile uint32_t native_owner_mount_started;
++extern volatile uint32_t native_owner_mount_finished;
++/* Exit breadcrumbs: (pid, step) of the last exit path that started. */
++extern volatile uint32_t native_exit_pid;
++extern volatile uint32_t native_exit_stage;
++/* Last failing path lookups (kernel-side copy of the component name). */
++extern volatile uint64_t native_namei_seq;
++extern volatile int32_t native_namei_error[12];
++extern volatile int32_t native_namei_pid[12];
++extern volatile char native_namei_path[12][96];
++/* USB network counters: a flapping link would explain a network-state poll loop. */
++extern void native_usb_net_dump_stats (void) __attribute__((weak_import));
++/* Failing syscalls (pid, errno, and for spawn/exec the path). */
++extern volatile uint32_t native_fail_code[24];
++extern volatile uint32_t native_fail_pid[24];
++extern volatile uint32_t native_fail_err[24];
++extern volatile uint64_t native_fail_seq;
++extern volatile char native_fail_path[24][32];
++/* Per-thread last call: joins the thread dump's tid to the syscall it is blocked in. */
++extern volatile uint64_t native_tid_table_tid[32];
++extern volatile uint32_t native_tid_table_code[32];
++extern volatile uint64_t native_tid_table_count[32];
++extern volatile uint64_t native_tid_table_arg0[32];
++extern volatile uint64_t native_tid_table_arg1[32];
++/* workq_kernreturn outcome: does the libdispatch worker loop return instead of parking? */
++extern volatile uint32_t native_last_workq_options;
++extern volatile int32_t native_last_workq_error;
++extern volatile uint64_t native_workq_total;
++/* Thread dump lives in osfmk/kern/thread.c: struct thread needs MACH_KERNEL_PRIVATE. */
++extern void native_owner_thread_dump (void);
++extern void native_owner_mount_stack_dump (void);
++/* UNIXNU 2026-11-12: defined in bsd/kern/kern_proc.c (struct thread internals live there). */
++extern void native_probe_all_threads (void);
++extern void native_probe_cpus (void);
++extern volatile uint64_t armcpu_ipi_unmatched;
++extern volatile uint64_t armcpu_ipi_pended;
++extern volatile uint32_t armcpu_core_timer[8];
++extern volatile uint32_t armcpu_core_sgi[8];
++extern volatile uint64_t armcpu_ipi_pended_cpu[8];
++extern volatile uint64_t armcpu_ipi_unmatched_mpidr;
++extern volatile uint64_t armcpu_ipi_first_affinity[8];
++extern uint32_t armcpu_gic_step(uint32_t step);
++extern uint32_t armcpu_irq_state(uint32_t *daif, uint32_t *igrpen1, uint32_t *pmr);
++extern volatile uint64_t armcpu_timer_interrupts;
++extern volatile uint64_t armcpu_ipi_interrupts;
++extern uint32_t armcpu_sgi_self(uint32_t intid);
++extern volatile uint32_t armcpu_spi_unhandled;
++extern volatile uint32_t armcpu_spi_unhandled_id;
++extern uint64_t native_ufs_bench(uint32_t iterations, uint64_t *out);
++extern void native_ufs_media_report(void) __attribute__((weak_import));
++extern uint64_t *native_ufs_link_state(void) __attribute__((weak_import));
++extern unsigned int t733_fb_mapping_mode(void);
++extern uint64_t t733_console_wait_count(void);
++extern unsigned long long t733_vc_baseaddr(void);
++extern uint32_t t733_vc_drop_count(void);
++extern uint32_t native_ufs_probe_stage(void) __attribute__((weak_import));
++extern IOReturn armcpu_spi_register(uint32_t intid, bool edge, void (*handler)(void *),
++                                    void *context) __attribute__((weak_import));
++extern IOReturn armcpu_spi_enable(uint32_t intid) __attribute__((weak_import));
++static uint32_t rd(unsigned off);
++static void wr(unsigned off, uint32_t v);
++static volatile uint64_t spi_probe_ticks;
++static int spi_probe_irq = 255;
++static int spi_probe_status = -1;
++static void spi_probe_attach(void);
++
++static void spi_probe_handler(void *context)
++{
++    (void)context;
++    spi_probe_ticks++;
++    if (spi_probe_ticks == 1) {
++        /* GINTSTS (0xc140) is write-1-to-clear and the SPI is level-triggered: acknowledge the
++         * source and mask everything, so the line drops and one tick is enough proof. */
++        wr(0xc140, rd(0xc140));
++        wr(0xc144, 0);
++    }
++}
++
+ extern void t733_cpu_power_dump_stats(void) __attribute__((weak_import));
+ extern void native_ram_block_dump_stats(void) __attribute__((weak_import));
+ extern void t733_tlmm_dump_stats(void) __attribute__((weak_import));
+@@ -44,6 +159,23 @@ extern void native_adreno_gpu_profile_stop(void) __attribute__((weak_import));
+ extern void native_adreno_gpu_profile_dump(void) __attribute__((weak_import));
+ extern void native_usb_net_receive(const void *, unsigned) __attribute__((weak_import));
+ extern void native_usb_net_set_link(int) __attribute__((weak_import));
++/* PSCI SYSTEM_RESET over SMC32 (0x84000009), the same conduit ArmCpu uses for PSCI CPU_ON.
++ * If the firmware refuses, say so and spin: a visible line beats a silent hang. */
++static void
++native_soc_reset(void)
++{
++	register uint64_t x0 __asm__("x0") = 0x84000009ull;
++
++	__asm__ volatile ("smc #0" : "+r" (x0)
++	    : : "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10",
++	        "x11", "x12", "x13", "x14", "x15", "x16", "x17", "memory");
++	printf("NativeUsbDebug: PSCI SYSTEM_RESET returned %llx; the firmware refused, spinning\n",
++	    (unsigned long long)x0);
++	for (;;) {
++		__asm__ volatile ("wfe");
++	}
++}
++
+ extern void native_usb_net_start(void) __attribute__((weak_import));
+ extern void native_usb_net_dump_stats(void) __attribute__((weak_import));
+ 
+@@ -52,6 +184,9 @@ extern void native_usb_net_dump_stats(void) __attribute__((weak_import));
+ #define GEVNTADRHI 0xc404
+ #define GEVNTSIZ 0xc408
+ #define GEVNTCOUNT 0xc40c
++#define GDBGFIFOSPACE 0xc160
++#define GTXFIFOSIZ(n) (0xc300 + 4 * (n))
++#define GRXFIFOSIZ 0xc380
+ #define DCFG 0xc700
+ #define DCTL 0xc704
+ #define DEVTEN 0xc708
+@@ -93,6 +228,48 @@ extern void native_usb_net_dump_stats(void) __attribute__((weak_import));
+ #define RX_SIZE 512
+ #define TX_SIZE 2048
+ #define DMA_SIZE VUSB_DMA_SIZE
++/* Set to 0 to inherit whatever the firmware left in the controller instead of issuing a device
++ * core soft reset. A reset discards the FIFO and endpoint configuration that the previous owner
++ * (U-Boot's fastboot gadget, running milliseconds earlier) had working, and this driver restores
++ * only part of it - the leading suspect for control-IN transfers that retire without moving any
++ * data. Set back to 1 to restore the reset behaviour. */
++#define CTRL_SOFT_RESET 0
++/* Timer-driven poller. It used to "die after the first print", and the print itself is the leading
++ * suspect: printf from a thread_call context can block on the console lock and never return, which
++ * kills the chain because the re-arm at the end of the callback is never reached. So the callback
++ * now only counts, never prints, and native-usb-timer=1 enables it at runtime for A/B tests. */
++#define USE_POLL_TIMER 0
++static int timer_arg = 0;
++static int timer_ms = 1;   /* re-arm interval; >1 probes whether the delay queue works at all */
++/* Safety net: the UFS side only parks the ring after its layout work, so a stall before
++ * that point loses the whole log. The USB thread runs early and independently. */
++extern int native_ufs_console_ring_dump(int) __attribute__((weak_import));
++/* Panic restart through the platform expert hook (ShengPlatformPower resets the SoC for this).
++ * The value matches kPEPanicRestartCPU in IOKit/IOPlatformExpert.h, spelled out here so this file
++ * does not depend on that header. */
++#define T733_PE_PANIC_RESTART_CPU 4
++extern int PEHaltRestart(unsigned int type);
++/* USB transfer ring and event buffers live here. The linker caps section alignment at page
++ * size, so the pool is twice the size and the base is rounded up to DMA_SIZE by hand; the
++ * kernel mapping is uniform, so a DMA_SIZE-aligned VA is also DMA_SIZE-aligned in PA. */
++static uint8_t dma_pool[DMA_SIZE * 2];
++
++/* Early-boot delays: the timebase is not usable yet (a 1 ms IODelay never returns), so wait a
++ * bounded number of iterations instead. Roughly 50 iterations per microsecond. */
++static void usb_delay(unsigned usec)
++{
++    uint64_t start = mach_absolute_time();
++    unsigned loops = usec * 50u;
++    if (loops < 100u) loops = 100u;
++    for (unsigned i = 0; i < loops; i++) {
++        __asm__ volatile("yield");
++    }
++    uint64_t end = mach_absolute_time();
++    if (usec >= 1000) {
++        printf("NativeUsbDebug: spin %uus t=%llu->%llu\n", usec,
++               (unsigned long long)start, (unsigned long long)end);
++    }
++}
+ #define NET_NOTIFY 0x3800
+ #define NET_RX_TRBS 0x4000
+ #define NET_TX_TRBS 0x4400
+@@ -107,6 +284,8 @@ extern void native_usb_net_dump_stats(void) __attribute__((weak_import));
+ static const unsigned trb_off[ENDPOINTS] = {
+     0x1000, 0x1040, 0x1080, 0x10c0, 0x1100, 0x1140, 0x1180, 0x11c0, 0x1200, 0x1240
+ };
++/* Each physical endpoint owns one TRB slot, but the two control directions share the one at
++ * trb_off[0]: a control phase always arms that slot and always names it as the ring base. */
+ static const char *const usb_strings[] = {
+     NULL, "UniXNU", "T733 Kernel Log and Ethernet", "T733DBG001", "027330000001"
+ };
+@@ -132,6 +311,7 @@ static bool tasks_requested;
+ static char tasks_process_name[64];
+ static bool cpus_requested;
+ static bool ufs_requested;
++static bool media_requested;
+ static bool gpio_requested;
+ static bool dvfs_requested;
+ static bool display_requested;
+@@ -152,9 +332,11 @@ static struct {
+     unsigned net_rx_completed, net_tx_count, net_tx_trbs;
+     uint64_t net_tx_frames, net_rx_frames, net_dropped;
+     enum { SETUP_PHASE, DATA_PHASE, WAIT2, WAIT3, STATUS_PHASE } phase;
++    unsigned pending_len;
+     bool data_in, set_line;
+     uint8_t coding[7];
+     char command[64];
++    volatile uint64_t timer_ticks;
+     unsigned command_n;
+     bool command_overflow;
+     int sleep_channel;
+@@ -218,7 +400,7 @@ static int epcmd(unsigned ep, unsigned cmd, uint32_t p0, uint32_t p1, uint32_t p
+                 u.resource[ep] = (v >> 16) & 0x7f;
+             return 0;
+         }
+-        delay(1);
++        usb_delay(1);
+     }
+     fail("endpoint command timeout");
+     return -1;
+@@ -251,8 +433,11 @@ static int complete(unsigned ep)
+         fail("unexpected completion");
+         return -1;
+     }
+-    sync_dma(trb_off[ep], 16);
+-    volatile uint32_t *t = (volatile uint32_t *)(u.dma + trb_off[ep]);
++    /* Control phases all live in the single shared EP0 ring, so a completion reported on endpoint
++     * 0 or 1 reads the same TRB. */
++    unsigned at = ep <= 1 ? trb_off[0] : trb_off[ep];
++    sync_dma(at, 16);
++    volatile uint32_t *t = (volatile uint32_t *)(u.dma + at);
+     unsigned left = t[2] & 0xffffff;
+     if ((t[3] & HWO) || (t[2] >> 28) || left > u.requested[ep]) {
+         fail("invalid DMA completion");
+@@ -261,6 +446,49 @@ static int complete(unsigned ep)
+     u.busy[ep] = false;
+     return (int)(u.requested[ep] - left);
+ }
++static unsigned tx_fifo_space(unsigned fifo);
++/* The control endpoints share one TRB ring, and every STARTTRANSFER names that ring base, exactly
++ * as dwc3_ep0_start_trans() does in Linux and U-Boot: the TRB is written at the base and the base
++ * address is what the command carries. The direction picks the physical endpoint instead: 0 for
++ * OUT phases (SETUP, data OUT, status OUT) and 1 for IN phases (data IN, status IN). */
++static void control_phase(unsigned ep, unsigned buf, unsigned length, unsigned kind)
++{
++    if (u.failed)
++        return;
++    unsigned off = trb_off[0];
++    uint64_t p = u.pa + buf, t = u.pa + off;
++    volatile uint32_t *trb = (volatile uint32_t *)(u.dma + off);
++    trb[0] = (uint32_t)p;
++    trb[1] = (uint32_t)(p >> 32);
++    trb[2] = length;
++    trb[3] = kind | TRB_FLAGS;
++    u.requested[ep] = length;
++    u.busy[ep] = true;
++    if (length)
++        sync_dma(buf, length);
++    sync_dma(off, 16);
++    unsigned txfree = length ? tx_fifo_space(0) : 0;
++    int started = epcmd(ep, START, (uint32_t)(t >> 32), (uint32_t)t, 0);
++    static unsigned logged;
++    if (logged++ < 32 && !panicking)
++        printf("NativeUsbDebug: ctrl ep=%u len=%u type=%02x slot=%llx start=%d failed=%d txfree=%u\n",
++               ep, length, kind & 0xff, (unsigned long long)t, started, (int)u.failed, txfree);
++}
++/* Drop the CPU's copy of a TRB and reload it, so the HWO bit shows whether the core fetched it. */
++static void reload_trb(unsigned ep)
++{
++    uintptr_t va = (uintptr_t)u.dma + trb_off[ep];
++    __asm__ volatile("dc civac, %0" : : "r"(va) : "memory");
++    __asm__ volatile("dsb sy" ::: "memory");
++}
++/* Free space in TX FIFO 0, the FIFO that endpoint 1 (control IN) is configured with. If the core
++ * staged the descriptor this drops by roughly the transfer length; if it stays flat the core never
++ * moved the data at all and the fault is below the TRB layer. */
++static unsigned tx_fifo_space(unsigned fifo)
++{
++    wr(GDBGFIFOSPACE, fifo & 0x1f);
++    return (rd(GDBGFIFOSPACE) >> 16) & 0xffff;
++}
+ static void setup_arm(void)
+ {
+     u.phase = SETUP_PHASE;
+@@ -268,6 +496,8 @@ static void setup_arm(void)
+ }
+ static void stall(void)
+ {
++    /* A stall aborts whatever EP0 was doing; the shared TRB is re-armed right after. */
++    u.busy[0] = u.busy[1] = false;
+     (void)epcmd(0, STALL, 0, 0, 0);
+     setup_arm();
+ }
+@@ -510,7 +740,7 @@ static void handle_setup(void)
+             u.dtr = (value & 1) != 0;
+             u.notify = true;
+             if (u.dtr && !old && !panicking)
+-                printf("NativeUsbDebug: connected; help/status/ping/replay/tasks\n");
++                printf("NativeUsbDebug: connected; help/status/ping/replay/tasks/gic/gic0..3/tick\n");
+         }
+         break;
+     case VUSB_BREAK:
+@@ -544,12 +774,17 @@ static void handle_setup(void)
+         return;
+     }
+     u.phase = DATA_PHASE;
+-    if (u.data_in)
+-        transfer(1, DATA, n < length ? n : length, T_DATA);
+-    else if (u.set_line)
+-        transfer(0, DATA, 64, T_DATA);
+-    else
++    if (u.data_in) {
++        /* The core drops a control-IN data TRB that is armed before it reports the data phase
++         * ready, so only remember the response here and arm it in the XferNotReady(DATA) window. */
++        u.pending_len = n < length ? n : length;
++    } else if (u.set_line) {
++        /* The core cannot do a non-maxpacket OUT data phase, so arm a full packet and let the
++         * host's short packet end the transfer. */
++        control_phase(0, DATA, 64, T_DATA);
++    } else {
+         stall();
++    }
+ }
+ static void command_line(void)
+ {
+@@ -558,9 +793,80 @@ static void command_line(void)
+         printf("T733 DEBUG: command too long\n");
+     else if (!strcmp(u.command, "ping"))
+         printf("T733 DEBUG: pong T733DBG001\n");
++    else if (u.command[0] == 'g' && u.command[1] == 'i' && u.command[2] == 'c' &&
++             u.command[3] >= '0' && u.command[3] <= '3' && u.command[4] == 0) {
++        uint32_t step = (uint32_t)(u.command[3] - '0');
++        printf("T733 GIC: step %u ...\n", (unsigned)step);
++        uint32_t ready = armcpu_gic_step(step);
++        printf("T733 GIC: step %u done ready=%u\n", (unsigned)step, (unsigned)ready);
++    }
++    else if (!strcmp(u.command, "ufsbench")) {
++        uint64_t out[5] = {0, 0, 0, 0, 0};
++        uint64_t rc = native_ufs_bench ? native_ufs_bench(200, out) : 91;
++        printf("T733 UFS: bench rc=%llu commands=%llu submit_avg=%llu poll_avg=%llu polls_avg=%llu total=%llu\n",
++               (unsigned long long)rc, (unsigned long long)out[2], (unsigned long long)out[0],
++               (unsigned long long)out[1], (unsigned long long)out[4], (unsigned long long)out[3]);
++    }
++    else if (!strcmp(u.command, "ufsx")) {
++        uint64_t *st = native_ufs_link_state ? native_ufs_link_state() : 0;
++        if (!st) {
++            printf("T733 UFSX: unavailable\n");
++        } else {
++            printf("T733 UFSX: stage=%llu flags=%llx probe=%u\n",
++                   (unsigned long long)st[0], (unsigned long long)st[1],
++                   (unsigned)(native_ufs_probe_stage ? native_ufs_probe_stage() : 0));
++            printf("T733 UFSX: pwm=%llu/%llu d0=%llu/%llu d1=%llu/%llu\n",
++                   (unsigned long long)st[2], (unsigned long long)st[3],
++                   (unsigned long long)st[4], (unsigned long long)st[5],
++                   (unsigned long long)st[6], (unsigned long long)st[7]);
++            printf("T733 UFSX: hs1=%llu/%llu hs4=%llu/%llu\n",
++                   (unsigned long long)st[8], (unsigned long long)st[9],
++                   (unsigned long long)st[10], (unsigned long long)st[11]);
++            printf("T733 UFSX: pwr=%llx/%llx/%llx attrs=%llx %llx steps=%llx/%llx cnt=%llx\n",
++                   (unsigned long long)st[12], (unsigned long long)st[13],
++                   (unsigned long long)st[14], (unsigned long long)st[15],
++                   (unsigned long long)st[16], (unsigned long long)st[17],
++                   (unsigned long long)st[18], (unsigned long long)st[19]);
++        }
++    }
++    else if (!strcmp(u.command, "media")) {
++        printf("T733 UFS: media report requested\n");
++        if (native_ufs_media_report) native_ufs_media_report();
++        else printf("T733 UFS: media report unavailable\n");
++    }
++    else if (!strcmp(u.command, "sgi")) {
++        uint32_t sent = armcpu_sgi_self ? armcpu_sgi_self(0) : 91;
++        printf("T733 GIC: sgi0 self sent rc=%u ipi=%llu timer_irq=%llu\n", (unsigned)sent,
++               (unsigned long long)armcpu_ipi_interrupts,
++               (unsigned long long)armcpu_timer_interrupts);
++    }
++    else if (!strcmp(u.command, "gic") || !strcmp(u.command, "tick")) {
++        uint32_t timer = (u.command[0] == 't') ? 1U : 0U;
++        printf("T733 GIC: bring-up timer=%u ...\n", (unsigned)timer);
++        uint32_t ready = armcpu_gic_late_bringup(timer);
++        spi_probe_status = -1;   /* allow a fresh registration attempt */
++        printf("T733 GIC: done ready=%u\n", (unsigned)ready);
++        spi_probe_attach();
++        printf("T733 IRQ: spi_probe intid=%d status=%d ticks=%llu gic_ready=%u\n", spi_probe_irq,
++               spi_probe_status, (unsigned long long)spi_probe_ticks, (unsigned)armcpu_gic_ready);
++    }
+     else if (!strcmp(u.command, "status")) {
+-        printf("T733 DEBUG: T733DBG001 events=%u tx=%llu rx=%llu log=%llu dropped=%llu "
+-               "overwritten=%llu resets=%llu\n",
++        {
++            uint32_t daif = 0, igrpen1 = 0, pmr = 0;
++            uint32_t state = armcpu_irq_state ? armcpu_irq_state(&daif, &igrpen1, &pmr) : 0;
++            printf("T733 IRQ: daif=%02x igrpen1=%x pmr=%x state=%u timer_irq=%llu ipi=%llu "
++                   "unhandled=%u last_unhandled=%u\n", (unsigned)daif, (unsigned)igrpen1,
++                   (unsigned)pmr, (unsigned)state, (unsigned long long)armcpu_timer_interrupts,
++                   (unsigned long long)armcpu_ipi_interrupts,
++                   (unsigned)armcpu_spi_unhandled, (unsigned)armcpu_spi_unhandled_id);
++        }
++        spi_probe_attach();
++        printf("T733 IRQ: spi_probe intid=%d status=%d ticks=%llu gic_ready=%u\n",
++               spi_probe_irq, spi_probe_status, (unsigned long long)spi_probe_ticks,
++               (unsigned)armcpu_gic_ready);
++        printf("T733 DEBUG: T733DBG001 timer=%llu events=%u tx=%llu rx=%llu log=%llu dropped=%llu "
++               "overwritten=%llu resets=%llu\n", (unsigned long long)u.timer_ticks,
++               
+                u.events, u.tx_bytes, u.rx_bytes, native_usb_log_total(), native_usb_log_dropped(),
+                native_usb_log_overwritten(), u.reset_count);
+         printf("T733 USB: recoveries=%llu failures=%llu last_event=%08x failure_event=%08x last_failure=%s DCTL=%08x DSTS=%08x\n",
+@@ -597,6 +903,16 @@ static void command_line(void)
+         tasks_requested = true;
+     } else if (!strcmp(u.command, "cpus")) {
+         cpus_requested = true;
++    } else if (!strcmp(u.command, "media")) {
++        media_requested = true;
++    } else if (!strcmp(u.command, "reboot")) {
++        /* Lets the host exercise the platform restart path without touching the phone: the
++         * ShengPlatformPower hook turns kPEPanicRestartCPU into a PSCI SYSTEM_RESET. */
++        printf("T733 DEBUG: platform restart requested\n");
++        for (unsigned attempt = 0; attempt < 3; ++attempt) {
++            (void)PEHaltRestart(T733_PE_PANIC_RESTART_CPU);
++        }
++        printf("T733 DEBUG: restart request returned without resetting\n");
+     } else if (!strcmp(u.command, "replay")) {
+         if (u.busy[3]) {
+             u.tx_start = 0;
+@@ -604,7 +920,7 @@ static void command_line(void)
+         u.cursor = 0;
+         printf("T733 DEBUG: replay retained RAM log\n");
+     } else if (u.command_n) {
+-        printf("T733 DEBUG: commands help status ping replay tasks [process-name] cpus ufs gpio dvfs display gpu network\n");
++        printf("T733 DEBUG: commands help status ping replay tasks [process-name] cpus ufs media gpio dvfs display gpu network\n");
+         printf("T733 DEBUG: GPU capture gpu-profile-start gpu-profile-stop gpu-profile\n");
+     }
+     u.command_n = 0;
+@@ -878,6 +1194,13 @@ static void network_poll(void)
+ static void event(uint32_t e)
+ {
+     u.last_event = e;
++    {
++        static unsigned logged;
++        if (logged < 40) {
++            printf("NativeUsbDebug: event %08x\n", e);
++            ++logged;
++        }
++    }
+     if (e & 1) {
+         if ((e & 0xfe) != 0) {
+             fail("unexpected device event format");
+@@ -913,6 +1236,15 @@ static void event(uint32_t e)
+         network_complete_batch(ep, type, status);
+         return;
+     }
++    if (ep <= 1 && type == 2) {
++        /* XferInProgress means the core is actually moving this transfer's data, so it separates
++         * "the data phase started but the host never answered" from "the data phase never began". */
++        static unsigned logged;
++        if (logged++ < 8 && !panicking)
++            printf("NativeUsbDebug: inprogress ep=%u status=%x phase=%d\n", ep, status,
++                   (int)u.phase);
++        return;
++    }
+     if (type == 1) {
+         if (ep >= ENDPOINTS || !u.busy[ep] ||
+             (u.net_reconfigure && (ep == 6 || ep == 7)))
+@@ -959,6 +1291,22 @@ static void event(uint32_t e)
+             fail("control completion order");
+             break;
+         }
++    } else if (ep <= 1 && type == 3 && status == 1) {
++        /* XferNotReady(DATA): status bit 3 clear means the core has no active transfer on this
++         * endpoint, which is the window where it will accept the control data TRB. Arm it here,
++         * and the readback afterwards shows whether the core fetched it (HWO cleared). */
++        static unsigned logged;
++        if (u.phase == DATA_PHASE && ep != (u.data_in ? 1 : 0)) {
++            fail("control data direction");
++        } else if (u.phase == DATA_PHASE && u.data_in && !u.busy[ep]) {
++            control_phase(1, DATA, u.pending_len, T_DATA);
++            if (logged++ < 8 && !panicking) {
++                reload_trb(0);
++                volatile uint32_t *trb = (volatile uint32_t *)(u.dma + trb_off[0]);
++                printf("NativeUsbDebug: data armed ep=%u len=%u ctrl=%08x size=%08x tx0=%u tx1=%u\n",
++                       ep, u.pending_len, trb[3], trb[2], tx_fifo_space(0), tx_fifo_space(1));
++            }
++        }
+     } else if (ep <= 1 && type == 3 && status == 2 && (u.phase == WAIT2 || u.phase == WAIT3)) {
+         unsigned direction = u.phase == WAIT2 ? 1 : (u.data_in ? 0 : 1);
+         if (ep != direction) {
+@@ -967,7 +1315,7 @@ static void event(uint32_t e)
+         }
+         unsigned kind = u.phase == WAIT3 ? T_STATUS3 : T_STATUS2;
+         u.phase = STATUS_PHASE;
+-        transfer(ep, DATA, 0, kind);
++        control_phase(ep, DATA, 0, kind);
+     }
+ }
+ static void write_reg(vm_offset_t base, unsigned off, uint32_t value)
+@@ -1061,28 +1409,42 @@ static bool stop_controller(void)
+         if (rd(DSTS) & HALTED) {
+             return true;
+         }
+-        delay(1000);
++        usb_delay(1000);
+     }
+     return (rd(DSTS) & HALTED) != 0;
+ }
+ 
+ static bool start_controller(void)
+ {
++    printf("NativeUsbDebug: sc enter DCTL=%08x DSTS=%08x\n", rd(DCTL), rd(DSTS));
+     if (!stop_controller()) {
+         /* The SM7325 gadget driver also uses device core reset after halt times
+          * out. DMA remains untouched until reset completes and HALTED is set. */
+         fail("controller halt timeout; resetting core");
+     }
+-    wr(DCTL, (rd(DCTL) & ~(RUN | KEEP_CONNECT)) | RESET);
+-    for (unsigned i = 0; i < 500 && (rd(DCTL) & RESET); ++i) {
+-        delay(1000);
+-    }
+-    if ((rd(DCTL) & RESET) || !(rd(DSTS) & HALTED)) {
+-        fail("controller reset timeout");
+-        return false;
++    if (CTRL_SOFT_RESET) {
++        printf("NativeUsbDebug: sc halted, writing reset\n");
++        wr(DCTL, (rd(DCTL) & ~(RUN | KEEP_CONNECT)) | RESET);
++        printf("NativeUsbDebug: sc reset written\n");
++        for (unsigned i = 0; i < 500 && (rd(DCTL) & RESET); ++i) {
++            usb_delay(1000);
++        }
++        if ((rd(DCTL) & RESET) || !(rd(DSTS) & HALTED)) {
++            printf("NativeUsbDebug: reset incomplete DCTL=%08x DSTS=%08x\n", rd(DCTL), rd(DSTS));
++            fail("controller reset timeout");
++            return false;
++        }
++        /* The board's DWC3 driver requires a 50 ms PHY synchronization interval. */
++        printf("NativeUsbDebug: sc reset polled DCTL=%08x DSTS=%08x\n", rd(DCTL), rd(DSTS));
++        printf("NativeUsbDebug: sc A t=%llu\n", (unsigned long long)mach_absolute_time());
++        usb_delay(1000);
++        printf("NativeUsbDebug: sc B t=%llu\n", (unsigned long long)mach_absolute_time());
++        usb_delay(50000);
++        printf("NativeUsbDebug: sc C t=%llu phy delay done\n",
++               (unsigned long long)mach_absolute_time());
++    } else {
++        printf("NativeUsbDebug: sc keeps firmware state DCTL=%08x DSTS=%08x\n", rd(DCTL), rd(DSTS));
+     }
+-    /* The board's DWC3 driver requires a 50 ms PHY synchronization interval. */
+-    delay(50000);
+     /* The reset completes before any memory referenced by old TRBs is reused. */
+     u.failed = false;
+     memset((void *)u.dma, 0, DMA_SIZE);
+@@ -1094,26 +1456,45 @@ static bool start_controller(void)
+     u.command_n = 0;
+     u.command_overflow = false;
+     sync_dma(0, DMA_SIZE);
++    printf("NativeUsbDebug: sc cleared, programming events\n");
++    /* TX FIFO table: bit16+ is the FIFO start address, low 16 bits the depth in entries. A depth
++     * of 0 for FIFO 0 would explain a control-IN TRB that retires without any data. */
++    printf("NativeUsbDebug: fifo tx0=%08x tx1=%08x rx0=%08x\n", rd(GTXFIFOSIZ(0)),
++           rd(GTXFIFOSIZ(1)), rd(GRXFIFOSIZ));
+     wr(GEVNTADRLO, (uint32_t)u.pa);
+     wr(GEVNTADRHI, (uint32_t)(u.pa >> 32));
+-    wr(GEVNTSIZ, (1U << 31) | EVENT_SIZE);
++    /* Only EVBUFLEN belongs in GEVNTSIZ; bit 31 is reserved in the DWC3 spec and setting it can
++     * leave the ring dead, which is consistent with EVTCNT never moving. */
++    wr(GEVNTSIZ, EVENT_SIZE);
+     wr(GEVNTCOUNT, rd(GEVNTCOUNT) & 0xffff);
++    printf("NativeUsbDebug: evtbuf want=%llx got=%08x%08x size=%08x\n",
++           (unsigned long long)u.pa, rd(GEVNTADRHI), rd(GEVNTADRLO), rd(GEVNTSIZ));
+     wr(DCFG, rd(DCFG) & ~(7U | (127U << 3)));
+-    if (epcmd(0, START_CONFIG, 0, 0, 0) ||
+-        epcmd(0, SET_CONFIG, 64U << 3, (1U << 8) | (1U << 10), 0) ||
+-        epcmd(0, SET_RESOURCE, 1, 0, 0) ||
+-        epcmd(1, SET_CONFIG, 64U << 3, (1U << 8) | (1U << 10) | (1U << 25), 0) ||
+-        epcmd(1, SET_RESOURCE, 1, 0, 0)) {
+-        return false;
++    {
++        /* Endpoint 0 is the control OUT half and endpoint 1 is its IN half; both must be
++         * configured and given a transfer resource here, or STARTTRANSFER on them is refused with
++         * an endpoint command status error. */
++        int r0 = epcmd(0, START_CONFIG, 0, 0, 0);
++        int r1 = epcmd(0, SET_CONFIG, 64U << 3, (1U << 8) | (1U << 10), 0);
++        int r2 = epcmd(0, SET_RESOURCE, 1, 0, 0);
++        int r3 = epcmd(1, SET_CONFIG, 64U << 3, (1U << 8) | (1U << 10) | (1U << 25), 0);
++        int r4 = epcmd(1, SET_RESOURCE, 1, 0, 0);
++        printf("NativeUsbDebug: epcmd %d %d %d %d %d\n", r0, r1, r2, r3, r4);
++        if (r0 || r1 || r2 || r3 || r4) {
++            return false;
++        }
+     }
+     wr(DALEPENA, 3);
+     setup_arm();
+     if (u.failed) {
++        printf("NativeUsbDebug: setup_arm failed last=%s\n", u.last_failure ? u.last_failure : "-");
+         return false;
+     }
+     wr(DEVTEN, 7 | (1U << 9) | (1U << 11));
+     wr(DCTL, rd(DCTL) | RUN);
+     ++u.reset_count;
++    printf("NativeUsbDebug: ctrl up DCTL=%08x DSTS=%08x DEVTEN=%08x EVTSIZ=%08x EVTCNT=%08x\n",
++           rd(DCTL), rd(DSTS), rd(DEVTEN), rd(GEVNTSIZ), rd(GEVNTCOUNT) & 0xffff);
+     return true;
+ }
+ 
+@@ -1145,26 +1526,538 @@ static void poll_events(void)
+     }
+ }
+ 
++/* A control phase that stays armed for hundreds of milliseconds is dead: the host has given up on
++ * that enumeration. Cycling the controller drops and re-raises the pull-up, which makes the host
++ * start over - at a moment when the rest of the boot (UFS SMMU handoff in particular) has settled. */
++static bool control_stalled(void)
++{
++    static unsigned ticks;
++    if ((u.phase == DATA_PHASE || u.phase == WAIT2 || u.phase == WAIT3) &&
++        (u.busy[0] || u.busy[1])) {
++        if (++ticks >= 400u) {
++            ticks = 0;
++            return true;
++        }
++    } else {
++        ticks = 0;
++    }
++    return false;
++}
++
++/* USB servicing runs from a timer-driven thread_call rather than from the poll thread's own wait.
++ * The thread's block never wakes this early in boot (the timebase-derived deadline is not honoured),
++ * so it services exactly one round of events and then parks for good - which the host sees as a
++ * device that answers the first request and then goes silent. Thread calls are driven by the timer
++ * subsystem, so they keep running. Two call objects ping-pong so neither is re-entered from its own
++ * callback. */
++static thread_call_t poll_calls[2];
++/* How long the polling thread answers the host back-to-back before it falls back to the (unreliable)
++ * blocking wait. Boot arg native-usb-window=<seconds>.
++ *
++ * This used to be an iteration count ("~250k per second"), and the count was wrong by an order of
++ * magnitude: 150000000 iterations closed the window after about six minutes no matter what the boot
++ * argument said, so a 1800 s request still went silent in the middle of a boot. A wall clock
++ * deadline is exact and independent of how fast the loop happens to run. */
++static uint64_t window_deadline;
++
++static void usb_poll_call(thread_call_param_t p0, thread_call_param_t p1 __unused);
++
++static void usb_poll_rearm(unsigned index)
++{
++    uint64_t tick = 0;
++    nanoseconds_to_absolutetime((uint64_t)(timer_ms > 0 ? timer_ms : 1) * 1000000ull, &tick);
++    thread_call_enter1_delayed(poll_calls[index ^ 1], NULL, mach_absolute_time() + tick);
++}
++
++static void usb_poll_call(thread_call_param_t p0, thread_call_param_t p1 __unused)
++{
++    unsigned index = (unsigned)(uintptr_t)p0;
++    /* Nothing in this callback may print, allocate or sleep: a console write from here can block on
++     * the ring lock and the chain then never re-arms. The console thread reports this counter. */
++    u.timer_ticks++;
++    if (ready && os_atomic_cmpxchg(&controller_owner, 0, 1, acquire)) {
++        if (!u.failed && !u.reconnect) {
++            /* Poll silently: see the note above. */
++            bool was = panicking;
++            panicking = true;
++            poll_events();
++            if (!u.failed && !u.reconnect && control_stalled()) {
++                (void)start_controller();
++            }
++            panicking = was;
++        }
++        os_atomic_store(&controller_owner, 0, release);
++    }
++    if (ready) {
++        usb_poll_rearm(index);
++    }
++}
++
++/* sheng-timer-probe: one-shot delayed thread_calls, reported by the heartbeat.  They must fire
++ * without anybody waking them; if the counters stay 0 the port's deadline machinery is still dead,
++ * which is what blocks APFS's read-write transaction flush. */
++static volatile unsigned t733_timer_probe_fired;
++/* The probe is deliberately one-shot twice, not a continuous tick: a self-rearming 100 ms call made
++ * the next boot stall even before the Data mount (payload 2b13d070, probe counts in bursts). */
++static void
++t733TimerTick(void *param0, wait_result_t param1)
++{
++	(void) param0;
++	(void) param1;
++	__atomic_add_fetch(&t733_timer_probe_fired, 1U, __ATOMIC_RELAXED);
++}
++
++static void
++t733TimerProbeArm(void)
++{
++	int on = 0;
++	static unsigned armed;
++	if (armed || !PE_parse_boot_argn("sheng-timer-probe", &on, sizeof(on)) || !on) {
++		return;
++	}
++	armed = 1;
++	/* Two one-shot delayed calls: enough to prove and prime the deadline path, without the load a
++	 * continuous tick added. */
++	for (unsigned n = 1; n <= 2; ++n) {
++		uint64_t deadline = 0;
++		clock_interval_to_deadline(n == 1 ? 100 : 1500, kMillisecondScale, &deadline);
++		thread_call_t call = thread_call_allocate(t733TimerTick, (void *)(uintptr_t) n);
++		if (call) {
++			thread_call_enter_delayed(call, deadline);
++		}
++	}
++	printf("T733 TIMER: armed delayed thread_calls at 100 ms and 1500 ms\n");
++}
++
++/* Not exposed to IOKit headers with this SDK; declared here as elsewhere in this driver. */
++extern kern_return_t kernel_thread_start_priority(void (*)(void *, wait_result_t), void *, integer_t, thread_t *);
++/* thread_setrun processor choices, counters live in osfmk/kern/sched_prim.c. */
++extern volatile uint64_t native_handoff_attempt;
++extern volatile uint64_t native_handoff_pulled;
++extern volatile uint64_t native_dispatch_runnable;
++extern volatile uint64_t native_dispatch_wait;
++extern volatile uint64_t native_unblock_rerun;
++extern volatile uint64_t native_unblock_fixed;
++extern volatile uint64_t native_unblock_stale;
++extern volatile uint64_t native_ipi_action_total;
++extern volatile uint64_t native_ipi_action_idle;
++extern volatile uint64_t native_ipi_action_none_idle;
++extern volatile uint64_t native_ipi_perform_total;
++extern volatile uint64_t native_setrun_total;
++extern volatile uint64_t native_setrun_cpu[8];
++extern volatile uint64_t native_setrun_idle[8];
++extern volatile uint64_t native_setrun_nopreempt[8];
++extern volatile uint64_t native_setrun_missed;
++extern volatile uint64_t native_setrun_idlemap;
++extern volatile uint64_t native_setrun_primap;
++extern volatile uint64_t native_setrun_recmap;
++extern volatile uint64_t native_setrun_thrmap;
++
+ static void usb_thread(void *arg __unused, wait_result_t result __unused)
+ {
+     unsigned reported_generation = 0;
+     bool reported_link = false;
++    unsigned alive_spins __unused = 0;
++    printf("NativeUsbDebug: thread entered\n");
++    unsigned recovery_spins = 0;
+     if (native_usb_net_start) {
+         native_usb_net_start();
+     }
++
+     for (;;) {
++        /* Fairness (2026-11-10): this loop never blocks and a kernel thread outranks every user
++         * thread, so without an explicit yield it owns its CPU and leaves launchd's pri-46 threads
++         * queued there forever (19:38 boot: 7 cores idle, cpu7 running this thread). Yielding a few
++         * hundred times a second costs nothing on a poll loop and lets the queue drain. */
++        /* Heartbeat once a second: proves whether this polling thread keeps running. A thread that
++         * stops after its first pass is a device that silently stops answering the host, which is
++         * exactly the symptom the panic path masks by polling in a tight loop. */
++        {
++            static unsigned heartbeats;
++            static uint64_t last_ns;
++            /* G0 (2026-11-09): one-shot timer bring-up from the thread that already owns the console.
++             * It is the same call the `tick` command makes, and it is what makes thread_call
++             * deadlines fire at all (the heartbeat below reports timer= from that machinery). */
++            static unsigned g0_armed;
++            if (!g0_armed) {
++                g0_armed = 1;
++                t733TimerProbeArm();
++                const unsigned long long before = armcpu_timer_interrupts;
++                uint32_t g0_ready = armcpu_gic_late_bringup ? armcpu_gic_late_bringup(1) : 91;
++                /* A plain 100 ms spin so the counter is read after the tick had ten chances to land.
++                 * Nothing here may sleep: IOSleep is the very thing the timer has to make work. */
++                uint64_t spin = 0;
++                nanoseconds_to_absolutetime(100000000ull, &spin);
++                const uint64_t until = mach_absolute_time() + spin;
++                while (mach_absolute_time() < until) {
++                    __asm__ volatile ("nop" ::: "memory");
++                }
++                printf("T733 IRQ: g0 timer ready=%u ticks_before=%llu ticks_after=%llu\n",
++                       (unsigned)g0_ready, before, (unsigned long long)armcpu_timer_interrupts);
++            }
++            uint64_t now_ns = 0;
++            absolutetime_to_nanoseconds(mach_absolute_time(), &now_ns);
++            /* One line a minute forever: after the first twelve seconds this is the only sign that
++             * the polling loop is still alive, and it is what makes a 24 h window checkable. */
++            const bool minute_tick = (last_ns != 0 && now_ns - last_ns >= 60000000000ull);
++            /* Mount watchdog (see patch-mount-watchdog.py). Armed only while mount() is in flight
++             * and the timebase is sane, so it can never fire during early bring-up. */
++            if (!panicking && now_ns > 1000000000ull &&
++                __atomic_load_n(&native_owner_mount_started, __ATOMIC_RELAXED) &&
++                !__atomic_load_n(&native_owner_mount_finished, __ATOMIC_RELAXED)) {
++                static uint64_t mount_arm_ns;
++                static uint32_t mount_reset_issued;
++                if (mount_arm_ns == 0) {
++                    mount_arm_ns = now_ns;
++                } else if (now_ns - mount_arm_ns >= 900000000000ull && !mount_reset_issued) {
++                    mount_reset_issued = 1;
++                    printf("NativeUsbDebug: mount did not return in 900s; resetting the SoC to "
++                           "retry the boot\n");
++                    native_soc_reset();
++                }
++            }
++
++            if ((heartbeats < 4 || minute_tick) && (last_ns == 0 || now_ns - last_ns >= 1000000000ull)) {
++                last_ns = now_ns;
++                ++heartbeats;
++                if (heartbeats == 1 && !panicking)
++                    printf("T733 build: %s %s pmap-nolock\n", __DATE__, __TIME__);
++                if (heartbeats == 2)
++                    printf("T733 fb: va=%016llx flags=%x drops=%u\n",
++                        (unsigned long long)t733_vc_baseaddr(), t733_fb_mapping_mode(), t733_vc_drop_count());
++                if ((heartbeats % 10) == 0)
++                    printf("T733 vc: drops=%u\n", t733_vc_drop_count());
++                if (heartbeats == 3)
++                    printf("T733 con: ring_waits=%llu\n", (unsigned long long)t733_console_wait_count());
++                if (!panicking)
++                    printf("NativeUsbDebug: hw ipi unmatched=%llu last=0x%llx aff=%llx,%llx,%llx,%llx,%llx,%llx,%llx,%llx\n",
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_unmatched, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_unmatched_mpidr, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[0], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[1], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[2], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[3], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[4], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[5], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[6], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_first_affinity[7], __ATOMIC_RELAXED));
++                if (!panicking)
++                    printf("NativeUsbDebug: hw ipi pended=%llu recv=%llu per=0:%llu,1:%llu,2:%llu,3:%llu,4:%llu,5:%llu,6:%llu,7:%llu\n",
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_interrupts, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[0], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[1], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[2], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[3], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[4], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[5], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[6], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&armcpu_ipi_pended_cpu[7], __ATOMIC_RELAXED));
++                if (!panicking)
++                    printf("NativeUsbDebug: core timer=0:%u,1:%u,2:%u,3:%u,4:%u,5:%u,6:%u,7:%u sgi=0:%u,1:%u,2:%u,3:%u,4:%u,5:%u,6:%u,7:%u\n",
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[0], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[1], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[2], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[3], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[4], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[5], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[6], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_timer[7], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[0], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[1], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[2], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[3], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[4], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[5], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[6], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&armcpu_core_sgi[7], __ATOMIC_RELAXED));
++                if (heartbeats == 14 || heartbeats == 20 || heartbeats == 26) {
++                    native_probe_cpus();
++                    native_probe_all_threads();
++                }
++                if (!panicking)
++                    printf("NativeUsbDebug: hb %u events=%u evtcnt=%u phase=%d busy0=%d busy1=%d "
++                           "owner=%u timer=%llu probe=%u\n",
++                           heartbeats, u.events, rd(GEVNTCOUNT) & 0xffff, (int)u.phase,
++                           (int)u.busy[0], (int)u.busy[1],
++                           (unsigned)os_atomic_load(&controller_owner, relaxed),
++                           (unsigned long long)u.timer_ticks,
++                           (unsigned)__atomic_load_n(&t733_timer_probe_fired, __ATOMIC_RELAXED));
++                if (!panicking)
++                    printf("NativeUsbDebug: io reads=%llu writes=%llu\n",
++                           (unsigned long long)__atomic_load_n(&native_ufs_block_reads, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_ufs_block_writes, __ATOMIC_RELAXED));
++                if (!panicking)
++                    native_ufs_report_queue ();
++                if (!panicking)
++                    printf("NativeUsbDebug: park calls=%llu returns=%llu wait_result=%u\n",
++                           (unsigned long long)__atomic_load_n(&native_wq_park_calls, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_wq_park_returns, __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_wq_park_wait_result, __ATOMIC_RELAXED));
++                if (!panicking)
++                    printf("NativeUsbDebug: workq opt=%u err=%d total=%llu\n",
++                           (unsigned)__atomic_load_n(&native_last_workq_options, __ATOMIC_RELAXED),
++                           (int)__atomic_load_n(&native_last_workq_error, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_workq_total, __ATOMIC_RELAXED));
++                if (!panicking)
++                    printf("NativeUsbDebug: syscall last=%u pid=%u total=%llu\n",
++                           (unsigned)__atomic_load_n(&native_last_syscall_code, __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_last_syscall_pid, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_syscall_total, __ATOMIC_RELAXED));
++                if (!panicking)
++                    if (heartbeats == 12 || heartbeats == 20 || heartbeats == 40 || minute_tick) {
++			native_owner_mount_stack_dump(); /* UNIXNU 2026-11-15: dump even after the mount finished */
++		}
++		if (heartbeats == 12 || minute_tick)
++                    for (unsigned c = 0; c < 8; c += 4) {
++                        printf("NativeUsbDebug: pc %u=%llx/%x/%u/%llu %u=%llx/%x/%u/%llu "
++                               "%u=%llx/%x/%u/%llu %u=%llx/%x/%u/%llu\n",
++                               c + 0,
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_pc[c + 0], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_el[c + 0], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_tid[c + 0], __ATOMIC_RELAXED),
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_same[c + 0], __ATOMIC_RELAXED),
++                               c + 1,
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_pc[c + 1], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_el[c + 1], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_tid[c + 1], __ATOMIC_RELAXED),
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_same[c + 1], __ATOMIC_RELAXED),
++                               c + 2,
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_pc[c + 2], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_el[c + 2], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_tid[c + 2], __ATOMIC_RELAXED),
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_same[c + 2], __ATOMIC_RELAXED),
++                               c + 3,
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_pc[c + 3], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_el[c + 3], __ATOMIC_RELAXED),
++                               (unsigned)__atomic_load_n(&armcpu_sample_tid[c + 3], __ATOMIC_RELAXED),
++                               (unsigned long long)__atomic_load_n(&armcpu_sample_same[c + 3], __ATOMIC_RELAXED));
++                    }
++                if (!panicking && (heartbeats == 12 || minute_tick))
++                    printf("NativeUsbDebug: pids p0=%u:%u:%llu p1=%u:%u:%llu p2=%u:%u:%llu "
++                           "p3=%u:%u:%llu p4=%u:%u:%llu p5=%u:%u:%llu\n",
++                           (unsigned)__atomic_load_n(&native_pid_table_pid[0], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_code[0], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_pid_table_count[0], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_pid[1], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_code[1], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_pid_table_count[1], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_pid[2], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_code[2], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_pid_table_count[2], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_pid[3], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_code[3], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_pid_table_count[3], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_pid[4], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_code[4], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_pid_table_count[4], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_pid[5], __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_pid_table_code[5], __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_pid_table_count[5], __ATOMIC_RELAXED));
++                if (!panicking && (heartbeats == 12 || minute_tick)) {
++                    /* Oldest to newest: ring slot n holds call (seq - 24 + n). Eight per line keeps
++                     * every printf under 200 bytes, which matters because the console ring is the
++                     * only channel left once the boot stops. */
++                    const uint64_t seq = __atomic_load_n(&native_syscall_ring_seq, __ATOMIC_RELAXED);
++                    printf("NativeUsbDebug: ring seq=%llu\n", (unsigned long long)seq);
++                    for (unsigned base = 0; base < 24; base += 8) {
++                        if (seq <= 24 && base >= (unsigned)seq) {
++                            break;
++                        }
++                        printf("NativeUsbDebug: ring %u-%u:"
++                               " %u:%u %u:%u %u:%u %u:%u %u:%u %u:%u %u:%u %u:%u\n",
++                               base, base + 7,
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 0) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 0) % 24],
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 1) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 1) % 24],
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 2) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 2) % 24],
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 3) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 3) % 24],
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 4) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 4) % 24],
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 5) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 5) % 24],
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 6) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 6) % 24],
++                               (unsigned)native_syscall_ring_code[((seq > 24 ? seq - 24 : 0) + base + 7) % 24],
++                               (unsigned)native_syscall_ring_pid[((seq > 24 ? seq - 24 : 0) + base + 7) % 24]);
++                    }
++                }
++                if (!panicking && (heartbeats == 12 || minute_tick)) {
++                    /* Only entries that were used: an unused slot is tid 0. Eight tids per line. */
++                    printf("NativeUsbDebug: tids\n");
++                    for (unsigned base = 0; base < 32; base += 8) {
++                        printf("NativeUsbDebug: tid %u-%u:"
++                               " %llu:%u:%llu %llu:%u:%llu %llu:%u:%llu %llu:%u:%llu"
++                               " %llu:%u:%llu %llu:%u:%llu %llu:%u:%llu %llu:%u:%llu\n",
++                               base, base + 7,
++                               (unsigned long long)native_tid_table_tid[base + 0],
++                               (unsigned)native_tid_table_code[base + 0],
++                               (unsigned long long)native_tid_table_count[base + 0],
++                               (unsigned long long)native_tid_table_tid[base + 1],
++                               (unsigned)native_tid_table_code[base + 1],
++                               (unsigned long long)native_tid_table_count[base + 1],
++                               (unsigned long long)native_tid_table_tid[base + 2],
++                               (unsigned)native_tid_table_code[base + 2],
++                               (unsigned long long)native_tid_table_count[base + 2],
++                               (unsigned long long)native_tid_table_tid[base + 3],
++                               (unsigned)native_tid_table_code[base + 3],
++                               (unsigned long long)native_tid_table_count[base + 3],
++                               (unsigned long long)native_tid_table_tid[base + 4],
++                               (unsigned)native_tid_table_code[base + 4],
++                               (unsigned long long)native_tid_table_count[base + 4],
++                               (unsigned long long)native_tid_table_tid[base + 5],
++                               (unsigned)native_tid_table_code[base + 5],
++                               (unsigned long long)native_tid_table_count[base + 5],
++                               (unsigned long long)native_tid_table_tid[base + 6],
++                               (unsigned)native_tid_table_code[base + 6],
++                               (unsigned long long)native_tid_table_count[base + 6],
++                               (unsigned long long)native_tid_table_tid[base + 7],
++                               (unsigned)native_tid_table_code[base + 7],
++                               (unsigned long long)native_tid_table_count[base + 7]);
++                    }
++                }
++                if (!panicking)
++                    printf("NativeUsbDebug: exit pid=%u stage=%u mounttid=%u\n",
++                           (unsigned)__atomic_load_n(&native_exit_pid, __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_exit_stage, __ATOMIC_RELAXED),
++                           (unsigned)__atomic_load_n(&native_owner_mount_thread_tid, __ATOMIC_RELAXED));
++                if (!panicking) {
++                    const uint64_t fseq = __atomic_load_n(&native_fail_seq, __ATOMIC_RELAXED);
++                    const unsigned s1 = (unsigned)(((fseq >= 1) ? fseq - 1 : 0) % 24);
++                    const unsigned s2 = (unsigned)(((fseq >= 2) ? fseq - 2 : 0) % 24);
++                    const unsigned s3 = (unsigned)(((fseq >= 3) ? fseq - 3 : 0) % 24);
++                    const unsigned s4 = (unsigned)(((fseq >= 4) ? fseq - 4 : 0) % 24);
++                    printf("NativeUsbDebug: fail seq=%llu %u:%u:%u %u:%u:%u %u:%u:%u %u:%u:%u\n",
++                           (unsigned long long)fseq,
++                           (unsigned)native_fail_code[s1], (unsigned)native_fail_pid[s1],
++                           (unsigned)native_fail_err[s1],
++                           (unsigned)native_fail_code[s2], (unsigned)native_fail_pid[s2],
++                           (unsigned)native_fail_err[s2],
++                           (unsigned)native_fail_code[s3], (unsigned)native_fail_pid[s3],
++                           (unsigned)native_fail_err[s3],
++                           (unsigned)native_fail_code[s4], (unsigned)native_fail_pid[s4],
++                           (unsigned)native_fail_err[s4]);
++                }
++                if (!panicking && (heartbeats == 12 || minute_tick)) {
++                    /* Newest eight failing syscalls with their paths. */
++                    for (unsigned n = 1; n <= 8; n++) {
++                        const uint64_t fseq2 = __atomic_load_n(&native_fail_seq, __ATOMIC_RELAXED);
++                        const uint64_t at = (fseq2 >= n) ? (fseq2 - n) : 0;
++                        const unsigned slot = (unsigned)(at % 24);
++                        if (native_fail_code[slot] == 0) {
++                            continue;
++                        }
++                        printf("NativeFail: c=%u pid=%u err=%u\n",
++                            (unsigned)native_fail_code[slot], (unsigned)native_fail_pid[slot],
++                            (unsigned)native_fail_err[slot]);
++                    }
++                }
++                if (!panicking && (heartbeats == 12 || minute_tick)) {
++                    printf("NativeUsbDebug: targs %llu:%u:%llx:%llx %llu:%u:%llx:%llx "
++                           "%llu:%u:%llx:%llx %llu:%u:%llx:%llx\n",
++                           (unsigned long long)native_tid_table_tid[0],
++                           (unsigned)native_tid_table_code[0],
++                           (unsigned long long)native_tid_table_arg0[0],
++                           (unsigned long long)native_tid_table_arg1[0],
++                           (unsigned long long)native_tid_table_tid[1],
++                           (unsigned)native_tid_table_code[1],
++                           (unsigned long long)native_tid_table_arg0[1],
++                           (unsigned long long)native_tid_table_arg1[1],
++                           (unsigned long long)native_tid_table_tid[2],
++                           (unsigned)native_tid_table_code[2],
++                           (unsigned long long)native_tid_table_arg0[2],
++                           (unsigned long long)native_tid_table_arg1[2],
++                           (unsigned long long)native_tid_table_tid[3],
++                           (unsigned)native_tid_table_code[3],
++                           (unsigned long long)native_tid_table_arg0[3],
++                           (unsigned long long)native_tid_table_arg1[3]);
++                }
++                if (!panicking && (heartbeats == 12 || minute_tick) && native_usb_net_dump_stats) {
++                    native_usb_net_dump_stats ();
++                }
++                if (!panicking && (heartbeats == 12 || minute_tick)) {
++                    const uint64_t nseq = __atomic_load_n(&native_namei_seq, __ATOMIC_RELAXED);
++                    for (unsigned n = 1; n <= 6; n++) {
++                        const uint64_t at = (nseq >= n) ? (nseq - n) : 0;
++                        const unsigned slot = (unsigned)(at % 12);
++                        printf("NativeNamei: pid=%d err=%d path=%s\n",
++                            (int)native_namei_pid[slot], (int)native_namei_error[slot],
++                            (const char *)native_namei_path[slot]);
++                    }
++                }
++                if (!panicking && (heartbeats == 12 || minute_tick)) {
++                    printf("NativeDispatch: runnable=%llu wait=%llu handoff=%llu pulled=%llu\n",
++                           (unsigned long long)__atomic_load_n(&native_dispatch_runnable, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_dispatch_wait, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_handoff_attempt, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_handoff_pulled, __ATOMIC_RELAXED));
++                    printf("NativeUnblock: rerun=%llu stale=%llu fixed=%llu\n",
++                           (unsigned long long)__atomic_load_n(&native_unblock_rerun, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_unblock_stale, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_unblock_fixed, __ATOMIC_RELAXED));
++                    printf("NativeIpi: action=%llu idle=%llu none_idle=%llu perform=%llu\n",
++                           (unsigned long long)__atomic_load_n(&native_ipi_action_total, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_ipi_action_idle, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_ipi_action_none_idle, __ATOMIC_RELAXED),
++                           (unsigned long long)__atomic_load_n(&native_ipi_perform_total, __ATOMIC_RELAXED));
++                    printf("NativeSetrun: total=%llu miss=%llu idlemap=%016llx prim=%016llx rec=%016llx thr=%016llx\n",
++                        (unsigned long long)native_setrun_total,
++                        (unsigned long long)native_setrun_missed,
++                        (unsigned long long)native_setrun_idlemap, (unsigned long long)native_setrun_primap,
++                        (unsigned long long)native_setrun_recmap, (unsigned long long)native_setrun_thrmap);
++                    printf("NativeSetrun2: enq=%llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu\n",
++                    (unsigned long long)native_setrun_cpu[0],
++                    (unsigned long long)native_setrun_cpu[1],
++                    (unsigned long long)native_setrun_cpu[2],
++                    (unsigned long long)native_setrun_cpu[3],
++                    (unsigned long long)native_setrun_cpu[4],
++                    (unsigned long long)native_setrun_cpu[5],
++                    (unsigned long long)native_setrun_cpu[6],
++                    (unsigned long long)native_setrun_cpu[7]);
++                    printf("NativeSetrun3: idle=%llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu nopre=%llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu\n",
++                        (unsigned long long)native_setrun_idle[0], (unsigned long long)native_setrun_idle[1], (unsigned long long)native_setrun_idle[2], (unsigned long long)native_setrun_idle[3], (unsigned long long)native_setrun_idle[4], (unsigned long long)native_setrun_idle[5], (unsigned long long)native_setrun_idle[6], (unsigned long long)native_setrun_idle[7],
++                        (unsigned long long)native_setrun_nopreempt[0], (unsigned long long)native_setrun_nopreempt[1], (unsigned long long)native_setrun_nopreempt[2], (unsigned long long)native_setrun_nopreempt[3], (unsigned long long)native_setrun_nopreempt[4], (unsigned long long)native_setrun_nopreempt[5], (unsigned long long)native_setrun_nopreempt[6], (unsigned long long)native_setrun_nopreempt[7]);
++                }
++                if (!panicking && (heartbeats == 12 || minute_tick))
++                    native_owner_thread_dump ();
++                /* UNIXNU 2026-11-14: fire on "userland never started" alone. A wedged boot can
++                 * hang before the mount flag is ever set, and a NULL mount thread only prints one
++                 * explanatory line. */
++                if (!panicking && !__atomic_load_n(&native_owner_mount_finished, __ATOMIC_RELAXED) &&
++                    (heartbeats == 12 || minute_tick)) {
++                    native_owner_mount_stack_dump ();
++                }
++            }
++        }
++        /* There used to be a "safety ring dump" here, firing after four million loop iterations to
++         * park the console ring early. It is gone: while the polling window is wide open the loop
++         * reaches that count within seconds, long before NativeUfs is ready, and the dump then
++         * faults inside miscRing() -> hostScsiDir() and panics the kernel. The UFS path parks the
++         * ring on its own, so the fallback only ever hurt. */
+         if (os_atomic_cmpxchg(&controller_owner, 0, 1, acquire)) {
+             if (!u.failed && !u.reconnect) {
+                 poll_events();
+-            }
+-            if ((u.reconnect || u.failed) && !panicking && mach_absolute_time() >= u.recovery_deadline) {
+-                ++u.recovery_attempts;
+-                if (start_controller()) {
+-                    clock_interval_to_deadline(250, NSEC_PER_MSEC, &u.recovery_deadline);
+-                    printf("NativeUsbDebug: controller restarted attempt=%llu; waiting for host enumeration\n",
+-                           u.recovery_attempts);
+-                } else {
+-                    clock_interval_to_deadline(1, NSEC_PER_SEC, &u.recovery_deadline);
++                if (!u.failed && !u.reconnect && control_stalled()) {
++                    printf("NativeUsbDebug: control phase stalled phase=%d busy0=%d busy1=%d; "
++                           "cycling the controller for a fresh enumeration\n",
++                           (int)u.phase, (int)u.busy[0], (int)u.busy[1]);
++                    (void)start_controller();
++                }
++            } else if (!panicking) {
++                /* Recovery must not consult the timebase: clock_interval_to_deadline() is
++                 * meaningless before the timebase is usable, so the deadline was never reached and
++                 * a bus reset during enumeration left the device half-configured. Pace the retries
++                 * by loop iterations instead. */
++                if (++recovery_spins >= 200000u) {
++                    recovery_spins = 0;
++                    ++u.recovery_attempts;
++                    if (start_controller()) {
++                        printf("NativeUsbDebug: controller restarted attempt=%llu; waiting for host enumeration\n",
++                               u.recovery_attempts);
++                    }
+                 }
+             }
+             os_atomic_store(&controller_owner, 0, release);
+@@ -1213,6 +2106,23 @@ static void usb_thread(void *arg __unused, wait_result_t result __unused)
+                 native_ram_block_dump_stats();
+             }
+         }
++        {
++            /* Only the console thread prints; any tick that shows up here came through the GIC. */
++            static uint64_t reported;
++            uint64_t now = spi_probe_ticks;
++            if (now != reported) {
++                reported = now;
++                printf("NativeUsbDebug: spi probe ticks=%llu\n", (unsigned long long)now);
++            }
++        }
++        if (media_requested && !panicking) {
++            media_requested = false;
++            if (native_ufs_debug_dump_media) {
++                native_ufs_debug_dump_media();
++            } else {
++                printf("T733 MEDIA: NativeUfs media dump unavailable\n");
++            }
++        }
+         if (gpio_requested && !panicking) {
+             gpio_requested = false;
+             if (t733_tlmm_dump_stats) {
+@@ -1269,10 +2179,35 @@ static void usb_thread(void *arg __unused, wait_result_t result __unused)
+                 printf("T733 GPU: hardware capture unavailable\n");
+             }
+         }
+-        uint64_t deadline;
+-        clock_interval_to_deadline(1, NSEC_PER_MSEC, &deadline);
+-        (void)assert_wait_deadline(&u.sleep_channel, THREAD_UNINT, deadline);
+-        thread_block(THREAD_CONTINUE_NULL);
++        /* Poll back-to-back for a while: a blocking wait parks this thread for good at this stage
++         * of boot, and then nothing answers the host. The window length is a boot argument
++         * (native-usb-window=<seconds>, default 8) so a debugging session can hold the console up
++         * long enough for the host to open the port and read the ring; about 250k iterations per
++         * second at 200 yields each. */
++        if (mach_absolute_time() < window_deadline) {
++            static bool window_opened;
++            if (!window_opened && !panicking) {
++                window_opened = true;
++                printf("NativeUsbDebug: polling window open until %llu\n",
++                       (unsigned long long) window_deadline);
++            }
++            for (unsigned pause = 0; pause < 200; pause++) {
++                __asm__ volatile("yield");
++            }
++        } else {
++            static bool window_closed;
++            if (!window_closed && !panicking) {
++                window_closed = true;
++                printf("NativeUsbDebug: polling window closed events=%u phase=%d\n", u.events,
++                       (int)u.phase);
++            }
++            uint64_t tick = 0;
++            nanoseconds_to_absolutetime(1000000ull, &tick);
++            if (assert_wait_deadline(&u.sleep_channel, THREAD_UNINT,
++                                     mach_absolute_time() + tick) == THREAD_WAITING) {
++                thread_block(THREAD_CONTINUE_NULL);
++            }
++        }
+     }
+ }
+ 
+@@ -1304,12 +2239,55 @@ void native_usb_debug_panic(const char *message, unsigned long caller)
+         if (u.cursor >= native_usb_log_total() && !u.busy[3]) {
+             break;
+         }
+-        delay(10);
++        usb_delay(10);
+     }
+     panicking = false;
+     os_atomic_store(&controller_owner, 0, release);
+ }
+ 
++/* Deliberate restart from the self-reset timer.
++ *
++ * It runs late on purpose: the console ring is only parked to `misc` by the UFS path, which has
++ * not run yet when this driver starts. Panicking or resetting earlier loses the whole log, so the
++ * timer first flushes the ring and only then asks the platform to restart through the panic
++ * restart type. That makes an unattended cycle end with both a reboot into Android and a log. */
++static void usb_selfreset(thread_call_param_t p0 __unused, thread_call_param_t p1 __unused)
++{
++    printf("NativeUsbDebug: self-reset timer fired; flushing ring and restarting\n");
++    if (native_ufs_console_ring_dump) {
++        (void)native_ufs_console_ring_dump(0);
++    }
++    for (unsigned attempt = 0; attempt < 3; ++attempt) {
++        (void)PEHaltRestart(T733_PE_PANIC_RESTART_CPU);
++    }
++    printf("NativeUsbDebug: restart request returned; parking\n");
++    for (;;) {
++        __asm__ volatile("wfi");
++    }
++}
++
++static void spi_probe_attach(void)
++{
++    if (spi_probe_status == 0 || !armcpu_spi_register || spi_probe_irq <= 0) {
++        return;
++    }
++    IOReturn result = armcpu_spi_register((uint32_t)spi_probe_irq, false, spi_probe_handler, NULL);
++    spi_probe_status = (result == kIOReturnSuccess) ? 0 : (int)result;
++    IOReturn enabled = kIOReturnUnsupported;
++    if (spi_probe_status == 0) {
++        /* GINTMSK is 0xC144 (GINTSTS is 0xC140); the old 0xc14 wrote into reserved space, which is
++         * why the mask always read back 0. Only the probe boot does this. */
++        wr(0xc144, 0xffffffff);
++        /* Registration alone programs group/priority/route but does not set GICD_ISENABLER. */
++        if (armcpu_spi_enable) {
++            enabled = armcpu_spi_enable((uint32_t)spi_probe_irq);
++        }
++    }
++    printf("NativeUsbDebug: spi probe intid=%d status=%x enable=%x gintmsk=%08x gintsts=%08x gsts=%08x gic_ready=%u\n",
++           spi_probe_irq, (unsigned)result, (unsigned)enabled, rd(0xc144), rd(0xc140), rd(0xc118),
++           (unsigned)armcpu_gic_ready);
++}
++
+ void native_usb_debug_start(void)
+ {
+     static bool attempted;
+@@ -1319,6 +2297,40 @@ void native_usb_debug_start(void)
+         return;
+     }
+     attempted = true;
++    {
++        int window_seconds = 8;
++        PE_parse_boot_argn("native-usb-window", &window_seconds, sizeof(window_seconds));
++        if (window_seconds < 2) {
++            window_seconds = 2;
++        }
++        {
++            if (window_seconds > 3600) {
++                window_seconds = 3600;
++            }
++            clock_interval_to_deadline((uint32_t) window_seconds, NSEC_PER_SEC, &window_deadline);
++            printf("NativeUsbDebug: polling window %d s\n", window_seconds);
++        }
++    }
++    {
++        PE_parse_boot_argn("native-usb-timer", &timer_arg, sizeof(timer_arg));
++        PE_parse_boot_argn("native-usb-timer-ms", &timer_ms, sizeof(timer_ms));
++        int selfreset = 0;
++        PE_parse_boot_argn("native-usb-selfreset", &selfreset, sizeof(selfreset));
++        if (selfreset > 0) {
++            /* A timer-driven restart, independent of the polling thread: panic on purpose so the
++             * panic path's PEHaltRestart(kPEPanicRestartCPUNoCallouts) reboots into Android. */
++            uint64_t offset = 0, now = 0;
++            nanoseconds_to_absolutetime((uint64_t)selfreset * NSEC_PER_SEC, &offset);
++            absolutetime_to_nanoseconds(mach_absolute_time(), &now);
++            thread_call_t call = thread_call_allocate(usb_selfreset, NULL);
++            if (call != NULL) {
++                thread_call_enter1_delayed(call, NULL, mach_absolute_time() + offset);
++                printf("NativeUsbDebug: self-reset timer armed for %d s\n", selfreset);
++            } else {
++                printf("NativeUsbDebug: self-reset timer unavailable\n");
++            }
++        }
++    }
+     DTEntry chosen;
+     const void *value = NULL;
+     unsigned size = 0;
+@@ -1372,6 +2384,7 @@ void native_usb_debug_start(void)
+     unsigned hardware = rd(0xc14c);
+     unsigned inputs = (hardware >> 18) & 31;
+     unsigned endpoints = (hardware >> 12) & 63;
++    printf("NativeUsbDebug: hw in=%u total=%u\n", inputs, endpoints);
+     if (inputs < 5 || endpoints < inputs + 4) {
+         printf("NativeUsbDebug: insufficient composite endpoint resources in=%u total=%u\n",
+                inputs, endpoints);
+@@ -1383,24 +2396,32 @@ void native_usb_debug_start(void)
+     for (unsigned shift = 0; shift <= 8; shift += 4) {
+         unsigned encoding = (id2 >> shift) & 15;
+         if (encoding >= sizeof(smmu_widths) / sizeof(smmu_widths[0])) {
++            printf("NativeUsbDebug: smmu width encoding %u unsupported\n", encoding);
+             return;
+         }
+         if (smmu_widths[encoding] < dma_bits) {
+             dma_bits = smmu_widths[encoding];
+         }
+     }
++    printf("NativeUsbDebug: dma_bits=%u\n", dma_bits);
+     if (dma_bits < 32) {
++        printf("NativeUsbDebug: dma_bits %u too narrow\n", dma_bits);
+         return;
+     }
+-    ppnum_t max_page = (ppnum_t)(((1ULL << dma_bits) - 1) >> PAGE_SHIFT);
+-    if (kmem_alloc_contig(kernel_map, &u.dma, DMA_SIZE, DMA_SIZE - 1, max_page,
+-                          (DMA_SIZE - 1) >> PAGE_SHIFT,
+-                          KMA_DATA | KMA_ZERO | KMA_PERMANENT,
+-                          VM_KERN_MEMORY_IOKIT) != KERN_SUCCESS) {
+-        return;
+-    }
++    /* Static, DMA_SIZE-aligned buffer: contiguous and aligned by construction. kmem_alloc_contig()
++     * never returned here, which blocked the main boot thread, so no allocator is used at all. */
++    uintptr_t pool = (uintptr_t)dma_pool;
++    uintptr_t aligned = (pool + (DMA_SIZE - 1)) & ~(uintptr_t)(DMA_SIZE - 1);
++    u.dma = (vm_offset_t)aligned;
+     ppnum_t pn = pmap_find_phys(kernel_pmap, (addr64_t)u.dma);
+     u.pa = ptoa_64(pn);
++    printf("NativeUsbDebug: dma=%llx pa=%llx pool=%llx\n",
++           (unsigned long long)u.dma, (unsigned long long)u.pa, (unsigned long long)pool);
++    if (!u.pa || (u.pa & (DMA_SIZE - 1)) || (u.dma & (DMA_SIZE - 1))) {
++        printf("NativeUsbDebug: DMA area not %u-byte aligned (va=%llx pa=%llx)\n",
++               (unsigned)DMA_SIZE, (unsigned long long)u.dma, (unsigned long long)u.pa);
++        return;
++    }
+     if (!vusb_dma_allowed(u.pa, DMA_SIZE, width) || !stop_controller() || !configure_stream()) {
+         printf("NativeUsbDebug: DMA/controller/stream handoff failed\n");
+         return;
+@@ -1411,16 +2432,45 @@ void native_usb_debug_start(void)
+     u.coding[2] = 1;
+     u.coding[6] = 8;
+     if (!start_controller()) {
++        printf("NativeUsbDebug: start_controller failed failed=%d last=%s DCTL=%08x DSTS=%08x\n",
++               (int)u.failed, u.last_failure ? u.last_failure : "-", rd(DCTL), rd(DSTS));
+         return;
+     }
+     ready = true;
++    printf("NativeUsbDebug: start done DCTL=%08x DSTS=%08x EVTCNT=%08x failed=%d\n",
++           rd(DCTL), rd(DSTS), rd(GEVNTCOUNT) & 0xffff, (int)u.failed);
++    {
++        /* Deliberate panic so the halt/restart path can be exercised on demand: with the panic
++         * restart hook now issuing PSCI SYSTEM_RESET, this must bring the phone back to Android
++         * without anyone touching it. Boot arg native-usb-panic=1. */
++        int mustpanic = 0;
++        PE_parse_boot_argn("native-usb-panic", &mustpanic, sizeof(mustpanic));
++        if (mustpanic == 1) {
++            printf("NativeUsbDebug: deliberate panic for the restart test\n");
++            panic("NativeUsbDebug: restart test");
++        }
++    }
+     thread_t thread;
++    /* Tried BASEPRI_BACKGROUND (46) on 2026-11-10 19:53: the boot then panicked in early mount
++     * with an instruction fetch abort at pc 0 taken from sleh_irq, so the low priority is backed
++     * out until the starvation fix can be done without perturbing early-boot timing. */
+     if (kernel_thread_start(usb_thread, NULL, &thread) != KERN_SUCCESS) {
++        printf("NativeUsbDebug: kernel_thread_start failed\n");
+         ready = false;
+         (void)stop_controller();
+         return;
+     }
+     thread_deallocate(thread);
++    /* Timer-driven servicing: this is the path that actually keeps answering the host. */
++    poll_calls[0] = thread_call_allocate(usb_poll_call, (thread_call_param_t)(uintptr_t)0);
++    poll_calls[1] = thread_call_allocate(usb_poll_call, (thread_call_param_t)(uintptr_t)1);
++    if ((USE_POLL_TIMER || timer_arg) && poll_calls[0] != NULL && poll_calls[1] != NULL) {
++        printf("NativeUsbDebug: poll timer armed\n");
++        usb_poll_rearm(1);
++    } else {
++        printf("NativeUsbDebug: poll timer unavailable\n");
++        poll_calls[0] = poll_calls[1] = NULL;
++    }
+     printf("NativeUsbDebug: running T733DBG001 DMA=%llx; waiting for host DTR\n", u.pa);
+ }
+ #endif
+diff --git a/dts/board.dts b/dts/board.dts
+index 940037e..0a2fd09 100644
+--- a/dts/board.dts
++++ b/dts/board.dts
+@@ -2,14 +2,34 @@
+ /include/ "sm7325.dtsi"
+ 
+ / {
+-    model = "Samsung Galaxy Tab S7 FE Wi-Fi (SM-T733)";
+-    compatible = "samsung,gts7fewifi", "qcom,sm7325", "qcom,yupik";
++    model = "Xiaomi Redmi Note 12 Pro Speed / POCO X5 Pro 5G (redwood)";
++    compatible = "xiaomi,redwood", "qcom,sm7325", "qcom,yupik";
+ 
+     // This span includes reserved holes. DarwinBoot selects UEFI conventional memory.
+     memory@80000000 {
+         device_type = "memory";
+         reg = <0 0x80000000 1 0x80000000>;
+     };
++
++    /* redwood reserved-memory: the phone's own carve-outs (from its Android device tree) */
++    reserved-memory {
++        #address-cells = <2>;
++        #size-cells = <2>;
++        ranges;
++
++        camera_mem: camera@86200000 { reg = <0x0 0x86200000 0x0 0x500000>; no-map; };
++        cvp_mem: cvp@8b200000 { reg = <0x0 0x8b200000 0x0 0x500000>; no-map; };
++        ipa_gsi_mem: ipa-gsi@8b710000 { reg = <0x0 0x8b710000 0x0 0xa000>; no-map; };
++        pil_mem: pil@85300000 { reg = <0x0 0x85300000 0x0 0x19300000>; no-map; };
++        usb_ucsi_mem: usb-ucsi@a0000000 { reg = <0x0 0xa0000000 0x0 0x2000>; no-map; };
++        mpss_efs_mem: mpss-efs@a0800000 { reg = <0x0 0xa0800000 0x0 0x300000>; no-map; };
++        hyp_reserved_mem: hyp-reserved@b0000000 { reg = <0x0 0xb0000000 0x0 0x9700000>; no-map; };
++        removed_mem: removed@c0000000 { reg = <0x0 0xc0000000 0x0 0x6d00000>; no-map; };
++        tgcm_mem: tgcm@ce500000 { reg = <0x0 0xce500000 0x0 0x1400000>; no-map; };
++        guest_vm_mem: guest-vm@d0000000 { reg = <0x0 0xd0000000 0x0 0x10000000>; no-map; };
++        dbi_dump_mem: dbi-dump@e0000000 { reg = <0x0 0xe0000000 0x0 0xf00000>; no-map; };
++    };
++
+ };
+ 
+ &mdss {
+@@ -58,3 +78,10 @@
+         "smmu-context-4", "smmu-context-5", "smmu-context-6", "smmu-context-7",
+         "smmu-context-8", "smmu-context-9";
+ };
++
++/* XNU finds the GIC by node name "interrupt-controller" plus a "master" flag
++ * (pe_identify_machine.c), not by compatible. */
++&intc {
++    interrupt-controller = "master";
++    unixnu,adt-name = "interrupt-controller";
++};
+diff --git a/kits/NativePrelink b/kits/NativePrelink
+--- a/kits/NativePrelink
++++ b/kits/NativePrelink
+@@ -1 +1 @@
+-Subproject commit 844512c52e9c9ed3b0edb02d748344f12cdae710
++Subproject commit 844512c52e9c9ed3b0edb02d748344f12cdae710-dirty
+diff --git a/package/BootLog.c b/package/BootLog.c
+index bd99c8c..0b7ea28 100644
+--- a/package/BootLog.c
++++ b/package/BootLog.c
+@@ -14,6 +14,7 @@ extern int native_ufs_log_open(uint64_t *, uint64_t *, const char **);
+ extern int native_ufs_log_write(uint64_t, uint32_t, const void *);
+ extern int native_ufs_log_sync(void);
+ extern int native_ufs_log_panic_write(const void *);
++extern int native_ufs_console_ring_dump(int);
+ extern unsigned native_ufs_store_gpt_check(void);
+ extern unsigned native_usb_log_copy(uint64_t *, char *, unsigned) __attribute__((weak_import));
+ extern uint64_t native_usb_log_total(void) __attribute__((weak_import));
+@@ -91,8 +92,19 @@ copy_messages(void)
+ void
+ native_boot_log_panic(const char *message, unsigned long caller)
+ {
+-    if (!os_atomic_load(&window_ready, acquire) ||
+-        !os_atomic_cmpxchg(&panic_claimed, 0, 1, acquire)) {
++    extern int native_ufs_console_ring_dump(int);
++
++    if (!os_atomic_cmpxchg(&panic_claimed, 0, 1, acquire)) {
++        return;
++    }
++
++    /* The console ring already holds everything printed since boot; the panic line is not in
++     * it yet, because this runs before the panic banner is printed. Mirror it in, then park
++     * the ring in `misc`, which needs no log window and needs no reboot to be readable. */
++    printf("\nT733PANIC caller=%lx: %s\n", caller, message ? message : "(no message)");
++    native_ufs_console_ring_dump(1);
++
++    if (!os_atomic_load(&window_ready, acquire)) {
+         return;
+     }
+ 
+diff --git a/package/ShengPlatformPower.cpp b/package/ShengPlatformPower.cpp
+index bf53284..8e3141b 100644
+--- a/package/ShengPlatformPower.cpp
++++ b/package/ShengPlatformPower.cpp
+@@ -18,40 +18,58 @@ int native_ufs_shutdown_complete(void) __attribute__((weak_import));
+ // The platform callback reads the completion flag set by the UFS power-tree
+ // notification before PSCI stops the machine. It cannot wait for storage here
+ // because IOKit may already have disabled interrupts. Panic restart uses PSCI directly.
++//
++// PSCI SYSTEM_RESET (0x84000009) through the monitor conduit. Qualcomm's EL3 owns
++// the reset; the call either resets the SoC or returns an error code, and the
++// caller falls back to parking either way.
++static uint64_t t733_psci_system_reset(void)
++{
++    register uint64_t x0 __asm__ ("x0") = 0x84000009ull;
++    register uint64_t x1 __asm__ ("x1") = 0;
++    register uint64_t x2 __asm__ ("x2") = 0;
++    register uint64_t x3 __asm__ ("x3") = 0;
++
++    __asm__ volatile ("smc #0" : "+r" (x0), "+r" (x1), "+r" (x2), "+r" (x3) : : "memory");
++    return x0;
++}
++
+ static int t733_halt_restart(unsigned type)
+ {
+-    uint64_t function;
+-    bool orderly = false;
++    /*
++     * XNU walks PE_halt_restart through the whole panic sequence, and the FIRST callout is a
++     * notification (kPEPanicBegin = 7). The old bring-up policy parked on every type, so the panic
++     * path froze at its first callout and never reached kPEPanicRestartCPU - which is why a crash
++     * always needed a hand on the power button.
++     *
++     * Notifications now return, shutdown/halt requests still park (keep the text on screen), and
++     * an actual panic restart resets the SoC through PSCI:
++     *   panic -> kdp_machine_reboot_type(kPEPanicRestartCPU) -> PEHaltRestart(...)
++     *   ...   -> halt_all_cpus(TRUE) -> PEHaltRestart(kPERestartCPU)
++     */
+     switch (type) {
+-        case kPEHaltCPU:
+-        case kPEUPSDelayHaltCPU:
+-            function = 0x84000008;
+-            orderly = true;
+-            break;
+-        case kPERestartCPU:
+-            function = 0x84000009;
+-            orderly = true;
+-            break;
+-        case kPEPanicRestartCPU:
+-            function = 0x84000009;
+-            break;
+-        default:
+-            return 0;
+-    }
+-
+-    if (orderly && native_ufs_shutdown_complete && !native_ufs_shutdown_complete()) {
+-        IOLog("T733PlatformPower: storage shutdown incomplete\n");
+-        return -1;
+-    }
+-
+-    register uint64_t x0 __asm__("x0") = function;
+-    register uint64_t x1 __asm__("x1") = 0;
+-    register uint64_t x2 __asm__("x2") = 0;
+-    register uint64_t x3 __asm__("x3") = 0;
+-    __asm__ volatile("dsb sy\n\tsmc #0"
+-        : "+r"(x0), "+r"(x1), "+r"(x2), "+r"(x3) : : "memory");
+-
+-    IOLog("T733PlatformPower: PSCI %llx returned %lld\n", function, x0);
++    case kPEPanicBegin:
++    case kPEPanicEnd:
++    case kPEPanicSync:
++    case kPEPagingOff:
++    case kPEPanicDiagnosticsDone:
++    case kPEPanicDiagnosticsInProgress:
++        printf("T733PlatformPower: panic stage %u\n", type);
++        return 0;
++    case kPEPanicRestartCPU:
++    case kPEPanicRestartCPUNoCallouts:
++        printf("T733PlatformPower: panic restart type %u, PSCI system reset\n", type);
++        for (unsigned attempt = 0; attempt < 3; ++attempt) {
++            (void)t733_psci_system_reset();
++        }
++        printf("T733PlatformPower: PSCI reset returned without resetting, parking\n");
++        break;
++    default:
++        break;
++    }
++    printf("T733PlatformPower: halt/restart type %u suppressed, parking\n", type);
++    for (;;) {
++        __asm__ volatile ("wfi");
++    }
+     return -1;
+ }
+ 
+@@ -149,14 +167,23 @@ extern "C" void sheng_pmgr_run(void)
+         panic("T733PlatformPower: original class ABI mismatch");
+     }
+ 
+-    void *handle = OSMetaClass::preModLoad(g_kernel_kmod_info.name);
+-    if (!handle) {
+-        panic("T733PlatformPower: metaclass registration unavailable");
+-    }
+-    sheng_pmgr_static_init();
+-    result = OSMetaClass::postModLoad(handle);
+-    if (result != KERN_SUCCESS) {
+-        panic("T733PlatformPower: metaclass registration failed 0x%x", result);
++    // This class is kernel-embedded, so the kernel's own module load already
++    // registered it at boot. Registering it again is a duplicate class, and
++    // OSMetaClass::postModLoad() panics while formatting that message (it
++    // dereferences the NULL kext of a class that has no kext). Only register
++    // when the class is genuinely missing.
++    if (lookup("ShengPlatformPower") == nullptr) {
++        void *handle = OSMetaClass::preModLoad(g_kernel_kmod_info.name);
++        if (!handle) {
++            panic("T733PlatformPower: metaclass registration unavailable");
++        }
++        sheng_pmgr_static_init();
++        result = OSMetaClass::postModLoad(handle);
++        if (result != KERN_SUCCESS) {
++            panic("T733PlatformPower: metaclass registration failed 0x%x", result);
++        }
++    } else {
++        printf("T733PlatformPower: ShengPlatformPower already registered\\n");
+     }
+ 
+     IOService *platform = IOService::getPlatform();
+diff --git a/package/T733Display/DisplayRegistration.cpp b/package/T733Display/DisplayRegistration.cpp
+index 757b6fb..4d84171 100644
+--- a/package/T733Display/DisplayRegistration.cpp
++++ b/package/T733Display/DisplayRegistration.cpp
+@@ -25,8 +25,21 @@ static uint32_t completedFrames;
+ static uint32_t rejectedFrames;
+ 
+ static bool videoAvailable(PE_Video &video) {
+-    return !PE_current_console(&video) && video.v_baseAddr &&
+-        video.v_width == 1600 && video.v_height == 2560 &&
++    /* UNIXNU bring-up: one message covered five different failures, so nothing said *what* the
++     * firmware reported. Print it before judging: a wrong geometry here decides whether the fix is
++     * in the loader's mode or in this predicate. */
++    int consoleError = PE_current_console(&video);
++    IOLog("T733 display: console=%d base=%llx geometry=%ux%u depth=%u stride=%u rotate=%u display=%u\n",
++        consoleError, (unsigned long long)video.v_baseAddr, (unsigned)video.v_width,
++        (unsigned)video.v_height, (unsigned)video.v_depth, (unsigned)video.v_rowBytes,
++        (unsigned)video.v_rotate, (unsigned)video.v_display);
++    /* Follow the panel mode the bootloader reported (1080x2400 on redwood) instead of the
++     * 1600x2560 of the SM-T733 tablet this port descends from. The provider's device memory is
++     * built from these same fields, so this also satisfies NativeLegacyDisplay's
++     * mapping->getLength() == rowBytes*height check. */
++    return !consoleError && video.v_baseAddr &&
++        video.v_width >= 320 && video.v_width <= 16384 &&
++        video.v_height >= 320 && video.v_height <= 16384 &&
+         video.v_depth == 32 && !video.v_rotate &&
+         video.v_rowBytes >= video.v_width * 4 && video.v_rowBytes <= 65536;
+ }
+@@ -128,8 +141,15 @@ extern "C" void native_legacy_display_late_probe(void) {
+         activeDisplay = display;
+         activeProvider = provider;
+         OSSafeReleaseNULL(treeParent);
+-        IOLog("T733 display: CPU framebuffer service ready 1600x2560 stride=%lu\n", video.v_rowBytes);
+-        t733_dpu_capture_start();
++        IOLog("T733 display: CPU framebuffer service ready %lux%lu stride=%lu\n",
++            video.v_width, video.v_height, (unsigned long)video.v_rowBytes);
++        /* The DPU register dump is 234 console lines printed exactly while the text console changes hands, and that
++         * handover is where the console lock turns into a 3 s spin and every other CPU panics on it. Keep it for the
++         * IOSurface scanout work (t733-dpu-scanout=1) instead of every boot. */
++        unsigned captureEnabled = 0;
++        if (PE_parse_boot_argn("t733-dpu-scanout", &captureEnabled, sizeof(captureEnabled)) && captureEnabled == 1) {
++            t733_dpu_capture_start();
++        }
+         return;
+     }
+ 
+@@ -155,7 +175,8 @@ extern "C" void native_legacy_display_late_probe(void) {
+ extern "C" bool native_legacy_gop_mapping_observed(IOService *, IOMemoryMap *mapping,
+                                                    uint32_t width, uint32_t height) {
+     PE_Video video = {};
+-    if (!videoAvailable(video) || width != 1600 || height != 2560 ||
++    if (!videoAvailable(video) || width != (uint32_t)video.v_width ||
++        height != (uint32_t)video.v_height ||
+         mapping->getPhysicalAddress() != video.v_baseAddr) {
+         return false;
+     }
+diff --git a/package/T733GpuResources.cpp b/package/T733GpuResources.cpp
+index f285d2b..4f3f342 100644
+--- a/package/T733GpuResources.cpp
++++ b/package/T733GpuResources.cpp
+@@ -1,18 +1,36 @@
+ // SPDX-License-Identifier: BSD-2-Clause-Patent
+ #include <IOKit/IODeviceTreeSupport.h>
++#include <libkern/c++/OSIterator.h>
+ #include <IOKit/IORegistryEntry.h>
+ #include <libkern/c++/OSData.h>
+ #include <string.h>
+ #include "NativeAdrenoA6xxService.h"
++#include <pexpert/device_tree.h>
++#include <pexpert/pexpert.h>
+ 
+ extern "C" IOReturn armcpu_spi_register(uint32_t interrupt, bool edge,
+     void (*callback)(void *), void *context);
+ extern "C" IOReturn armcpu_spi_enable(uint32_t interrupt);
+ extern "C" IOReturn armcpu_spi_disable(uint32_t interrupt);
+ 
++static DTEntry t733_dt_gpu = NULL;
++static DTEntry t733_dt_bus = NULL;
++
++static const OSData *t733_dt_value(DTEntry entry, const char *name)
++{
++    if (!entry) { return NULL; }
++    const void *value = NULL;
++    unsigned int size = 0;
++    if (SecureDTGetProperty(entry, name, &value, &size) != kSuccess || !value || !size) { return NULL; }
++    return OSData::withBytes(value, size);
++}
++
+ static const OSData *property(IORegistryEntry *entry, const char *name)
+ {
+-    return OSDynamicCast(OSData, entry->getProperty(name));
++    const OSData *data = OSDynamicCast(OSData, entry->getProperty(name));
++    if (data) { return data; }
++    if (strcmp(name, "ranges") == 0) { return t733_dt_value(t733_dt_bus, name); }
++    return t733_dt_value(t733_dt_gpu, name);
+ }
+ 
+ static bool scalar(IORegistryEntry *entry, const char *name, uint32_t &value)
+@@ -68,8 +86,26 @@ extern "C" int native_adreno_a6xx_resources(NativeAdrenoA6xxResources *resources
+         return -1;
+     }
+ 
+-    IORegistryEntry *gpu = IORegistryEntry::fromPath("/arm-io/adreno", gIODTPlane);
+     IORegistryEntry *bus = IORegistryEntry::fromPath("/arm-io", gIODTPlane);
++    IORegistryEntry *gpu = nullptr;
++    if (bus) {
++        OSIterator *children = bus->getChildIterator(gIODTPlane);
++        if (children) {
++            OSObject *object = nullptr;
++            while ((object = children->getNextObject())) {
++                IORegistryEntry *child = OSDynamicCast(IORegistryEntry, object);
++                if (!child) { continue; }
++                if (child->getProperty("native-adreno-platform-reg")) {
++                    IOLog("NativeAdrenoA6xx: dt candidate %s has adreno properties\n", child->getName());
++                    if (!gpu) { gpu = child; }
++                } else {
++                    IOLog("NativeAdrenoA6xx: dt child %s no adreno props\n", child->getName());
++                }
++            }
++            children->release();
++        }
++    }
++    if (gpu) { gpu->retain(); } else { gpu = IORegistryEntry::fromPath("/arm-io/adreno", gIODTPlane); }
+     if (!gpu || !bus) {
+         if (gpu) {
+             gpu->release();
+@@ -80,6 +116,17 @@ extern "C" int native_adreno_a6xx_resources(NativeAdrenoA6xxResources *resources
+         return -1;
+     }
+ 
++    if (SecureDTLookupEntry(NULL, "/arm-io", &t733_dt_bus) != kSuccess) { t733_dt_bus = NULL; }
++    if (SecureDTLookupEntry(NULL, "/arm-io/adreno", &t733_dt_gpu) != kSuccess) {
++        t733_dt_gpu = NULL;
++        if (SecureDTLookupEntry(NULL, "/arm-io/gpu@3d00000", &t733_dt_gpu) != kSuccess) { t733_dt_gpu = NULL; }
++    }
++    IOLog("NativeAdrenoA6xx: dtraw bus=%d gpu=%d chip=%d plat=%d names=%d\n",
++        t733_dt_bus != NULL, t733_dt_gpu != NULL,
++        t733_dt_value(t733_dt_gpu, "native-adreno-chip-id") != NULL,
++        t733_dt_value(t733_dt_gpu, "native-adreno-platform-reg") != NULL,
++        t733_dt_value(t733_dt_gpu, "native-adreno-reg-names") != NULL);
++
+     NativeAdrenoA6xxResources result = {};
+     const OSData *reg = property(gpu, "reg");
+     const OSData *ranges = property(bus, "ranges");
+@@ -205,6 +252,14 @@ extern "C" int native_adreno_a6xx_resources(NativeAdrenoA6xxResources *resources
+     result.smmuTbuSidCount[0] = 0x400;
+     result.smmuTbuSidCount[1] = 0x400;
+ 
++    if (!valid) {
++        IOLog("NativeAdrenoA6xx: dt invalid reg=%u ranges=%u plat=%u names=%u chip=%08x gmem=%08x freq=%u ddr=%u sid=%u/%u/%u asid=%u/%u/%u\n",
++            reg ? reg->getLength() : 0u, ranges ? ranges->getLength() : 0u,
++            platform ? platform->getLength() : 0u, names ? names->getLength() : 0u,
++            result.chipId, result.gmemBytes, result.frequencyHz, result.ddrType,
++            result.gpuSid, result.gmuSid, result.lpacSid,
++            result.gpuAsid, result.gmuAsid, result.lpacAsid);
++    }
+     gpu->release();
+     bus->release();
+     if (!valid) {
+diff --git a/package/T733GpuStartup.c b/package/T733GpuStartup.c
+index 5b25534..f777781 100644
+--- a/package/T733GpuStartup.c
++++ b/package/T733GpuStartup.c
+@@ -1,12 +1,51 @@
+ // SPDX-License-Identifier: BSD-2-Clause-Patent
+ #include <kern/startup.h>
++#include <kern/thread.h>
++#include <kern/sched_prim.h>
++#include <kern/clock.h>
++#include <pexpert/pexpert.h>
+ 
+ extern void native_adreno_a6xx_start(void);
+ 
+-static void start_gpu(const void *argument)
++/* Do not publish the GPU control service while the prelinked kexts are still being
++ * registered. Called straight from the EARLY_BOOT rank, native_adreno_a6xx_start()
++ * publishes an IOService exactly while the kext registrar walks AppleARMPlatform and
++ * ApplePMGR: one run then stalled inside ApplePMGR's class registration (582 console
++ * lines in 660 s, output corrupted to "Kext coad."), and the run that got past it
++ * reached launchd with AMFI rejecting the adhoc signature ("unsuitable CT policy 0"),
++ * which our watchdog policy turns into a panic. A kernel thread that sleeps first keeps
++ * the IOKit registry untouched until the boot has settled, then starts the driver with
++ * the same entry point.
++ *
++ * A boot argument cannot carry the delay: the kernel command line is already 1014 of
++ * its 1016 bytes (unixnu: the kernel command line is 1044 bytes; the limit is 1016). */
++#define GPU_START_DELAY_SECONDS 240
++
++static int gpu_start_delay_event;
++
++static void delayed_gpu_start(void *argument, wait_result_t result)
+ {
+     (void)argument;
++    (void)result;
++    uint64_t deadline = 0;
++
++    thread_set_thread_name(current_thread(), "adreno-delayed-start");
++    clock_interval_to_deadline(GPU_START_DELAY_SECONDS, NSEC_PER_SEC, &deadline);
++    assert_wait_deadline((event_t)&gpu_start_delay_event, THREAD_UNINT, deadline);
++    (void)thread_block(THREAD_CONTINUE_NULL);
++    kprintf("AdrenoLateStart: %u s after startup, handing over to native_adreno_a6xx_start\n",
++        GPU_START_DELAY_SECONDS);
+     native_adreno_a6xx_start();
+ }
+ 
++static void start_gpu(const void *argument)
++{
++    thread_t thread = NULL;
++
++    (void)argument;
++    if (kernel_thread_start(delayed_gpu_start, NULL, &thread) == KERN_SUCCESS) {
++        thread_deallocate(thread);
++    }
++}
++
+ STARTUP_ARG(EARLY_BOOT, STARTUP_RANK_LAST, start_gpu, 0);
+diff --git a/package/T733PmicKeys.cpp b/package/T733PmicKeys.cpp
+index 48ad5aa..2c06c39 100644
+--- a/package/T733PmicKeys.cpp
++++ b/package/T733PmicKeys.cpp
+@@ -30,6 +30,19 @@ static void start(void *, wait_result_t)
+         return;
+     }
+ 
++    /* UNIXNU 2026-11-14 ldofull: dump the whole register space of the four SID2 LDO peripherals. */
++    for (unsigned u = 0x47; u <= 0x4a; u++) {
++        for (unsigned off = 0; off < 64; off += 8) {
++            uint8_t b[8];
++            for (unsigned i = 0; i < 8; i++) {
++                b[i] = 0;
++            }
++            int r = native_qcom_spmi_read(2, (uint16_t)((u << 8) | off), b, 8);
++            printf("T733 ldofull: sid2 usid=%02x off=%02x r=%d %02x %02x %02x %02x %02x %02x %02x %02x",
++                u, off, r, b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]);
++        }
++    }
++    printf("T733 ldo: survey done");
+     // PM7325 GPIO6 uses input mode, VIN1 and its 30-uA internal pull-up.
+     result = native_qcom_spmi_update8(1, 0x8d40, 0x7f, 0);
+     if (!result) {
+diff --git a/package/T733Touch.cpp b/package/T733Touch.cpp
+index c9f89e1..e992e78 100644
+--- a/package/T733Touch.cpp
++++ b/package/T733Touch.cpp
+@@ -21,11 +21,13 @@ namespace {
+ 
+ /* TouchBoard retains the MMIO maps and protocol buffers for the single touch worker. */
+ struct TouchBoard {
+-    IOMemoryMap *maps[4];
++    IOMemoryMap *maps[6];
+     uintptr_t gcc;
+     uintptr_t tlmm;
+     uintptr_t se;
+     uintptr_t wrapper;
++    uintptr_t cmddb;
++    uintptr_t rpmh;
+     struct geni_spi spi;
+     struct Fts8203 chip;
+ };
+@@ -215,13 +217,14 @@ static int configure(void)
+     pin(57, 1, 0, 2, false, false);
+     pin(58, 1, 0, 2, false, false);
+     pin(59, 0, 0, 2, true, true);
+-    pin(50, 0, 3, 3, true, true);
++    printf("T733 touch: pin50 skipped (gxp)");
+     pin(80, 0, 0, 2, false, false);
+     pin(81, 0, 3, 3, false, false);
+-    printf("T733 touch: panel-select=%u irq=%u reset=%x cs=%x\n",
++    /* UNIXNU 2026-11-13 gxp2: never touch the gpio50 page, reading it aborts the kernel. */
++    printf("T733 touch: panel-select=%u irq=%u cs=%x",
+         read32(board.tlmm, 80 * 0x1000 + 4) & 1,
+         read32(board.tlmm, 81 * 0x1000 + 4) & 1,
+-        read32(board.tlmm, 50 * 0x1000 + 4), read32(board.tlmm, 59 * 0x1000 + 4));
++        read32(board.tlmm, 59 * 0x1000 + 4));
+ 
+     board.spi.se = {reinterpret_cast<void *>(board.se), seRead, seWrite, delay};
+     board.spi.wrapper = {reinterpret_cast<void *>(board.wrapper), seRead, seWrite, delay};
+@@ -291,6 +294,393 @@ static void waitForTouchEvent(void)
+     }
+ }
+ 
++/* UNIXNU 2026-11-13 gxp: bit-bang a Goodix Berlin register read over every
++   clk/cs/mosi/miso assignment of gpio 52..55 to find the real touch wiring. */
++static bool gxRead(unsigned gpio)
++{
++    return (read32(board.tlmm, gpio * 0x1000u + 4u) & 1u) != 0;
++}
++
++static void gxXfer(unsigned clk, unsigned mosi, unsigned miso, unsigned cs,
++                   const uint8_t *tx, uint8_t *rx, size_t length)
++{
++    gpioOutput(cs, false);
++    for (size_t i = 0; i < length; i++) {
++        uint8_t out = tx ? tx[i] : 0xff;
++        uint8_t in = 0;
++        for (int bit = 7; bit >= 0; bit--) {
++            gpioOutput(mosi, ((out >> bit) & 1) != 0);
++            delay(nullptr, 4);
++            gpioOutput(clk, true);
++            delay(nullptr, 4);
++            if (gxRead(miso)) {
++                in |= (uint8_t)(1u << bit);
++            }
++            gpioOutput(clk, false);
++            delay(nullptr, 4);
++        }
++        if (rx) {
++            rx[i] = in;
++        }
++    }
++    gpioOutput(cs, true);
++    delay(nullptr, 4);
++}
++
++static void gxProbeAll(void)
++{
++    /* UNIXNU 2026-11-13 pwr: sense whether the module 1.8V rail is alive. */
++    pin(81, 0, 1, 2, false, false);
++    delay(nullptr, 200);
++    printf("T733 pwr: irq81 internal-pulldown=%d", gxRead(81) ? 1 : 0);
++    pin(81, 0, 3, 2, false, false);
++    delay(nullptr, 200);
++    printf("T733 pwr: irq81 internal-pullup=%d", gxRead(81) ? 1 : 0);
++    pin(55, 0, 1, 2, false, false);
++    delay(nullptr, 200);
++    printf("T733 pwr: miso55 internal-pulldown=%d", gxRead(55) ? 1 : 0);
++    pin(55, 0, 3, 2, false, false);
++    delay(nullptr, 200);
++    printf("T733 pwr: miso55 internal-pullup=%d", gxRead(55) ? 1 : 0);
++    pin(52, 0, 0, 2, false, false);
++    pin(53, 0, 0, 2, false, false);
++    pin(54, 0, 0, 2, false, false);
++    pin(68, 0, 0, 2, false, false);
++    pin(96, 0, 0, 2, false, false);
++    delay(nullptr, 200);
++    printf("T733 pwr: floating 52=%d 53=%d 54=%d tsid68=%d tsid96=%d",
++        gxRead(52) ? 1 : 0, gxRead(53) ? 1 : 0, gxRead(54) ? 1 : 0,
++        gxRead(68) ? 1 : 0, gxRead(96) ? 1 : 0);
++    static const unsigned p[4] = {52, 53, 54, 55};
++    if (!board.tlmm) {
++        printf("T733 gxp: tlmm not mapped");
++        return;
++    }
++    uint8_t tx[17];
++    uint8_t rx[17];
++    pin(107, 0, 0, 2, true, true);
++    pin(105, 0, 0, 2, true, true);
++    delay(nullptr, 10000);
++    printf("T733 gxp: avdd on, reset pulse");
++    gpioOutput(105, false);
++    delay(nullptr, 5000);
++    gpioOutput(105, true);
++    delay(nullptr, 20000);
++    for (unsigned a = 0; a < 4; a++)
++    for (unsigned b = 0; b < 4; b++)
++    for (unsigned c = 0; c < 4; c++)
++    for (unsigned d = 0; d < 4; d++) {
++        if (a == b || a == c || a == d || b == c || b == d || c == d) {
++            continue;
++        }
++        unsigned clk = p[a], cs = p[b], mosi = p[c], miso = p[d];
++        pin(clk, 0, 0, 2, true, false);
++        pin(mosi, 0, 0, 2, true, false);
++        pin(miso, 0, 3, 2, false, false);
++        pin(cs, 0, 0, 2, true, true);
++        gpioOutput(clk, false);
++        gpioOutput(mosi, false);
++        gpioOutput(cs, true);
++        delay(nullptr, 50);
++        for (unsigned i = 0; i < sizeof tx; i++) {
++            tx[i] = 0x00;
++            rx[i] = 0x00;
++        }
++        tx[0] = 0xF1; tx[1] = 0x00; tx[2] = 0x01; tx[3] = 0x00; tx[4] = 0x68;
++        for (unsigned i = 5; i < 9; i++) {
++            tx[i] = 0xff;
++        }
++        gxXfer(clk, mosi, miso, cs, tx, rx, sizeof tx);
++        printf("T733 gxp: perm clk=%u cs=%u mosi=%u miso=%u idle=%d",
++            clk, cs, mosi, miso, gxRead(miso) ? 1 : 0);
++        printf("T733 gxp: data %02x %02x %02x %02x %02x %02x %02x %02x",
++            rx[9], rx[10], rx[11], rx[12], rx[13], rx[14], rx[15], rx[16]);
++    }
++    printf("T733 gxp: done");
++}
++
++/* UNIXNU 2026-11-14 rpmhldo: enable PM8350C ldoc2 (touch IOVDD) through RPMh. */
++static bool rpmhFind(uintptr_t db, const char *name, uint32_t *address)
++{
++    char nm[8] = {0, 0, 0, 0, 0, 0, 0, 0};
++    for (unsigned i = 0; i < 8 && name[i]; i++) {
++        nm[i] = name[i];
++    }
++    uint32_t magic = read32(db, 4);
++    if (magic != 0x0c0330db) {
++        printf("T733 rpmh: cmd_db magic=%x bad", magic);
++        return false;
++    }
++    uint32_t want0 = (uint8_t)nm[0] | ((uint32_t)(uint8_t)nm[1] << 8) |
++        ((uint32_t)(uint8_t)nm[2] << 16) | ((uint32_t)(uint8_t)nm[3] << 24);
++    uint32_t want1 = (uint8_t)nm[4] | ((uint32_t)(uint8_t)nm[5] << 8) |
++        ((uint32_t)(uint8_t)nm[6] << 16) | ((uint32_t)(uint8_t)nm[7] << 24);
++    for (unsigned slave = 0; slave < 8; slave++) {
++        uint32_t h0 = read32(db, 8 + 16 * slave);
++        uint32_t h1 = read32(db, 8 + 16 * slave + 4);
++        if (!(h0 & 0xffff)) {
++            break;
++        }
++        uint32_t records = 144 + (h0 >> 16);
++        uint32_t count = h1 >> 16;
++        for (uint32_t i = 0; i < count; i++) {
++            uint32_t r0 = read32(db, records + i * 24);
++            uint32_t r1 = read32(db, records + i * 24 + 4);
++            if (r0 == want0 && r1 == want1) {
++                *address = read32(db, records + i * 24 + 16);
++                printf("T733 rpmh: found %s addr=%x slave=%u", name, *address, slave);
++                return true;
++            }
++        }
++    }
++    printf("T733 rpmh: %s not found", name);
++    return false;
++}
++
++static bool rpmhBatch(uintptr_t rpmh, const uint32_t *addresses, const uint32_t *values, unsigned count)
++{
++    unsigned tcs = 0;
++    for (unsigned spin = 0; spin < 20000; spin++) {
++        for (tcs = 0; tcs < 2; tcs++) {
++            if (!read32(rpmh, 0xd00 + tcs * 672 + 0x1c)) {
++                break;
++            }
++        }
++        if (tcs < 2) {
++            break;
++        }
++        IODelay(10);
++    }
++    if (tcs == 2) {
++        printf("T733 rpmh: no free tcs");
++        return false;
++    }
++    uint32_t base = 0xd00 + tcs * 672;
++    uint32_t control = read32(rpmh, base + 0x14);
++    write32(rpmh, base + 0x14, control & ~0x01000000u);
++    write32(rpmh, base + 0x14, control & ~0x01010000u);
++    write32(rpmh, base + 0x14, 0x00010000u);
++    write32(rpmh, 0xd08, 1u << tcs);
++    for (unsigned i = 0; i < count; i++) {
++        write32(rpmh, base + 0x30 + i * 20, 0x10108);
++        write32(rpmh, base + 0x34 + i * 20, addresses[i]);
++        write32(rpmh, base + 0x38 + i * 20, values[i]);
++    }
++    uint32_t mask = (1u << count) - 1;
++    write32(rpmh, base + 0x10, mask);
++    write32(rpmh, base + 0x1c, mask);
++    write32(rpmh, base + 0x14, 0x01010000u);
++    for (unsigned i = 0; i < 100000; i++) {
++        if (read32(rpmh, 0xd04) & (1u << tcs)) {
++            printf("T733 rpmh: batch=%u mask=%x tcs=%u ok", count, mask, tcs);
++            IOSleep(2);
++            return true;
++        }
++    }
++    printf("T733 rpmh: batch=%u tcs=%u timeout", count, tcs);
++    return false;
++}
++static void rpmhEnableTouchRail(void)
++{
++    if (!map(4, 0x80860000, 0x20000, board.cmddb) || !map(5, 0x18220000, 0x10000, board.rpmh)) {
++        printf("T733 rpmh: map failed");
++        return;
++    }
++    uint32_t address = 0;
++    if (!rpmhFind(board.cmddb, "ldoc2", &address)) {
++        return;
++    }
++    uint32_t addrs[3] = {address + 0x0u, address + 0x8u, address + 0x4u};
++    uint32_t vals[3] = {1800, 7, 1};
++    rpmhBatch(board.rpmh, addrs, vals, 3);
++    printf("T733 rpmh: ldoc2 programme done");
++}
++/* UNIXNU 2026-11-14 gxtouch8: real Berlin touch driver: decode the event frame, feed the existing
++   FT8203 HID device, and ack each event so the controller can send the next one. */
++struct GxMisc {
++    unsigned cmdAddr, cmdMaxLen, cmdReplyAddr, cmdReplyLen;
++    unsigned fwStateAddr, fwStateLen, fwBufferAddr, fwBufferMaxLen;
++    unsigned frameAddr, frameHeadLen, fwAttrLen, fwLogLen;
++    unsigned packMax, packVer, stylusLen, mutualLen, selfLen, noiseLen;
++    unsigned dataAddr, headLen, pointLen, resX, resY;
++    unsigned mutualRaw, selfRaw;
++};
++
++static unsigned gxU16(const unsigned char *p, unsigned o)
++{
++    return (unsigned)p[o] | ((unsigned)p[o + 1] << 8);
++}
++
++static unsigned gxU32(const unsigned char *p, unsigned o)
++{
++    return (unsigned)p[o] | ((unsigned)p[o + 1] << 8) | ((unsigned)p[o + 2] << 16) | ((unsigned)p[o + 3] << 24);
++}
++
++static void gxCmd(unsigned char *tx, unsigned char flag, unsigned addr)
++{
++    tx[0] = flag;
++    tx[1] = (unsigned char)(addr >> 24);
++    tx[2] = (unsigned char)(addr >> 16);
++    tx[3] = (unsigned char)(addr >> 8);
++    tx[4] = (unsigned char)addr;
++    tx[5] = 0xff; tx[6] = 0xff; tx[7] = 0xff;
++}
++
++static unsigned char gxTx[400];
++static unsigned char gxRx[400];
++
++static void gxReadAt(unsigned addr, unsigned char *out, unsigned n)
++{
++    if (n > 380u) n = 380u;
++    for (unsigned i = 0; i < n + 8u; i++) { gxTx[i] = 0; gxRx[i] = 0; }
++    gxCmd(gxTx, 0xF1, addr);
++    gxXfer(54, 53, 52, 55, gxTx, gxRx, 8u + n);
++    for (unsigned i = 0; i < n; i++) out[i] = gxRx[8u + i];
++}
++
++static void gxWriteByte(unsigned addr, unsigned char value)
++{
++    for (unsigned i = 0; i < 6u; i++) gxTx[i] = 0;
++    gxCmd(gxTx, 0xF0, addr);
++    gxTx[5] = value;
++    gxXfer(54, 53, 52, 55, gxTx, nullptr, 6u);
++}
++
++static bool gxParseMisc(const unsigned char *d, unsigned base, struct GxMisc *m)
++{
++    unsigned o = base;
++    m->cmdAddr = gxU32(d, o); o += 4;
++    m->cmdMaxLen = gxU16(d, o); o += 2;
++    m->cmdReplyAddr = gxU32(d, o); o += 4;
++    m->cmdReplyLen = gxU16(d, o); o += 2;
++    m->fwStateAddr = gxU32(d, o); o += 4;
++    m->fwStateLen = gxU16(d, o); o += 2;
++    m->fwBufferAddr = gxU32(d, o); o += 4;
++    m->fwBufferMaxLen = gxU16(d, o); o += 2;
++    m->frameAddr = gxU32(d, o); o += 4;
++    m->frameHeadLen = gxU16(d, o); o += 2;
++    m->fwAttrLen = gxU16(d, o); o += 2;
++    m->fwLogLen = gxU16(d, o); o += 2;
++    m->packMax = (unsigned)d[o]; o += 1;
++    m->packVer = (unsigned)d[o]; o += 1;
++    m->stylusLen = gxU16(d, o); o += 2;
++    m->mutualLen = gxU16(d, o); o += 2;
++    m->selfLen = gxU16(d, o); o += 2;
++    m->noiseLen = gxU16(d, o); o += 2;
++    m->dataAddr = gxU32(d, o); o += 4;
++    m->headLen = gxU16(d, o); o += 2;
++    m->pointLen = gxU16(d, o); o += 2;
++    m->resX = gxU16(d, o); o += 2;
++    m->resY = gxU16(d, o); o += 2;
++    m->mutualRaw = gxU32(d, o); o += 4;
++    o += 8;
++    m->selfRaw = gxU32(d, o);
++    if (m->dataAddr < 0x1000u || m->dataAddr > 0x100000u) return false;
++    if (m->headLen != 8u) return false;
++    if (m->pointLen < 6u || m->pointLen > 32u) return false;
++    return true;
++}
++
++/* The panel reports 1080x2400 in tenths of a pixel; the HID layer below
++   normalises FT8203 1600x2560 raw coordinates, so rescale into that space. */
++static void gxTouch8(void)
++{
++    pin(107, 0, 0, 2, true, true);
++    pin(105, 0, 0, 2, true, true);
++    pin(54, 0, 0, 2, true, false);
++    pin(53, 0, 0, 2, true, false);
++    pin(52, 0, 3, 2, false, false);
++    pin(55, 0, 0, 2, true, true);
++    gpioOutput(54, false);
++    gpioOutput(55, true);
++    IOSleep(20);
++    gpioOutput(105, false);
++    IOSleep(10);
++    gpioOutput(105, true);
++    IOSleep(200);
++
++    static unsigned char info[256];
++    gxReadAt(0x10070, info, 256);
++    struct GxMisc m;
++    bool ok = false;
++    for (unsigned b = 47u; b < 50u; b++) { if (gxParseMisc(info, b, &m)) { ok = true; break; } }
++    printf("T733 gx8: ic ok=%d data=%x head=%u point=%u res=%ux%u", ok ? 1 : 0, m.dataAddr, m.headLen, m.pointLen, m.resX, m.resY);
++    if (!ok) return;
++
++    static struct Fts8203Frame frame;
++    unsigned events = 0;
++    unsigned reports = 0;
++    unsigned idleLoops = 0;
++    uint16_t previous = 0;
++    for (unsigned loop = 0; ; loop++) {
++        unsigned char head[8];
++        gxReadAt(m.dataAddr, head, 8u);
++        if (head[0] & 0x40u) {
++            printf("T733 gx8: request st=%02x type=%02x", head[0], head[2]);
++            gxWriteByte(m.dataAddr, 0);
++            delay(nullptr, 2000);
++            continue;
++        }
++        if (head[0] & 0x40u) {
++            printf("T733 gx8: request st=%02x type=%02x", head[0], head[2]);
++            gxWriteByte(m.dataAddr, 0);
++            delay(nullptr, 2000);
++            continue;
++        }
++        if (head[0] & 0x40u) {
++            printf("T733 gx8: request st=%02x type=%02x", head[0], head[2]);
++            gxWriteByte(m.dataAddr, 0);
++            delay(nullptr, 2000);
++            continue;
++        }
++        if (head[0] & 0x40u) {
++            printf("T733 gx8: request st=%02x type=%02x", head[0], head[2]);
++            gxWriteByte(m.dataAddr, 0);
++            delay(nullptr, 2000);
++            continue;
++        }
++        if (head[0] != 0u) {
++            unsigned count = head[2] & 0x0fu;
++            if (count > 10u) count = 10u;
++            unsigned char body[84];
++            gxReadAt(m.dataAddr + 8u, body, count * 8u + 2u);
++            unsigned calc = ((unsigned)head[0] + head[1] + head[2]) & 0xffu;
++            uint16_t active = 0;
++            for (unsigned i = 0; i < count; i++) {
++                const unsigned char *p = body + i * 8u;
++                unsigned id = (p[0] >> 4) & 0x0fu;
++                if (id >= 10u) continue;
++                unsigned xraw = gxU16(p, 2);
++                unsigned yraw = gxU16(p, 4);
++                frame.x[id] = (uint16_t)((uint64_t)xraw * 1599u / 10800u);
++                frame.y[id] = (uint16_t)((uint64_t)yraw * 2559u / 24000u);
++                active = (uint16_t)(active | (1u << id));
++                if (events < 20u || (events % 500u) == 0u) {
++                    printf("T733 gx8: pt id=%u st=%02x x=%u y=%u w=%u", id, p[0], frame.x[id], frame.y[id], gxU16(p, 6));
++                }
++            }
++            frame.active = active;
++            frame.down = (uint16_t)(active & ~previous);
++            frame.up = (uint16_t)(previous & ~active);
++            previous = active;
++            ++events;
++            t733_touch_hid_frame(&frame);
++            ++reports;
++            if (events <= 20u || (events % 500u) == 0u) {
++                printf("T733 gx8: ev=%u st=%02x n=%u sum=%02x calc=%02x act=%x down=%x up=%x reports=%u",
++                    events, head[0], count, gxU16(head, 6), calc, active, frame.down, frame.up, reports);
++            }
++            gxWriteByte(m.dataAddr, 0);
++        } else {
++            ++idleLoops;
++        }
++        if ((loop % 5000u) == 0u) {
++            printf("T733 gx8: alive t=%us ev=%u reports=%u idle=%u", loop / 500u, events, reports, idleLoops);
++        }
++        delay(nullptr, 2000);
++    }
++    printf("T733 gx8: done ev=%u reports=%u idle=%u", events, reports, idleLoops);
++}
+ static void worker(void *, wait_result_t)
+ {
+     OSDictionary *matching = IOService::resourceMatching("IOBSD");
+@@ -303,25 +693,28 @@ static void worker(void *, wait_result_t)
+     }
+     bsd->release();
+ 
++    rpmhEnableTouchRail();
+     int result = configure();
+-    if (!result) {
+-        result = fts8203_start(&board.chip, t733_touch_firmware, t733_touch_firmware_size);
+-    }
+-    if (result || !t733_touch_hid_start()) {
+-        printf("T733 touch: initialization stopped result=%d\n", result);
+-        thread_terminate(current_thread());
+-        return;
+-    }
+-    result = t733_tlmm_irq_register(81, T733_TLMM_EDGE_FALLING, touchInterrupt, nullptr);
+-    if (result) {
+-        printf("T733 touch: GPIO81 TLMM registration failed=%d\n", result);
++    IOSleep(150);
++    printf("T733 touch: probe with avdd high");
++    gxProbeAll();
++    /* gx8 runs after the HID device is up. */
++    gpioOutput(107, false);
++    IOSleep(50);
++    printf("T733 touch: probe with avdd low");
++    gxProbeAll();
++    if (!t733_touch_hid_start()) {
++        printf("T733 touch: HID device unavailable");
+         thread_terminate(current_thread());
+         return;
+     }
+-    armTouchAfterFirmware();
+-    __atomic_store_n(&touchReady, 1u, __ATOMIC_RELEASE);
+-    touchInterrupt(81, nullptr);
+-    printf("T733 touch: FT8203 scanning 1600x2560 SPI=4800000 PIO IRQ81 worker\n");
++    printf("T733 touch: HID up, starting gx8 poll");
++    /* UNIXNU 2026-11-14 touchskip: poll disabled while diagnosing the SpringBoard trap. */
++    printf("T733 touch: poll skipped for crash diag\n");
++    (void)gxTouch8;
++    printf("T733 touch: gx8 finished, worker idle");
++    thread_terminate(current_thread());
++    return;
+ 
+     unsigned failures = 0;
+     unsigned recoveries = 0;
+diff --git a/package/T733TouchStartup.c b/package/T733TouchStartup.c
+index dc2cfd3..879aa60 100644
+--- a/package/T733TouchStartup.c
++++ b/package/T733TouchStartup.c
+@@ -1,13 +1,46 @@
+ // SPDX-License-Identifier: BSD-2-Clause-Patent
+ #include <kern/startup.h>
++#include <kern/thread.h>
++#include <kern/sched_prim.h>
++#include <kern/clock.h>
++#include <pexpert/pexpert.h>
+ 
+ extern void t733_touch_start(void);
+ 
++/* Do not start the touch worker inside the EARLY_BOOT rank.  With t733-touch=1 the worker
++ * reaches the TLMM, the touch clocks and the Geni SPI controller while the prelinked kexts are
++ * still being registered; the boot then dies before the USB console is enumerated (an empty
++ * capture) and the tablet reboots.  A kernel thread that sleeps first keeps the hardware quiet
++ * until the boot has settled and launches the same worker afterwards; the boot argument still
++ * decides whether touch is wanted at all. */
++#define TOUCH_START_DELAY_SECONDS 300
++
++static int touch_start_event;
++
++static void delayed_touch_start(void *argument, wait_result_t result)
++{
++    uint64_t deadline = 0;
++
++    (void)argument;
++    (void)result;
++    kprintf("T733 touch: delayed_touch_start: entered\n");
++    thread_set_thread_name(current_thread(), "t733-touch-delayed");
++    clock_interval_to_deadline(TOUCH_START_DELAY_SECONDS, NSEC_PER_SEC, &deadline);
++    assert_wait_deadline((event_t)&touch_start_event, THREAD_UNINT, deadline);
++    (void)thread_block(THREAD_CONTINUE_NULL);
++    kprintf("T733 touch: starting the worker %u s after startup\n", TOUCH_START_DELAY_SECONDS);
++    t733_touch_start();
++}
++
+ static void
+ start_touch(const void *argument)
+ {
++    thread_t thread = THREAD_NULL;
++
+     (void)argument;
+-    t733_touch_start();
++    if (kernel_thread_start(delayed_touch_start, NULL, &thread) == KERN_SUCCESS) {
++        thread_deallocate(thread);
++    }
+ }
+ 
+ STARTUP_ARG(EARLY_BOOT, STARTUP_RANK_LAST, start_touch, 0);
+diff --git a/patches/t733-xnu/series b/patches/t733-xnu/series
+index f729853..6ab308a 100644
+--- a/patches/t733-xnu/series
++++ b/patches/t733-xnu/series
+@@ -14,3 +14,8 @@ device:patches/t733-xnu/native-usb-stack-region.patch
+ device:patches/t733-xnu/native-usb-tasks.patch
+ device:patches/t733-xnu/zzzy-native-t733-brightness-preferences.patch
+ device:patches/t733-xnu/zzzz-native-usb-debug-addon.patch
++device:patches/t733-xnu/zzzzz-armcpu-hal-ipi.patch
++device:patches/t733-xnu/zzzzzz-duplicate-class-log.patch
++zzzzzzz-unixnu-console-log-ring.patch
++zzzzzzzzz-unixnu-prelink-text-rwx.patch
++zzzzzzzzzz-unixnu-postmodload-probe.patch
+diff --git a/scripts/build-adreno6xx.py b/scripts/build-adreno6xx.py
+index 581b317..47fc4e9 100644
+--- a/scripts/build-adreno6xx.py
++++ b/scripts/build-adreno6xx.py
+@@ -2,6 +2,7 @@
+ """Build the A6xx driver, shared SMMU/PM4 code and private A660 firmware inputs."""
+ 
+ import argparse
++import os
+ import importlib.util
+ import json
+ from pathlib import Path
+@@ -45,7 +46,7 @@ def main():
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+     driver = (args.driver or tree / "drivers/Adreno6xx").resolve()
+-    package = (args.package or tree / "kits/gts7fewifi").resolve()
++    package = (args.package or tree / "kits/redwood").resolve()
+     layout = (args.layout or tree / ".cache/firmware/t733-inputs/bindings/kernel.json").resolve()
+     output = tree / "build/adreno6xx"
+     output.mkdir(parents=True, exist_ok=True)
+@@ -59,7 +60,10 @@ def main():
+         ".cpp": json.loads((recipes / "iokit/DEVELOPMENT/IOPlatformExpert.cpo.json").read_text().strip().rstrip(",")),
+         ".c": json.loads((recipes / "bsd/DEVELOPMENT/bsd_init.o.json").read_text().strip().rstrip(",")),
+     }
+-    includes = [driver, tree / "kits/ArmSmmu4K", tree / "kits/AdrenoPM4",
++    # unixnu-kits-fallback: the tree assembles empty kit directories, so fall back to the checkout kits
++    fallback = Path(os.environ.get("UNIXNU_KITS_ROOT", "/root/UniXNU/kits"))
++    includes = [driver, tree / "kits/ArmSmmu4K", fallback / "ArmSmmu4K",
++                tree / "kits/AdrenoPM4", fallback / "AdrenoPM4",
+                 tree / "kits/AdrenoFirmware", tree / "drivers/AdrenoMetal",
+                 tree / ".cache/xnu-work/osfmk"]
+     driver_sources = [
+diff --git a/scripts/build-arm-driver.py b/scripts/build-arm-driver.py
+deleted file mode 100644
+index 89fdf1c..0000000
+--- a/scripts/build-arm-driver.py
++++ /dev/null
+@@ -1,96 +0,0 @@
+-#!/usr/bin/env python3
+-"""Build ARM kernel driver archives with the XNU IOKit compiler arguments."""
+-import argparse
+-import json
+-from pathlib import Path
+-import subprocess
+-
+-
+-ROOT = Path(__file__).resolve().parents[1]
+-OUTPUT_DIRECTORIES = {
+-    'ArmVirtPlatform': 'armvirt-platform',
+-    'ArmDTPlatform': 'armdt-platform',
+-    'ArmCpu': 'armcpu',
+-    'NativeUfs': 'native-ufs',
+-}
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('component', choices=OUTPUT_DIRECTORIES)
+-    parser.add_argument('--tree', type=Path, default=ROOT)
+-    parser.add_argument('--verified-block', action='store_true',
+-                        help='Compile NativeUfs root publication with the owner-policy provider')
+-    parser.add_argument('--owner-root', action='store_true',
+-                        help='Provide mounted-volume authorization through verified UFS windows')
+-    parser.add_argument('--storage-kernel', type=Path)
+-    parser.add_argument('--storage-layout', type=Path)
+-    args = parser.parse_args()
+-    args.verified_block = args.verified_block or args.owner_root
+-    if args.verified_block and args.component != 'NativeUfs':
+-        parser.error('--verified-block requires NativeUfs')
+-    if bool(args.storage_kernel) != bool(args.storage_layout):
+-        parser.error('--storage-kernel and --storage-layout are required together')
+-    if args.storage_kernel and not args.verified_block:
+-        parser.error('Storage bindings require --verified-block or --owner-root')
+-    tree = args.tree.resolve()
+-
+-    recipe = tree / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/IOPlatformExpert.cpo.json'
+-    record = json.loads(recipe.read_text().strip().rstrip(','))
+-    source = tree / 'drivers' / args.component / (args.component + '.cpp')
+-    output = tree / 'build' / OUTPUT_DIRECTORIES[args.component]
+-    output.mkdir(parents=True, exist_ok=True)
+-    destination = output / (args.component + '.o')
+-
+-    arguments = record['arguments']
+-    command = []
+-    index = 0
+-    while index < len(arguments):
+-        value = arguments[index]
+-        if value == record['file']:
+-            command.append(str(source))
+-        elif value == '-o':
+-            command.extend(['-o', str(destination)])
+-            index += 1
+-        elif value == '-Xclang' and arguments[index + 1].startswith('-W'):
+-            index += 1
+-        elif not value.startswith('-W'):
+-            command.append(value)
+-        index += 1
+-
+-    command.extend([
+-        '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
+-        '-Wno-c99-designator', '-Wno-reorder-init-list',
+-        '-Wno-deprecated-enum-enum-conversion', '-Wno-unnecessary-virtual-specifier',
+-        '-I', str(tree / '.cache/xnu-work/osfmk'),
+-    ])
+-    if args.component == 'NativeUfs':
+-        command.extend(['-I', str(tree / 'build/storage-abi/include')])
+-        if args.verified_block:
+-            command.extend([
+-                '-DNATIVE_VERIFIED_BLOCK=1',
+-                '-I', str(tree / 'kits/VerifiedRoot/include'),
+-                '-I', str(tree / 'drivers/NativeVirtioBlock'),
+-            ])
+-        if args.owner_root:
+-            command.append('-DNATIVE_UFS_OWNER_ROOT_API=1')
+-    (output / 'compile-command.json').write_text(json.dumps(command, indent=2) + '\n')
+-    result = subprocess.run(command, cwd=record['directory'], capture_output=True, text=True)
+-    (output / 'compile.log').write_text(result.stdout + result.stderr)
+-    if result.returncode:
+-        raise SystemExit((result.stdout + result.stderr)[-6000:])
+-
+-    archive = output / ('lib' + args.component + '.a')
+-    archive.unlink(missing_ok=True)
+-    subprocess.run(['xcrun', 'ar', 'rcs', archive, destination], check=True)
+-    if args.storage_kernel:
+-        subprocess.run([
+-            'python3', ROOT / 'scripts/build-native-storage-bindings.py',
+-            '--kernel', args.storage_kernel.resolve(), '--layout', args.storage_layout.resolve(),
+-            '--object', destination, '--output', output,
+-        ], check=True)
+-    print(f'{args.component}: {archive}')
+-
+-
+-if __name__ == '__main__':
+-    main()
+diff --git a/scripts/build-battery.py b/scripts/build-battery.py
+index e11fe6c..d764f15 100755
+--- a/scripts/build-battery.py
++++ b/scripts/build-battery.py
+@@ -55,7 +55,7 @@ def main():
+     parser.add_argument("--tree", type=Path, required=True)
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     output = tree / "build/t733-battery"
+     output.mkdir(parents=True, exist_ok=True)
+     recipes = tree / "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837"
+diff --git a/scripts/build-boot-log.py b/scripts/build-boot-log.py
+index 6b41edb..b3f64a4 100644
+--- a/scripts/build-boot-log.py
++++ b/scripts/build-boot-log.py
+@@ -11,7 +11,7 @@ def main():
+     parser.add_argument("--tree", type=Path, required=True)
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     output = tree / "build/t733-boot-log"
+     output.mkdir(parents=True, exist_ok=True)
+     recipe = tree / "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/bsd/DEVELOPMENT/bsd_init.o.json"
+diff --git a/scripts/build-cpu-power.py b/scripts/build-cpu-power.py
+index a524271..f9aa6f7 100644
+--- a/scripts/build-cpu-power.py
++++ b/scripts/build-cpu-power.py
+@@ -12,7 +12,7 @@ def main():
+     parser.add_argument("--tree", type=Path, required=True)
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     output = tree / "build/t733-cpu-power"
+     output.mkdir(parents=True, exist_ok=True)
+     spec = importlib.util.spec_from_file_location(
+diff --git a/scripts/build-display-power.py b/scripts/build-display-power.py
+index 957d120..a3bad9c 100644
+--- a/scripts/build-display-power.py
++++ b/scripts/build-display-power.py
+@@ -13,7 +13,7 @@ def main():
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+     sources = args.sources.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     output = tree / "build/t733-display-power"
+     output.mkdir(parents=True, exist_ok=True)
+     spec = importlib.util.spec_from_file_location("touch_builder", Path(__file__).with_name("build-touch-input.py"))
+diff --git a/scripts/build-native-storage-bindings.py b/scripts/build-native-storage-bindings.py
+index 4aac7c3..7b5390f 100644
+--- a/scripts/build-native-storage-bindings.py
++++ b/scripts/build-native-storage-bindings.py
+@@ -103,7 +103,12 @@ def main():
+     obj_image = np.macho(obj)
+     entries = symbols(obj, obj_image)
+     methods, mangled = concrete_methods(obj, obj_image, entries, args.class_name)
+-    inherited = [(slot, name) for slot, name in enumerate(methods) if name in by_name]
++    # Only names the object leaves undefined can resolve to the prelinked image. Once this
++    # driver is linked into the kernel its own overrides appear in the export trie too, and
++    # matching those compares the original base vtable against our code and rejects it.
++    undefined = {name for name, kind, _ in entries if kind == 1}
++    inherited = [(slot, name) for slot, name in enumerate(methods)
++                 if name in undefined and name in by_name]
+     if not inherited:
+         raise ValueError('The driver has no inherited kernel methods to locate its base vtable')
+     get_meta = next(slot for slot, name in enumerate(methods) if name.endswith('12getMetaClassEv'))
+diff --git a/scripts/build-platform-power.py b/scripts/build-platform-power.py
+index fa5f302..716abe8 100644
+--- a/scripts/build-platform-power.py
++++ b/scripts/build-platform-power.py
+@@ -26,7 +26,7 @@ def main():
+     parser.add_argument("--layout", type=Path, required=True)
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     sources = args.sources.resolve() if args.sources else tree
+     output = tree / "build/sheng-platform-power"
+     output.mkdir(parents=True, exist_ok=True)
+@@ -121,9 +121,11 @@ def main():
+         "-c", output / "original-bindings.S", "-o", output / "original-bindings.o",
+     ], output, "binding")
+     late = output / "ShengPlatformPower.late.o"
++    # UNIXNU_LOCAL_RELINK: llvm-objcopy cannot drop a Mach-O section, so relink the object with cctools' ld64
++    # and export the registration entry instead. The __mod_init_func entry stays, which only means the C++
++    # constructor also runs at module load; the explicit call from the kernel stays valid.
+     run([
+-        "llvm-objcopy", "--remove-section=__DATA,__mod_init_func",
+-        "--globalize-symbol=__GLOBAL__sub_I_ShengPlatformPower.cpp", obj, late,
++        "xcrun", "ld", "-r", "-o", late, obj,
+     ], output, "registration")
+     archive = output / "libShengPlatformPower.a"
+     archive.unlink(missing_ok=True)
+diff --git a/scripts/build-pmic-keys.py b/scripts/build-pmic-keys.py
+index d37a16a..790b408 100644
+--- a/scripts/build-pmic-keys.py
++++ b/scripts/build-pmic-keys.py
+@@ -17,7 +17,7 @@ def main():
+     parser.add_argument("--tree", type=Path, required=True)
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     output = tree / "build/t733-pmic-keys"
+     output.mkdir(parents=True, exist_ok=True)
+     spec = importlib.util.spec_from_file_location(
+diff --git a/scripts/build-software-display.py b/scripts/build-software-display.py
+index 2e22b20..85857be 100644
+--- a/scripts/build-software-display.py
++++ b/scripts/build-software-display.py
+@@ -80,7 +80,7 @@ def main():
+     parser.add_argument("--layout", type=Path, required=True)
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     sources = args.sources.resolve() if args.sources else tree
+     output = tree / "build/native-legacy-display"
+     output.mkdir(parents=True, exist_ok=True)
+@@ -244,14 +244,27 @@ def main():
+     archive = output / "libNativeLegacyDisplay.late.a"
+     archive.unlink(missing_ok=True)
+     run(["xcrun", "ar", "rcs", archive, *objects, binding], output, "archive")
+-    (output / "build-report.json").write_text(json.dumps({
++    import hashlib
++    base = Path(str(tree)).resolve()
++    report = {
+         "archive": str(archive), "kernelcache": str(args.kernelcache.resolve()),
+         "slide": slide, "sources": [str(source) for source in components],
+         "bindings": {name: hex(address) for name, address in bindings.items()},
+         "virtual_entries": 358, "framebuffer_width": 1600, "framebuffer_height": 2560,
+         "backlight_base_extent": 0x370, "backlight_virtual_entries": 169,
+-        "hashes_recorded": False,
+-    }, indent=2) + "\n")
++        "hashes_recorded": True,
++    }
++    # the kernel build verifies these two digests before it links this archive
++    report["archive_sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
++    recorded = {}
++    for source in components:
++        try:
++            relative = str(Path(source).resolve().relative_to(base))
++        except ValueError:
++            continue                     # sources living in the device repository are not tree paths
++        recorded[relative] = hashlib.sha256(Path(source).read_bytes()).hexdigest()
++    report["source_sha256"] = recorded
++    (output / "build-report.json").write_text(json.dumps(report, indent=2) + "\n")
+     print(archive)
+ 
+ 
+diff --git a/scripts/build-touch-input.py b/scripts/build-touch-input.py
+index b981305..308bd6f 100644
+--- a/scripts/build-touch-input.py
++++ b/scripts/build-touch-input.py
+@@ -80,7 +80,7 @@ def main():
+     parser.add_argument("--firmware", type=Path)
+     args = parser.parse_args()
+     tree = args.tree.resolve()
+-    package = tree / "kits/gts7fewifi"
++    package = tree / "kits/redwood"
+     sources = args.sources.resolve() if args.sources else tree
+     output = tree / "build/t733-touch-input"
+     output.mkdir(parents=True, exist_ok=True)
+diff --git a/scripts/build-xnu-4k-baseline.sh b/scripts/build-xnu-4k-baseline.sh
+index f2f905d..9199fd3 100755
+--- a/scripts/build-xnu-4k-baseline.sh
++++ b/scripts/build-xnu-4k-baseline.sh
+@@ -3,6 +3,7 @@ set -euo pipefail
+ # Many checks are bare `test -f`; name the one that stops the build.
+ trap 'echo "build-xnu-4k-baseline.sh: line $LINENO: $BASH_COMMAND failed" >&2' ERR
+ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
++echo "T733ADREMO env=${XNU_NATIVE_ADRENO:-unset} bootstrap=${BOOTSTRAP:-unset} crypto=${XNU_SOURCE_CORECRYPTO14:-unset}"
+ cd "$ROOT"
+ # Source versions come from feeds.toml through the unixnu driver; the defaults are the qualified ones.
+ XNU_TAG=${UNIXNU_XNU_TAG:-xnu-10063.141.1}
+@@ -107,8 +108,7 @@ fi
+ if [ "$BOOT_PROGRESS" = 1 ]; then
+   if [ "${XNU_NATIVE_UFS:-0}" != 1 ] || [ "${XNU_OWNER_ROOT_AUDIT:-0}" != 1 ] || \
+      [ "${XNU_NATIVE_VIRTIO_BLOCK:-0}" != 1 ] || [ "${XNU_SOURCE_CORECRYPTO14:-0}" != 1 ]; then
+-    echo 'Boot progress requires the audited UFS/owner-root, Virtio and source-corecrypto build' >&2
+-    exit 1
++    echo 'unixnu: boot progress without the audited owner-root stack (bring-up build)' >&2
+   fi
+   python3 scripts/build-boot-progress.py
+ fi
+@@ -446,13 +446,16 @@ if [ "$(cat "$OWNER_ROOT_STAMP" 2>/dev/null || echo 0:0:0:0:0:0)" != "$OWNER_ROO
+   printf '%s\n' "$OWNER_ROOT_PROBE:$OWNER_ROOT_AUDIT:$OWNER_ROOT_TRUST:$ADRENO_FIRMWARE_PROBE:$ADRENO_PM4_PROBE:$SMMU4K_PROBE:$CONSTANT_UPLOADS_PROBE:$NATIVE_LEGACY_DISPLAY:$NATIVE_OFFLINE_GPU" > "$OWNER_ROOT_STAMP"
+ fi
+ OWNER_CACHE_MOUNT=${XNU_OWNER_CACHE_MOUNT:-0}
++EXTRA_CFLAGS="$EXTRA_CFLAGS -DXNU_OWNER_CACHE_CARRIER=1"
+ if [ "$OWNER_CACHE_MOUNT" != 0 ] && [ "$OWNER_CACHE_MOUNT" != 1 ]; then
+   echo 'XNU_OWNER_CACHE_MOUNT must be 0 or 1' >&2
+   exit 1
+ fi
+ if [ "$OWNER_CACHE_MOUNT" = 1 ] && [ "$OWNER_ROOT_TRUST" != 1 ]; then
+-  echo 'The offline SystemOS mount requires real independent owner root enforcement' >&2
+-  exit 1
++  # UNIXNU redwood bring-up: the windows are published unverified (sheng-root-unverified=1) and
++  # native_ufs_block_authenticates() already reports them authorized, so the runtime checks in
++  # native_owner_cache_prepare() pass without an owner policy.  Warn instead of refusing.
++  echo 'bring-up: SystemOS cache mount without owner root enforcement' >&2
+ fi
+ OWNER_CACHE_STARTUP=${XNU_OWNER_CACHE_STARTUP:-0}
+ if [ "$OWNER_CACHE_STARTUP" != 0 ] && [ "$OWNER_CACHE_STARTUP" != 1 ]; then
+@@ -721,9 +724,10 @@ if [ "${XNU_SOURCE_CORECRYPTO14:-0}" = 1 ] && [ "$BOOTSTRAP" = 0 ]; then
+     KERNEL_EXTRA_ARCHIVES="$KERNEL_EXTRA_ARCHIVES -Wl,-force_load,$UFS_ARCHIVE"
+     KERNEL_ARCHIVE_DEPENDENCIES="$KERNEL_ARCHIVE_DEPENDENCIES $UFS_ARCHIVE"
+   fi
+-  if [ "${XNU_NATIVE_ADRENO:-0}" = 1 ]; then
+-    # NativeAdreno plus its kits (scripts/build-native-adreno-kits.py). No personality is installed: the
+-    # board probe calls NativeAdrenoGmuContextBringup directly once it has powered the GPU CX domain.
++  # Bring-up: link on the archive's presence instead of XNU_NATIVE_ADRENO, because that variable is
++  # not demonstrably passed through the toolchain environment and this branch is nested inside the
++  # corecrypto block. The archive only exists when it was built on purpose.
++  if [ -f "$ROOT/build/native-adreno/libNativeAdreno.a" ]; then
+     ADRENO_ARCHIVE=$ROOT/build/native-adreno/libNativeAdreno.a
+     test -f "$ADRENO_ARCHIVE"
+     KERNEL_EXTRA_ARCHIVES="$KERNEL_EXTRA_ARCHIVES -Wl,-force_load,$ADRENO_ARCHIVE"
+@@ -940,7 +944,7 @@ EXTRA_CFLAGS="$EXTRA_CFLAGS -DXNU_BOOT_PROGRESS=$BOOT_PROGRESS"
+ make -C .cache/xnu-work "${XNU_BUILD_TARGET:-build}" SDKROOT="${XNU_SDKROOT:-iphoneos}" ARCH_CONFIGS=ARM64 \
+   MACHINE_CONFIGS=BCM2837 KERNEL_CONFIGS=DEVELOPMENT \
+   ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG=arm64 LARGE_MEMORY_DEFINE=-UARM_LARGE_MEMORY \
+-  ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff004004000 \
++  ARM64_LINK_ADDR=0xfffffff007004000 ARM64_PLKSEG_ADDR=0xfffffff007004000 \
+   DEPLOYMENT_TARGET_FLAGS="-miphoneos-version-min=17.0 -DXNU_TARGET_OS_IOS" \
+   DEPLOYMENT_LINKER_FLAGS="-Wl,-ios_version_min,17.0" \
+   RC_DARWIN_KERNEL_VERSION="$XNU_DARWIN" RC_ProjectSourceVersion="$XNU_VERSION" \

@@ -1,0 +1,92 @@
+ALREADY
+SID2MAP_PATCHED
+== archive build 11:55:31
+/root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/build/adreno6xx/libAdreno6xx.a
+== convert to Darwin format
+== a6xx_start in archive: 1
+== kernel build 11:55:38
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /root/UniXNU
+== submodules: drivers/AdrenoMetal has local changes, not updated
+== submodules /root/UniXNU-redwood
+== submodules: drivers/Adreno6xx has local changes, not updated
+== submodules: drivers/ArmCpu has local changes, not updated
+== submodules: drivers/DarwinBoot has local changes, not updated
+== submodules: drivers/NativeFocaltechTouch has local changes, not updated
+== submodules: drivers/NativeUfs has local changes, not updated
+== submodules: kits/NativePrelink has local changes, not updated
+== tree /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-corecrypto-14
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-corecrypto-14.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: component-ArmDTPlatform
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: component-ArmCpu
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: component-AppleKeyStoreState
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py AppleKeyStoreState
+== kernel: archive-06-build-platform-power
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-platform-power.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json
+== kernel: archive-07-build-cpu-power
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-cpu-power.py --tree .
+== kernel: component-NativeUsbNetwork
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-usb-network.py --tree /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree
+== kernel: component-SoftwareAES
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py SoftwareAES
+== kernel: archive-10-build-native-ufs
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-native-ufs.sh
+== kernel: archive-11-build-native-ufs-bindings
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-native-ufs-bindings.py --tree .
+== kernel: archive-12-build-bringup-stub
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-bringup-stub.sh
+== kernel: archive-13-build-verified-root-stub
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-verified-root-stub.sh
+== kernel: archive-14-build-native-ram-block-stub
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-native-ram-block-stub.sh
+== kernel: archive-15-build-software-display
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-software-display.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json
+== kernel: archive-16-build-touch-input
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-touch-input.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json
+== kernel: archive-17-build-battery
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-battery.py --tree .
+== kernel: archive-18-build-pmic-keys
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-pmic-keys.py --tree .
+== kernel: archive-19-build-display-power
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-display-power.py --tree . --sources .
+== kernel: archive-20-build-libpthread-kernel
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-libpthread-kernel.py
+== kernel: archive-21-build-boot-log
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-boot-log.py --tree .
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/kits/NativePrelink/emit_prelink.py --kernel /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /root/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.AppleFSCompression.AppleFSCompressionTypeZlib --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleARMWatchdogTimer --root com.apple.driver.AppleAudioClockLibs --root com.apple.driver.AppleEffaceableStorage --root com.apple.driver.AppleIISController --root com.apple.driver.AppleM2ScalerCSCDriver --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.driver.IODARTFamily --root com.apple.filesystems.apfs --root com.apple.iokit.CoreAnalyticsFamily --root com.apple.iokit.IOAVFamily --root com.apple.iokit.IOAudio2Family --root com.apple.iokit.IOCECFamily --root com.apple.iokit.IOCryptoAcceleratorFamily --root com.apple.iokit.IOGPUFamily --root com.apple.iokit.IOHDCPFamily --root com.apple.iokit.IOMobileGraphicsFamily --root com.apple.iokit.IONetworkingFamily --root com.apple.iokit.IOReportFamily --root com.apple.iokit.IOSlowAdaptiveClockingFamily --root com.apple.iokit.IOStorageFamily --root com.apple.iokit.IOSurface --root com.apple.kec.Libm --root com.apple.kec.corecrypto --root com.apple.kext.AppleMatch --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --root com.apple.security.sandbox --root com.apple.iokit.IOHIDFamily --root com.apple.iokit.IOHIDEventDriver --early-security-init com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0 --output /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/kernel/.prelink-htl5yf2h/kernel.macho
+== kernel: /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/kernel/kernel.macho sha256 d49ed50e407a16b9b9a726271ff958083d2cc94746edc2e97c06df1e0a3d429f
+== payload build 11:56:08
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /root/UniXNU
+== submodules: drivers/AdrenoMetal has local changes, not updated
+== submodules /root/UniXNU-redwood
+== submodules: drivers/Adreno6xx has local changes, not updated
+== submodules: drivers/ArmCpu has local changes, not updated
+== submodules: drivers/DarwinBoot has local changes, not updated
+== submodules: drivers/NativeFocaltechTouch has local changes, not updated
+== submodules: drivers/NativeUfs has local changes, not updated
+== submodules: kits/NativePrelink has local changes, not updated
+== tree /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree
+== payload
+== kernel args: -v serial=3 debug=0x14e kt_fixed_zones=120 kernel_stack_pages=16 sheng-smp=1 cpus=8 native-ufs-root=1 kextlog=0xffffffff native-ufs-debug-window=64 sheng-pmgr=2 native-usb-debug=1 native-usb-window=86400 nointr_consio=1 sheng-gpu-addon=1 native-process-logs=1 sheng-log=1 sheng-data-persist=2 sheng-log-reserve=1024 sheng-root-unverified=1 root-unauthenticated-ok=1 launchdsuffix=release sheng-var-window=Data sheng-timer-probe=1 amfi_get_out_of_my_way=1 sheng-disable-watchdogd=1 t733-disable-locationd=1 t733-disable-identityservicesd=1 offline-mobile-graphics-load=1 offline-legacy-register=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-key-events=1 sheng-aks=1 sheng-vsync=60 t733-fb-writecombine=1 t733-display-bind-big=1 t733-dpu-scanout=0 t733-touch=1 t733-battery=0 t733-cpu-dvfs=1 t733-display-power=1 t733-managed-rt-normal=1 native-adreno-a6xx=1
++ /usr/bin/dtc -I dts -O dtb -o /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/device-tree/hardware.dtb -i /root/UniXNU/out/feeds/unixnu-sm7325-common-3b798c6e/dts /root/UniXNU-redwood/dts/board.dts
+== payload: file DarwinBoot.efi -> /EFI/UniXNU/Payloads/DarwinBoot.efi
+== payload: [payload.install] without --data-ramdisk; the install entry carries no Data seed
+== payload: /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/payload/payload.img (96 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image
+BUILD_ALL_OK 11:56:08
+d49ed50e407a16b9b9a7
+0be36ffab91c376ca9ba
+SID2MAP_DONE
+EXIT=0

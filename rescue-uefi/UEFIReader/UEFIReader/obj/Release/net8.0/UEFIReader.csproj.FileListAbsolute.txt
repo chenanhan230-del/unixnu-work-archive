@@ -1,0 +1,15 @@
+/root/uefi-work/UEFIReader/UEFIReader/bin/Release/net8.0/UEFIReader
+/root/uefi-work/UEFIReader/UEFIReader/bin/Release/net8.0/UEFIReader.deps.json
+/root/uefi-work/UEFIReader/UEFIReader/bin/Release/net8.0/UEFIReader.runtimeconfig.json
+/root/uefi-work/UEFIReader/UEFIReader/bin/Release/net8.0/UEFIReader.dll
+/root/uefi-work/UEFIReader/UEFIReader/bin/Release/net8.0/UEFIReader.pdb
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.GeneratedMSBuildEditorConfig.editorconfig
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.AssemblyInfoInputs.cache
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.AssemblyInfo.cs
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.csproj.CoreCompileInputs.cache
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.sourcelink.json
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.dll
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/refint/UEFIReader.dll
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.pdb
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/UEFIReader.genruntimeconfig.cache
+/root/uefi-work/UEFIReader/UEFIReader/obj/Release/net8.0/ref/UEFIReader.dll

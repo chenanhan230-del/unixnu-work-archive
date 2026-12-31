@@ -1,0 +1,22 @@
+diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
+--- a/osfmk/arm64/arm_vm_init.c
++++ b/osfmk/arm64/arm_vm_init.c
+@@ -1650,7 +1650,17 @@
+ 	}
+ 
+ 	/* tighten permissions on kext read only data and code */
+-	arm_vm_page_granular_RNX(segPRELINKTEXTB, segSizePRELINKTEXT, ARM64_GRANULE_ALLOW_BLOCK);
++	/*
++	 * UNIXNU: leave __PRELINK_TEXT exactly as arm_vm_init() mapped it (RWNX).
++	 * This kernelcache keeps each prelinked kext wholesale in __PRELINK_TEXT: its
++	 * __DATA (and therefore its kmod_info) and its __TEXT_EXEC live there too.
++	 * Sealing the segment read-only and non-executable here breaks every prelinked
++	 * kext in two ways -- the first write (OSKext::loadExecutable -> register_kmod
++	 * stamping kmod_info->id) faults with "Unexpected fault in kernel static
++	 * region", and the kext start routine is not executable. Static-region
++	 * protections cannot be relaxed after machine_lockdown(), so the region must
++	 * stay writable and executable from here on.
++	 */
+ 	arm_vm_page_granular_RNX(segPLKDATACONSTB, segSizePLKDATACONST, ARM64_GRANULE_ALLOW_BLOCK);
+ 
+ 	cpu_stack_alloc(&BootCpuData);

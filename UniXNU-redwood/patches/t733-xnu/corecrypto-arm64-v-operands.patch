@@ -1,0 +1,24 @@
+Subject: [PATCH] corecrypto: pick the v.4s crypto operand form on every clang
+
+arm64_isa_compatibility.h selects the crypto instruction operand syntax
+from __apple_build_version__. The host clang of this port is not an Apple
+release toolchain, so the header chose the pre-5010000 form and LLVM's
+integrated assembler rejected every SHA256H/SHA256H2/SHA256SU0/SHA256SU1 in
+sha256_compress_arm64.s with "invalid operand for instruction", which fails
+the kernel build at the first full rebuild after the patch series changes.
+
+This used to be a hand edit in .cache/xnu-work (/root/ensure_xnuasm.sh), so
+every patch set change lost it; it belongs in the series.
+
+---
+--- a/osfmk/arm64/corecrypto/arm64_isa_compatibility.h
++++ b/osfmk/arm64/corecrypto/arm64_isa_compatibility.h
+@@ -37,7 +37,7 @@
+ // #include <Availability.h>
+ #include <sys/cdefs.h>
+ 
+-#if defined(__clang__) && ((defined(__apple_build_version__) && __apple_build_version__ > 5010000))
++#if 1 /* UNIXNU_V_CRYPTO: LLVM's integrated assembler needs the v.4s operand form */
+ #define __USES_V_CRYPTO_INTRINSICS 1
+ #else
+ #define __USES_V_CRYPTO_INTRINSICS 0

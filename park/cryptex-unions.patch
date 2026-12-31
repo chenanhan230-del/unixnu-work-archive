@@ -1,0 +1,116 @@
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -8409,28 +8409,36 @@
+ 	 * stay visible. Nothing is copied and nothing is written to the root volume. */
+ 	/* DIAGNOSTIC: the /usr/lib bindfs union is the only thing that touches the directory dyld loads libSystem
+ 	 * from; run it only with t733-dpu-scanout=1 while that is under test. */
+-	/* UNIXNU 2026-11-13 usrlib: run the cryptex usr/lib union unconditionally. */
++	/* UNIXNU 2026-11-14 cryptex unions: iOS 17 keeps the executable files that are not inside the
++	 * dyld shared cache in the SystemCryptex volume (03-notes/2026-11-14-CRYPTEX-DIFF.md lists 186
++	 * real gaps: pkd's PlugInKitDaemon, the four WebKit appex executables, SafariServices.wkbundle,
++	 * Bookmarks.bundle). That volume is mounted at /private/preboot here, so those files are
++	 * invisible at their real paths, and pkd died sixteen times with "Library not loaded:
++	 * /System/Library/PrivateFrameworks/PlugInKitDaemon.framework/PlugInKitDaemon (no such file,
++	 * not in dyld cache)". Union every cryptex subtree over its sealed counterpart: bindfs merges
++	 * by name, so the sealed lower entries stay visible and nothing is copied. System/Library/Caches
++	 * is deliberately not unioned; DYLD_SHARED_CACHE_DIR already points at the cryptex copy. */
+ 	if (1) {
+ 		extern volatile int native_bindfs_boot_mount;
+-		static const char *const cryptex_usr_lib[] = {
+-			/* The cryptex volume is mounted at /private/preboot here (its root holds System/ and usr/,
+-			 * and /private/preboot/System/Library/Caches/com.apple.dyld resolves), so its usr/lib is one
+-			 * level down. The /System/Cryptexes paths stay as fallbacks for a normal iOS layout. */
+-			"/private/preboot/usr/lib",
+-			"/System/Volumes/Preboot/usr/lib",
+-			"/System/Cryptexes/OS/usr/lib",
+-			"/private/preboot/Cryptexes/OS/usr/lib",
+-			"/System/Volumes/Preboot/Cryptexes/OS/usr/lib",
+-			"/private/preboot/System/Cryptexes/OS/usr/lib",
+-			/* The bindfs diagnostic in the 22:0x boots names this hash directory explicitly. */
+-			"/private/preboot/A876A90FB5ED8362C02B918649E20494BACD5C61CCD8CAAD826097B361D7A0B6B21872F6B135DEDD5247B8D7FB0C4BC1/Cryptexes/OS/usr/lib",
+-			"/private/preboot/A876A90FB5ED8362C02B918649E20494BACD5C61CCD8CAAD826097B361D7A0B6B21872F6B135DEDD5247B8D7FB0C4BC1/usr/lib",
++		static const struct cryptex_union_pair {
++			const char *source;
++			const char *target;
++		} cryptex_unions[] = {
++			/* The cryptex volume is mounted at /private/preboot here (its root holds System/ and
++			 * usr/), so its trees are one level down. */
++			{ "/private/preboot/usr/lib", "/usr/lib" },
++			{ "/private/preboot/System/Library/PrivateFrameworks",
++			    "/System/Library/PrivateFrameworks" },
++			{ "/private/preboot/System/Library/ExtensionKit", "/System/Library/ExtensionKit" },
++			{ "/private/preboot/System/Library/Accounts", "/System/Library/Accounts" },
++			{ "/private/preboot/System/Library/DigitalSeparation",
++			    "/System/Library/DigitalSeparation" },
+ 		};
+-		int unioned = 0;
+-		for (unsigned c = 0; c < sizeof(cryptex_usr_lib) / sizeof(cryptex_usr_lib[0]); c++) {
++		unsigned unioned = 0;
++		for (unsigned c = 0; c < sizeof(cryptex_unions) / sizeof(cryptex_unions[0]); c++) {
+ 			vnode_t probe = NULLVP;
+-			if (vnode_lookup(cryptex_usr_lib[c], 0, &probe, vfs_context_current())) {
+-				printf("T733 usrlib: src=%s absent\n", cryptex_usr_lib[c]);
++			if (vnode_lookup(cryptex_unions[c].source, 0, &probe, vfs_context_current())) {
++				printf("T733 cryptex: src=%s absent\n", cryptex_unions[c].source);
+ 				continue;
+ 			}
+ 			vnode_put(probe);
+@@ -8438,35 +8446,35 @@
+ 			    .path = (user_addr_t)scratch_addr + 0x20, .flags = MNT_RDONLY | MNT_UNION,
+ 			    .data = (user_addr_t)scratch_addr + 0x100};
+ 			int32_t result = 0;
+-			if (copyout("bindfs", request.type, 7) || copyout("/usr/lib", request.path, sizeof("/usr/lib")) ||
+-			    copyout(cryptex_usr_lib[c], request.data, strlen(cryptex_usr_lib[c]) + 1)) {
+-				printf("T733 usrlib: src=%s copyout failed\n", cryptex_usr_lib[c]);
+-				break;
++			if (copyout("bindfs", request.type, 7) ||
++			    copyout(cryptex_unions[c].target, request.path, strlen(cryptex_unions[c].target) + 1) ||
++			    copyout(cryptex_unions[c].source, request.data, strlen(cryptex_unions[c].source) + 1)) {
++				printf("T733 cryptex: src=%s copyout failed\n", cryptex_unions[c].source);
++				continue;
+ 			}
+ 			native_bindfs_boot_mount = 1;
+ 			int mount_error = mount(p, &request, &result);
+ 			native_bindfs_boot_mount = 0;
+-			printf("T733 usrlib: src=%s mount=%d result=%d\n", cryptex_usr_lib[c], mount_error, result);
+-			unioned = (mount_error == 0);
+-			break;
+-		}
+-		if (unioned) {
+-			/* The union has to show both halves: a sealed lower entry and the cryptex one. */
+-			vnode_t lower = NULLVP, upper = NULLVP;
+-			int lower_error = vnode_lookup("/usr/lib/dyld", 0, &lower, vfs_context_current());
+-			int upper_error = vnode_lookup("/usr/lib/libobjc-trampolines.dylib", 0, &upper,
+-			    vfs_context_current());
+-			if (!lower_error) {
+-				vnode_put(lower);
+-			}
+-			if (!upper_error) {
+-				vnode_put(upper);
++			printf("T733 cryptex: src=%s dst=%s mount=%d result=%d\n", cryptex_unions[c].source,
++			    cryptex_unions[c].target, mount_error, result);
++			if (mount_error == 0) {
++				unioned++;
+ 			}
+-			printf("T733 usrlib: verify lower(dyld)=%d upper(libobjc-trampolines)=%d\n", lower_error,
+-			    upper_error);
+-		} else {
+-			printf("T733 usrlib: no cryptex candidate matched, union skipped\n");
+ 		}
++		/* Both halves of the union have to be visible: a sealed entry and a cryptex-only one. */
++		vnode_t lower = NULLVP, upper = NULLVP;
++		int lower_error = vnode_lookup("/usr/lib/dyld", 0, &lower, vfs_context_current());
++		int upper_error = vnode_lookup(
++		    "/System/Library/PrivateFrameworks/PlugInKitDaemon.framework/PlugInKitDaemon", 0,
++		    &upper, vfs_context_current());
++		if (!lower_error) {
++			vnode_put(lower);
++		}
++		if (!upper_error) {
++			vnode_put(upper);
++		}
++		printf("T733 cryptex: unions=%u verify lower(dyld)=%d upper(kitdaemon)=%d\n", unioned,
++		    lower_error, upper_error);
+ 	}
+ 
+ #if defined(XNU_OWNER_DATA_MOUNT) && XNU_OWNER_DATA_MOUNT

@@ -1,0 +1,67 @@
+PATCHED
+ALREADY
+== archive build 20:14:22
+/root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/build/adreno6xx/libAdreno6xx.a
+== convert to Darwin format
+== a6xx_start in archive: 1
+== kernel build 20:14:33
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /root/UniXNU
+== submodules: drivers/AdrenoMetal has local changes, not updated
+== submodules /root/UniXNU-redwood
+== submodules: drivers/Adreno6xx has local changes, not updated
+== submodules: drivers/ArmCpu has local changes, not updated
+== submodules: drivers/DarwinBoot has local changes, not updated
+== submodules: drivers/NativeUfs has local changes, not updated
+== submodules: kits/NativePrelink has local changes, not updated
+== tree /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/prepare-storage-headers.py
+== kernel: archive-01-build-corecrypto-14
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-corecrypto-14.py
+== kernel: archive-02-build-corecrypto-14
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-corecrypto-14.py --namespace
+== kernel: component-ArmDTPlatform
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py ArmDTPlatform
+== kernel: component-ArmCpu
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py ArmCpu
+== kernel: component-AppleKeyStoreState
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py AppleKeyStoreState
+== kernel: archive-06-build-platform-power
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-platform-power.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json
+== kernel: archive-07-build-cpu-power
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-cpu-power.py --tree .
+== kernel: component-NativeUsbNetwork
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-usb-network.py --tree /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree
+== kernel: component-SoftwareAES
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-arm-driver.py SoftwareAES
+== kernel: archive-10-build-native-ufs
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-native-ufs.sh
+== kernel: archive-11-build-native-ufs-bindings
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-native-ufs-bindings.py --tree .
+== kernel: archive-12-build-bringup-stub
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-bringup-stub.sh
+== kernel: archive-13-build-verified-root-stub
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-verified-root-stub.sh
+== kernel: archive-14-build-native-ram-block-stub
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-native-ram-block-stub.sh
+== kernel: archive-15-build-software-display
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-software-display.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json
+== kernel: archive-16-build-touch-input
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-touch-input.py --tree . --kernelcache .cache/firmware/redwood-inputs/kernelcache.decompressed --layout .cache/firmware/redwood-inputs/bindings/kernel.json
+/root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/kits/redwood/T733Touch.cpp:261:5: error: use of undeclared identifier 'seScan'
+  261 |     seScan();
+      |     ^~~~~~
+/root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/kits/redwood/T733Touch.cpp:262:5: error: use of undeclared identifier 'seScan'
+  262 |     seScan();
+      |     ^~~~~~
+/root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/kits/redwood/T733Touch.cpp:307:13: error: redefinition of 'seScan'
+  307 | static void seScan(void)
+      |             ^
+/root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/kits/redwood/T733Touch.cpp:280:13: note: previous definition is here
+  280 | static void seScan(void)
+      |             ^
+3 errors generated.
+
+unixnu: python3 failed (1); full log: /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/logs/archive-16-build-touch-input.log

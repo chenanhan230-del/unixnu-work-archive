@@ -1,0 +1,8 @@
+/root/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/AArch64/AsmMacroLib.h
+/root/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/AArch64/ProcessorBind.h
+/root/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/Base.h
+/root/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/CompilerIntrinsicsLib/AArch64/Atomics.S
+/root/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/CompilerIntrinsicsLib/AArch64/ashlti3.S
+/root/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/CompilerIntrinsicsLib/memcpy.c
+/root/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/CompilerIntrinsicsLib/memset.c
+/root/dboot-build/build/DarwinBoot/DEBUG_CLANGPDB/AARCH64/MdePkg/Library/CompilerIntrinsicsLib/CompilerIntrinsicsLib/DEBUG/AutoGen.h

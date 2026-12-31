@@ -1,0 +1,32 @@
+--- a/libkern/c++/OSMetaClass.cpp
++++ b/libkern/c++/OSMetaClass.cpp
+@@ -882,20 +882,16 @@
+ 				    sAllClassesDict->getObject((const char *)me->className));
+ 
+ 				if (orig) {
+-					/* Log this error here so we can include the class name.
+-					 * xxx - we should look up the other kext that defines the class
+-					 */
+-#if defined(XNU_TARGET_OS_OSX)
+-					OSKextLog(myKext, kOSMetaClassLogSpec,
+-#else
+-					panic(
+-#endif /* defined(XNU_TARGET_OS_OSX) */
+-					    "OSMetaClass: Kext %s class %s is a duplicate;"
+-					    "kext %s already has a class by that name.",
++					/* A class this kernel image already registered (one of the drivers
++					 * built into the kernel) is not fatal: name it and keep going.
++					 * orig->reserved->kext is NULL for kernel-built classes, so the kext
++					 * name is only printed when the earlier class came from a kext. */
++					printf("OSMetaClass: Kext %s class %s is already registered%s%s\n",
+ 					    sStalled->kextIdentifier, (const char *)me->className,
+-					    ((OSKext *)orig->reserved->kext)->getIdentifierCString());
+-					result = kOSMetaClassDuplicateClass;
+-					break;
++					    orig->reserved->kext ? " by kext " : "",
++					    orig->reserved->kext
++					    ? ((OSKext *)orig->reserved->kext)->getIdentifierCString() : "");
++					continue;
+ 				}
+ 				unsigned int depth = 1;
+ 				while ((me = me->superClassLink)) {

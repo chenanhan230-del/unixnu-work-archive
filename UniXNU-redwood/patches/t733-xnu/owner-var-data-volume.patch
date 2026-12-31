@@ -1,0 +1,261 @@
+Subject: [PATCH] t733: mount the owner Data volume, run the launchd policy, union the cryptex usr/lib
+
+The personality mounts the sealed root and the SystemCryptex volume, and
+its boot calls only exist inside #if XNU_OWNER_DATA_MOUNT (0 here), so
+nothing ever mounted /private/var: launchd could not create its database,
+watchdogd was never disabled (its exit panics the kernel) and libobjc could
+not load /usr/lib/libobjc-trampolines.dylib, which aborts every process
+that needs a msgSend trampoline.
+
+Mount the APFS volume slice NativeUfs publishes under the UFS window
+sheng-var-window (Data) read-write at /private/var, create the 23
+directories the original first boot expects, write the launchd job policy
+through sheng_boot_watchdog_policy, and union the cryptex usr/lib over
+/usr/lib with bindfs. root-unauthenticated-ok=1 accepts the unsealed owner
+root instead of panicking in bsd_init.
+
+---
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7188,6 +7188,124 @@
+ 	native_owner_cache_status = error;
+ 	native_owner_cache_checkpoint(error, cache_authorized);
+ 	return error;
++}
++#endif
++
++#if defined(XNU_OWNER_CACHE_MOUNT) && XNU_OWNER_CACHE_MOUNT
++/* The owner Data volume of the payload. NativeUfs publishes one APFS volume slice below the UFS window named by boot-arg
++ * sheng-var-window (Data); that slice is mounted read-write at /private/var before launchd starts. Everything the original OS
++ * keeps on Data - the launchd database, the preferences, the keybag directory, the mobile home - needs this mount, and the
++ * volume media only appears once the APFS container is up, hence the wait. sheng-var-fs overrides the file system type (apfs).
++ * A missing window or volume is reported and the boot continues without Data. */
++extern int native_ufs_window_volume_device_wait(const char *window, dev_t *device, char *path, size_t size, unsigned timeout_ms);
++static const char *const native_owner_var_skeleton_paths[] = {
++	"/private/var/log",
++	"/private/var/log/com.apple.xpc.launchd",
++	"/private/var/log/DiagnosticReports",
++	"/private/var/keybags",
++	"/private/var/tmp",
++	"/private/var/run",
++	"/private/var/db",
++	"/private/var/db/dyld",
++	"/private/var/db/timezone",
++	"/private/var/db/timezone/zoneinfo",
++	"/private/var/folders",
++	"/private/var/backups",
++	"/private/var/spool",
++	"/private/var/audit",
++	"/private/var/crash",
++	"/private/var/MobileSoftwareUpdate",
++	"/private/var/mobile",
++	"/private/var/mobile/Library",
++	"/private/var/mobile/Library/Preferences",
++	"/private/var/mobile/Library/Caches",
++	"/private/var/mobile/Media",
++	"/private/var/root",
++	"/private/var/root/Library",
++};
++/* The Data volume of the payload starts empty: launchd cannot create its database, the watchdog policy has nowhere to write and
++ * mkb cannot store a keybag until the directories the original first boot expects exist. Create them through the mkdir syscall
++ * (the scratch page is free above 0xc00 here); the list is ordered so every parent is created before its children, and an
++ * existing directory counts as present. */
++static int
++native_owner_var_mkdir(proc_t p, user_addr_t scratch, const char *path)
++{
++	struct mkdir_args request = {.path = scratch + 0x680, .mode = 0755};
++	int32_t result = 0;
++	int error = copyout(path, request.path, strlen(path) + 1);
++	if (error) {
++		return error;
++	}
++	error = mkdir(p, &request, &result);
++	return error == EEXIST ? 0 : error;
++}
++static void
++native_owner_var_skeleton(proc_t p, user_addr_t scratch)
++{
++	size_t count = sizeof(native_owner_var_skeleton_paths) / sizeof(native_owner_var_skeleton_paths[0]);
++	size_t present = 0;
++	for (size_t index = 0; index < count; ++index) {
++		int error = native_owner_var_mkdir(p, scratch, native_owner_var_skeleton_paths[index]);
++		if (error) {
++			printf("UNIXNU: var skeleton %s failed %d\n", native_owner_var_skeleton_paths[index], error);
++			continue;
++		}
++		++present;
++	}
++	printf("UNIXNU: var skeleton %zu/%zu directories present\n", present, count);
++}
++static int
++native_owner_var_prepare(proc_t p, user_addr_t scratch)
++{
++	const char *window = "Data", *fstype = "apfs";
++	char window_buffer[32] = {0}, fstype_buffer[16] = {0};
++	if (PE_parse_boot_argn("sheng-var-window", window_buffer, sizeof(window_buffer))) {
++		window = window_buffer;
++	}
++	if (PE_parse_boot_argn("sheng-var-fs", fstype_buffer, sizeof(fstype_buffer))) {
++		fstype = fstype_buffer;
++	}
++	dev_t device = NODEV;
++	char device_path[64] = {0};
++	if (!native_ufs_window_volume_device_wait(window, &device, device_path, sizeof(device_path), 30000)) {
++		printf("UNIXNU: no APFS volume media under window %s\n", window);
++		return ENOENT;
++	}
++	(void)device;
++	/* The rw twin of the user-mount payload the SystemOS mount qualifies: an anonymous owner and no readonly flag. */
++	user64_addr_t spec = scratch + 0x160;
++	uint8_t mount_data[0x150] = {0};
++	uint16_t mount_mode = 1;
++	uint32_t anonymous_owner = 99;
++	memcpy(mount_data, &spec, sizeof(spec));
++	memcpy(mount_data + 16, &mount_mode, sizeof(mount_mode));
++	memcpy(mount_data + 0x144, &anonymous_owner, sizeof(anonymous_owner));
++	memcpy(mount_data + 0x148, &anonymous_owner, sizeof(anonymous_owner));
++	struct mount_args request = {.type = scratch + 0x100, .path = scratch + 0x120,
++	    .flags = 0, .data = scratch + 0x200};
++	int error = copyout(fstype, request.type, strlen(fstype) + 1);
++	if (!error) {
++		error = copyout("/private/var", request.path, sizeof("/private/var"));
++	}
++	if (!error) {
++		error = copyout(device_path, spec, strlen(device_path) + 1);
++	}
++	if (!error) {
++		error = copyout(mount_data, request.data, sizeof(mount_data));
++	}
++	if (error) {
++		printf("UNIXNU: owner /private/var request copyout failed: %d\n", error);
++		return error;
++	}
++	printf("UNIXNU: owner /private/var: calling mount(%s) fstype=%.15s rw\n", device_path, fstype);
++	int32_t result = 0;
++	error = mount(p, &request, &result);
++	printf("UNIXNU: owner /private/var <- %s (%s) mount status %d result %d\n", window, device_path, error, result);
++	if (error) {
++		return error;
++	}
++	native_owner_var_skeleton(p, scratch);
++	return 0;
+ }
+ #endif
+ 
+@@ -8124,6 +8242,96 @@
+ 	boot_progress_stage("SystemOS mount returned");
+ 	if (cache_error) panic("offline owner SystemOS mount failed: %d", cache_error);
+ #endif
++#if defined(XNU_OWNER_CACHE_MOUNT) && XNU_OWNER_CACHE_MOUNT
++	{
++		int var_error = native_owner_var_prepare(p, (user_addr_t)scratch_addr);
++		boot_progress_stage("owner var mount returned");
++		if (var_error) {
++			printf("UNIXNU: owner /private/var mount failed: %d\n", var_error);
++		}
++	}
++#endif
++
++	/* launchd job policy (sheng-disable-watchdogd / t733-disable-*): writes the overrides launchd
++	 * reads from /private/var/db/com.apple.xpc.launchd/disabled.plist. It has to run after the Data
++	 * mount above. The original call sits inside #if XNU_OWNER_DATA_MOUNT, which is 0 in this build,
++	 * so the policy never ran and watchdogd kept starting - and its exit panics the kernel. */
++	{
++		extern int sheng_boot_watchdog_policy(void *, uint64_t) __attribute__((weak_import));
++		if (sheng_boot_watchdog_policy) {
++			int policy_error = sheng_boot_watchdog_policy(p, (uint64_t)scratch_addr);
++			printf("T733 watchdog policy: result=%d\n", policy_error);
++		} else {
++			printf("T733 watchdog policy: unavailable\n");
++		}
++	}
++
++	/* iPadOS 17 keeps the runtime libraries that are not inside the dyld shared cache as real files
++	 * in the SystemCryptex volume (native_owner_cache_prepare above mounts it), and the root
++	 * volume only carries skeletons of those trees. The cryptex is what actually holds
++	 * /usr/lib/libobjc-trampolines.dylib (libobjc dlopens it, and every Objective-C process aborts
++	 * with "no such file, not in dyld cache" while it is missing) and
++	 * /System/Library/PrivateFrameworks/PlugInKitDaemon.framework/PlugInKitDaemon (pkd links it,
++	 * crashes on every spawn without it, and SpringBoard then blocks forever in the
++	 * ChronoServices/PluginKit RPC - the desktop never appears).
++	 *
++	 * bindfs with MNT_UNION merges by name, so unioning the cryptex subtree over the sealed one
++	 * adds the missing files while every lower entry stays visible. Nothing is copied and nothing
++	 * is written to the read-only root volume. The table is driver-agnostic: a source that is
++	 * absent on this build is skipped with a log line. */
++	unsigned cryptex_unions_enabled = 0;
++	if (PE_parse_boot_argn("t733-dpu-scanout", &cryptex_unions_enabled, sizeof(cryptex_unions_enabled)) && cryptex_unions_enabled == 1) {
++		extern volatile int native_bindfs_boot_mount;
++		static const struct { const char *source; const char *target; } cryptex_unions[] = {
++			{ "/private/preboot/usr/lib", "/usr/lib" },
++			{ "/private/preboot/System/Library/PrivateFrameworks", "/System/Library/PrivateFrameworks" },
++			{ "/private/preboot/System/Library/Frameworks", "/System/Library/Frameworks" },
++			{ "/private/preboot/System/Library/ExtensionKit", "/System/Library/ExtensionKit" },
++			{ "/private/preboot/System/Library/Accounts", "/System/Library/Accounts" },
++			{ "/private/preboot/System/Library/DigitalSeparation", "/System/Library/DigitalSeparation" },
++		};
++		for (unsigned u = 0; u < sizeof(cryptex_unions) / sizeof(cryptex_unions[0]); u++) {
++			vnode_t probe = NULLVP;
++			if (vnode_lookup(cryptex_unions[u].source, 0, &probe, vfs_context_current())) {
++				printf("T733 cryptex-union: src=%s absent\n", cryptex_unions[u].source);
++				continue;
++			}
++			vnode_put(probe);
++			struct mount_args request = {.type = (user_addr_t)scratch_addr,
++			    .path = (user_addr_t)scratch_addr + 0x20, .flags = MNT_RDONLY | MNT_UNION,
++			    .data = (user_addr_t)scratch_addr + 0x100};
++			int32_t result = 0;
++			if (copyout("bindfs", request.type, 7) ||
++			    copyout(cryptex_unions[u].target, request.path, strlen(cryptex_unions[u].target) + 1) ||
++			    copyout(cryptex_unions[u].source, request.data, strlen(cryptex_unions[u].source) + 1)) {
++				printf("T733 cryptex-union: src=%s copyout failed\n", cryptex_unions[u].source);
++				continue;
++			}
++			native_bindfs_boot_mount = 1;
++			int mount_error = mount(p, &request, &result);
++			native_bindfs_boot_mount = 0;
++			printf("T733 cryptex-union: src=%s dst=%s mount=%d result=%d\n", cryptex_unions[u].source,
++			    cryptex_unions[u].target, mount_error, result);
++		}
++		{
++			static const char *const probes[] = {
++				"/usr/lib/libobjc-trampolines.dylib",
++				"/usr/lib/dyld",
++				"/System/Library/PrivateFrameworks/PlugInKitDaemon.framework/PlugInKitDaemon",
++				"/System/Library/PrivateFrameworks/PlugInKitDaemon.framework/Info.plist",
++				"/System/Library/Frameworks/UIKit.framework/Info.plist",
++			};
++			for (unsigned i = 0; i < sizeof(probes) / sizeof(probes[0]); i++) {
++				vnode_t found = NULLVP;
++				int found_error = vnode_lookup(probes[i], 0, &found, vfs_context_current());
++				if (!found_error) {
++					vnode_put(found);
++				}
++				printf("T733 cryptex-union: verify %s=%d\n", probes[i], found_error);
++			}
++		}
++	}
++
+ #if defined(XNU_OWNER_DATA_MOUNT) && XNU_OWNER_DATA_MOUNT
+ 	boot_progress_stage("Data mount enter");
+ 	int data_error = native_owner_data_prepare(p, (user_addr_t)scratch_addr);
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -1097,7 +1097,16 @@
+ 			}
+ #endif
+ 			if (autherr && !owner_authorized) {
+-				panic("rootvp not authenticated after mounting");
++				/* The owner payload's root volume is a plain copy of the sealed image: the APFS root hash does not verify against
++				 * the owner trust anchor, so root-unauthenticated-ok=1 accepts it instead of panicking. */
++				int unauthenticated_ok = 0;
++				if (PE_parse_boot_argn("root-unauthenticated-ok", &unauthenticated_ok,
++				    sizeof(unauthenticated_ok)) && unauthenticated_ok == 1) {
++					printf("UNIXNU: accepting unauthenticated root (sealedness status %d) because root-unauthenticated-ok=1\n",
++					    autherr);
++				} else {
++					panic("rootvp not authenticated after mounting");
++				}
+ 			}
+ #if defined(XNU_OWNER_ROOT_TRUST) && XNU_OWNER_ROOT_TRUST
+ 			{

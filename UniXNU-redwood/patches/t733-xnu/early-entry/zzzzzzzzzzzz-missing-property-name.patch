@@ -1,0 +1,17 @@
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
+@@ -934,10 +934,14 @@
+ 			return *((uint64_t const *)prop);
+ 		} else {
+ 			panic("CPU property '%s' has bad size %u", propertyName, propSize);
+ 		}
+ 	} else {
++			/* UNIXNU_MISSING_PROPERTY: report the name before the panic; it always fits a line. */
++			extern void arm_early_stage(unsigned int stage, unsigned int color, const char *text);
++			arm_early_stage(36, 0x00c00000, "missing property:");
++			arm_early_stage(36, 0x00c00000, propertyName);
+ 		if (default_value == ML_READPROP_MANDATORY) {
+ 			panic("Missing mandatory property '%s'", propertyName);
+ 		}
+ 		return default_value;
+ 	}

@@ -1,0 +1,6 @@
+already patched
+40:#if 1 /* UNIXNU_V_CRYPTO: LLVM's integrated assembler needs the v.4s operand form */
+===== attempt 1 11:55:59 =====
+attempt 1 exit=0
+BUILD_OK
+LOOP_DONE

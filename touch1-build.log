@@ -1,0 +1,17 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /root/UniXNU
+== submodules: drivers/AdrenoMetal has local changes, not updated
+== submodules /root/UniXNU-redwood
+== submodules: drivers/Adreno6xx has local changes, not updated
+== submodules: drivers/ArmCpu has local changes, not updated
+== submodules: drivers/DarwinBoot has local changes, not updated
+== submodules: drivers/NativeUfs has local changes, not updated
+== submodules: kits/NativePrelink has local changes, not updated
+== tree /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree
+== payload
+== kernel args: -v serial=3 debug=0x14e kt_fixed_zones=120 kernel_stack_pages=16 sheng-smp=1 cpus=8 native-ufs-root=1 kextlog=0xffffffff native-ufs-debug-window=64 sheng-pmgr=2 native-usb-debug=1 native-usb-window=86400 nointr_consio=1 sheng-gpu-addon=1 native-process-logs=1 sheng-log=1 sheng-data-persist=2 sheng-log-reserve=1024 sheng-root-unverified=1 root-unauthenticated-ok=1 launchdsuffix=release sheng-var-window=Data sheng-timer-probe=1 amfi_get_out_of_my_way=1 sheng-disable-watchdogd=1 t733-disable-locationd=1 t733-disable-identityservicesd=1 offline-mobile-graphics-load=1 offline-legacy-register=1 offline-legacy-phase=4 offline-legacy-gop=1 offline-legacy-unit-scale=2 offline-legacy-pm=1 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-key-events=1 sheng-aks=1 sheng-vsync=60 t733-fb-writecombine=1 t733-display-bind-big=1 t733-dpu-scanout=0 t733-touch=1 t733-battery=0 t733-cpu-dvfs=1 t733-display-power=1 t733-managed-rt-normal=1 native-adreno-a6xx=1
++ /usr/bin/dtc -I dts -O dtb -o /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/device-tree/hardware.dtb -i /root/UniXNU/out/feeds/unixnu-sm7325-common-3b798c6e/dts /root/UniXNU-redwood/dts/board.dts
+== payload: file DarwinBoot.efi -> /EFI/UniXNU/Payloads/DarwinBoot.efi
+== payload: [payload.install] without --data-ramdisk; the install entry carries no Data seed
+== payload: /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/payload/payload.img (96 MiB)
+== next: run ./unixnu bootimg to pack this payload into the boot image

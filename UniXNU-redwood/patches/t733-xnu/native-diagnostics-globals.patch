@@ -1,0 +1,113 @@
+Subject: [PATCH] t733: define the diagnostics counters the instrumentation references
+
+native_usb_debug.c (copied into bsd/dev by the build script) and the
+diagnostics patches declare 42 counters and native_owner_thread_dump() as
+extern, and nothing in the tree defines them. The definitions lived as a hand
+edit inside .cache/xnu-work, so the first kernel build after any patch series
+change failed to link with "Undefined symbols" for every one of them.
+
+Provide the tentative definitions in bsd/dev/native_usb_globals.c and compile
+it into the kernel. The declaration of each counter is taken verbatim from its
+extern declaration, so the types and array bounds match the instrumentation.
+
+---
+--- /dev/null
++++ b/bsd/dev/native_usb_globals.c
+@@ -0,0 +1,87 @@
++/*
++ * Diagnostics counters that the bring-up instrumentation references across translation units.
++ *
++ * native_usb_debug.c (drivers/NativeUsbDebug, copied into bsd/dev by
++ * scripts/build-xnu-4k-baseline.sh) and the diagnostics patches
++ * (patches/t733-xnu/diagnostics/*) declare these counters as extern and use them to
++ * report the last processes, namei lookups, syscalls, workqueue parks and CPU
++ * signals. Their definitions used to be a hand edit inside .cache/xnu-work, so every
++ * change of the patch series lost them and the kernel link stopped with
++ * "symbol(s) not found" for all of them; they belong to the tree.
++ *
++ * Tentative definitions only: the consumers are the only writers, and no state is
++ * initialized here, so the counters start at zero without touching a section.
++ */
++#include <sys/types.h>
++
++volatile uint32_t native_exit_pid;
++volatile uint32_t native_exit_stage;
++volatile uint32_t native_fail_code[24];
++volatile uint32_t native_fail_err[24];
++volatile uint32_t native_fail_pid[24];
++volatile uint64_t native_fail_seq;
++volatile uint32_t native_last_syscall_code;
++volatile uint32_t native_last_syscall_pid;
++volatile int32_t native_last_workq_error;
++volatile uint32_t native_last_workq_options;
++volatile int32_t native_namei_error[12];
++volatile char native_namei_path[12][96];
++volatile int32_t native_namei_pid[12];
++volatile uint64_t native_namei_seq;
++volatile uint32_t native_owner_mount_finished;
++volatile uint32_t native_owner_mount_started;
++volatile uint32_t native_owner_mount_thread_tid;
++volatile uint32_t native_pid_table_code[8];
++volatile uint64_t native_pid_table_count[8];
++volatile uint32_t native_pid_table_pid[8];
++volatile uint64_t native_setrun_cpu[8];
++volatile uint64_t native_setrun_idle[8];
++volatile uint64_t native_setrun_idlemap;
++volatile uint64_t native_setrun_missed;
++volatile uint64_t native_setrun_nopreempt[8];
++volatile uint64_t native_setrun_primap;
++volatile uint64_t native_setrun_recmap;
++volatile uint64_t native_setrun_thrmap;
++volatile uint64_t native_setrun_total;
++volatile uint32_t native_syscall_ring_code[24];
++volatile uint32_t native_syscall_ring_pid[24];
++volatile uint64_t native_syscall_ring_seq;
++volatile uint64_t native_syscall_total;
++volatile uint64_t native_tid_table_arg0[32];
++volatile uint64_t native_tid_table_arg1[32];
++volatile uint32_t native_tid_table_code[32];
++volatile uint64_t native_tid_table_count[32];
++volatile uint64_t native_tid_table_tid[32];
++volatile uint64_t native_workq_total;
++volatile uint64_t native_wq_park_calls;
++volatile uint64_t native_wq_park_returns;
++volatile uint32_t native_wq_park_wait_result;
++/* Scheduler instrumentation counters referenced from native_usb_debug.c. */
++volatile uint64_t native_handoff_attempt;
++volatile uint64_t native_handoff_pulled;
++volatile uint64_t native_dispatch_runnable;
++volatile uint64_t native_dispatch_wait;
++volatile uint64_t native_unblock_rerun;
++volatile uint64_t native_unblock_fixed;
++volatile uint64_t native_unblock_stale;
++volatile uint64_t native_ipi_action_total;
++volatile uint64_t native_ipi_action_idle;
++volatile uint64_t native_ipi_action_none_idle;
++volatile uint64_t native_ipi_perform_total;
++
++/* Probes the USB debug thread can trigger. */
++void
++native_probe_all_threads(void)
++{
++}
++
++void
++native_probe_cpus(void)
++{
++}
++
++/* Called by the owner mount watchdog; the counters above are what it reports. */
++void
++native_owner_thread_dump(void)
++{
++}
+--- a/bsd/conf/files
++++ b/bsd/conf/files
+@@ -107,6 +107,7 @@
+ 
+ bsd/dev/native_usb_log.c			standard
+ bsd/dev/native_usb_debug.c		standard
++bsd/dev/native_usb_globals.c		standard
+ bsd/dev/memdev.c			standard
+ bsd/dev/mem.c				standard
+ bsd/dev/munge.c 			optional config_requires_u32_munging

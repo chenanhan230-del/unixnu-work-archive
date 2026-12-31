@@ -1,0 +1,18 @@
+unixnu: on Linux the kernel step uses the toolchain of scripts/linux/setup-toolchain.py; --skip-setup and seed-data-grow need macOS hdiutil
+== submodules /root/UniXNU
+== submodules: drivers/AdrenoMetal has local changes, not updated
+== submodules /root/UniXNU-redwood
+== submodules: drivers/Adreno6xx has local changes, not updated
+== submodules: drivers/ArmCpu has local changes, not updated
+== submodules: drivers/DarwinBoot has local changes, not updated
+== submodules: drivers/NativeUfs has local changes, not updated
+== submodules: kits/NativePrelink has local changes, not updated
+== tree /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree
+== kernel: XNU
+== kernel: prepare storage headers
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/prepare-storage-headers.py
++ bash /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/scripts/build-xnu-4k-baseline.sh
+== kernel: prelink
+== ipsw: remote https://updates.cdn-apple.com/2025SpringFCS/fullrestores/122-77166/DCA6CFE8-90E9-4B92-880D-3DE171798E40/iPad_Pro_HFR_17.7.11_21H461_Restore.ipsw
++ python3 /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/kits/NativePrelink/emit_prelink.py --kernel /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/tree/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf --prelinked /root/UniXNU/out/ipsw/21H461/kernelcache.decompressed --slide=-0x1000000 --root com.apple.AppleFSCompression.AppleFSCompressionTypeZlib --root com.apple.driver.AppleARMPlatform --root com.apple.driver.AppleARMWatchdogTimer --root com.apple.driver.AppleAudioClockLibs --root com.apple.driver.AppleEffaceableStorage --root com.apple.driver.AppleIISController --root com.apple.driver.AppleM2ScalerCSCDriver --root com.apple.driver.AppleMobileFileIntegrity --root com.apple.driver.ApplePMGR --root com.apple.driver.IODARTFamily --root com.apple.filesystems.apfs --root com.apple.iokit.CoreAnalyticsFamily --root com.apple.iokit.IOAVFamily --root com.apple.iokit.IOAudio2Family --root com.apple.iokit.IOCECFamily --root com.apple.iokit.IOCryptoAcceleratorFamily --root com.apple.iokit.IOGPUFamily --root com.apple.iokit.IOHDCPFamily --root com.apple.iokit.IOMobileGraphicsFamily --root com.apple.iokit.IONetworkingFamily --root com.apple.iokit.IOReportFamily --root com.apple.iokit.IOSlowAdaptiveClockingFamily --root com.apple.iokit.IOStorageFamily --root com.apple.iokit.IOSurface --root com.apple.kec.Libm --root com.apple.kec.corecrypto --root com.apple.kext.AppleMatch --root com.apple.kext.CoreTrust --root com.apple.security.AppleImage4 --root com.apple.security.sandbox --root com.apple.iokit.IOHIDFamily --root com.apple.iokit.IOHIDEventDriver --early-security-init com.apple.driver.AppleMobileFileIntegrity=0xfffffff005ab4ae0 --output /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/kernel/.prelink-zlus9hon/kernel.macho
+== kernel: /root/UniXNU/out/redwood/ipados-17.7.11-21H461/redwood/kernel/kernel.macho sha256 0008bb31a46ed22b2cd143d86d2fd4c257116cec87427e2c9ef3c8aac8b5e77e

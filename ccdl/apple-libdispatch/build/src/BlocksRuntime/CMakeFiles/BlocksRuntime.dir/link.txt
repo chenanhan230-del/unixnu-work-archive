@@ -1,0 +1,1 @@
+/usr/local/bin/clang -fPIC -O3 -DNDEBUG -Xlinker --build-id=sha1 -shared -Wl,-soname,libBlocksRuntime.so -o ../../libBlocksRuntime.so CMakeFiles/BlocksRuntime.dir/data.c.o CMakeFiles/BlocksRuntime.dir/runtime.c.o 

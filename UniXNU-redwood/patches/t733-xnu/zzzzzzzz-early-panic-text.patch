@@ -1,0 +1,22 @@
+--- a/osfmk/arm64/sleh.c
++++ b/osfmk/arm64/sleh.c
+@@ -468,8 +468,19 @@
+ 	ss_valid = is_saved_state64(ss);
+ 	arm_saved_state64_t *state = saved_state64(ss);
+ 
+ 	os_atomic_cmpxchg(&original_faulting_state, NULL, state, seq_cst);
++	/*
++	 * UNIXNU_EARLY_PANIC_TEXT: before any thread exists (TPIDR_EL1 == 0) the ordinary panic path
++	 * faults inside current_thread() and the message is never printed, so put it on the early
++	 * console and stop instead of looping through the fault.
++	 */
++	if (current_thread_fast() == NULL) {
++		arm_early_stage(36, 0x00c00000, msg);
++		for (;;) {
++			__asm__ volatile ("wfe");
++		}
++	}
+ 
+ 	// rdar://80659177
+ 	// Read SoCD tracepoints up to twice — once the first time we call panic and
+ 	// another time if we encounter a nested panic after that.

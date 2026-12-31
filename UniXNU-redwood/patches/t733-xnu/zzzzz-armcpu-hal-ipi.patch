@@ -1,0 +1,94 @@
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
+@@ -149,6 +149,17 @@
+     kDeferredIPITimerDefault);
+ #endif /* defined(HAS_IPI) */
+ 
++/*
++ * This platform has no ACC block. The ArmCpu driver pends SGI0 on the target
++ * core's GIC redistributor instead, so the HAL signal entry points call into it.
++ * Weak: a build without that driver keeps the panics below.
++ */
++extern void armcpu_hal_signal(unsigned int cpu_mpidr, unsigned int type)
++    __attribute__((weak_import));
++#define ARMCPU_HAL_IPI_IMMEDIATE 0
++#define ARMCPU_HAL_IPI_DEFERRED  1
++#define ARMCPU_HAL_IPI_RETRACT   2
++
+ thread_t Idle_context(void);
+ 
+ SECURITY_READ_ONLY_LATE(bool) cpu_config_correct = true;
+@@ -238,22 +249,20 @@
+ }
+ #endif
+ 
+-#if !defined(HAS_IPI)
+-__dead2
+-#endif
+ void
+ ml_cpu_signal(unsigned int cpu_mpidr __unused)
+ {
+ #if defined(HAS_IPI)
+ 	ml_cpu_signal_type(cpu_mpidr, ARM64_REG_IPI_RR_TYPE_IMMEDIATE);
+ #else
++	if (armcpu_hal_signal != NULL) {
++		armcpu_hal_signal(cpu_mpidr, ARMCPU_HAL_IPI_IMMEDIATE);
++		return;
++	}
+ 	panic("Platform does not support ACC Fast IPI");
+ #endif
+ }
+ 
+-#if !defined(HAS_IPI)
+-__dead2
+-#endif
+ void
+ ml_cpu_signal_deferred_adjust_timer(uint64_t nanosecs)
+ {
+@@ -279,8 +288,8 @@
+ 
+ 	MSR("S3_5_C15_C3_1", abstime);
+ #else
++	/* No ACC: deferred IPIs are issued as immediate SGIs, so there is no timer. */
+ 	(void)nanosecs;
+-	panic("Platform does not support ACC Fast IPI");
+ #endif
+ }
+ 
+@@ -294,28 +303,30 @@
+ #endif
+ }
+ 
+-#if !defined(HAS_IPI)
+-__dead2
+-#endif
+ void
+ ml_cpu_signal_deferred(unsigned int cpu_mpidr __unused)
+ {
+ #if defined(HAS_IPI)
+ 	ml_cpu_signal_type(cpu_mpidr, ARM64_REG_IPI_RR_TYPE_DEFERRED);
+ #else
++	if (armcpu_hal_signal != NULL) {
++		armcpu_hal_signal(cpu_mpidr, ARMCPU_HAL_IPI_DEFERRED);
++		return;
++	}
+ 	panic("Platform does not support ACC Fast IPI deferral");
+ #endif
+ }
+ 
+-#if !defined(HAS_IPI)
+-__dead2
+-#endif
+ void
+ ml_cpu_signal_retract(unsigned int cpu_mpidr __unused)
+ {
+ #if defined(HAS_IPI)
+ 	ml_cpu_signal_type(cpu_mpidr, ARM64_REG_IPI_RR_TYPE_RETRACT);
+ #else
++	if (armcpu_hal_signal != NULL) {
++		armcpu_hal_signal(cpu_mpidr, ARMCPU_HAL_IPI_RETRACT);
++		return;
++	}
+ 	panic("Platform does not support ACC Fast IPI retraction");
+ #endif
+ }

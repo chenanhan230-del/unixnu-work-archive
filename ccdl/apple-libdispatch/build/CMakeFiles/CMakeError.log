@@ -1,0 +1,1033 @@
+Determining if the function _pthread_workqueue_init exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_93ead/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_93ead.dir/build.make CMakeFiles/cmTC_93ead.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_93ead.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=_pthread_workqueue_init -std=gnu11 -MD -MT CMakeFiles/cmTC_93ead.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_93ead.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_93ead.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_93ead
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_93ead.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=_pthread_workqueue_init CMakeFiles/cmTC_93ead.dir/CheckFunctionExists.c.o -o cmTC_93ead 
+/usr/bin/ld: CMakeFiles/cmTC_93ead.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `_pthread_workqueue_init'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_93ead.dir/build.make:100: cmTC_93ead] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_93ead/fast] Error 2
+
+
+
+Determining if the function getprogname exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_4b456/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_4b456.dir/build.make CMakeFiles/cmTC_4b456.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_4b456.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=getprogname -std=gnu11 -MD -MT CMakeFiles/cmTC_4b456.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_4b456.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_4b456.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_4b456
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4b456.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=getprogname CMakeFiles/cmTC_4b456.dir/CheckFunctionExists.c.o -o cmTC_4b456 
+/usr/bin/ld: CMakeFiles/cmTC_4b456.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `getprogname'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_4b456.dir/build.make:100: cmTC_4b456] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_4b456/fast] Error 2
+
+
+
+Determining if the function mach_absolute_time exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_ddb48/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_ddb48.dir/build.make CMakeFiles/cmTC_ddb48.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_ddb48.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=mach_absolute_time -std=gnu11 -MD -MT CMakeFiles/cmTC_ddb48.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_ddb48.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_ddb48.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_ddb48
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ddb48.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=mach_absolute_time CMakeFiles/cmTC_ddb48.dir/CheckFunctionExists.c.o -o cmTC_ddb48 
+/usr/bin/ld: CMakeFiles/cmTC_ddb48.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `mach_absolute_time'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_ddb48.dir/build.make:100: cmTC_ddb48] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_ddb48/fast] Error 2
+
+
+
+Determining if the function mach_approximate_time exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_34c86/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_34c86.dir/build.make CMakeFiles/cmTC_34c86.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_34c86.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=mach_approximate_time -std=gnu11 -MD -MT CMakeFiles/cmTC_34c86.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_34c86.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_34c86.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_34c86
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_34c86.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=mach_approximate_time CMakeFiles/cmTC_34c86.dir/CheckFunctionExists.c.o -o cmTC_34c86 
+/usr/bin/ld: CMakeFiles/cmTC_34c86.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `mach_approximate_time'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_34c86.dir/build.make:100: cmTC_34c86] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_34c86/fast] Error 2
+
+
+
+Determining if the function mach_port_construct exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_8918b/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_8918b.dir/build.make CMakeFiles/cmTC_8918b.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_8918b.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=mach_port_construct -std=gnu11 -MD -MT CMakeFiles/cmTC_8918b.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_8918b.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_8918b.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_8918b
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8918b.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=mach_port_construct CMakeFiles/cmTC_8918b.dir/CheckFunctionExists.c.o -o cmTC_8918b 
+/usr/bin/ld: CMakeFiles/cmTC_8918b.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `mach_port_construct'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_8918b.dir/build.make:100: cmTC_8918b] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_8918b/fast] Error 2
+
+
+
+Determining if the function malloc_create_zone exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_727a7/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_727a7.dir/build.make CMakeFiles/cmTC_727a7.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_727a7.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=malloc_create_zone -std=gnu11 -MD -MT CMakeFiles/cmTC_727a7.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_727a7.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_727a7.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_727a7
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_727a7.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=malloc_create_zone CMakeFiles/cmTC_727a7.dir/CheckFunctionExists.c.o -o cmTC_727a7 
+/usr/bin/ld: CMakeFiles/cmTC_727a7.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `malloc_create_zone'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_727a7.dir/build.make:100: cmTC_727a7] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_727a7/fast] Error 2
+
+
+
+Determining if the function pthread_key_init_np exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_91d61/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_91d61.dir/build.make CMakeFiles/cmTC_91d61.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_91d61.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=pthread_key_init_np -std=gnu11 -MD -MT CMakeFiles/cmTC_91d61.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_91d61.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_91d61.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_91d61
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_91d61.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=pthread_key_init_np CMakeFiles/cmTC_91d61.dir/CheckFunctionExists.c.o -o cmTC_91d61 
+/usr/bin/ld: CMakeFiles/cmTC_91d61.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `pthread_key_init_np'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_91d61.dir/build.make:100: cmTC_91d61] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_91d61/fast] Error 2
+
+
+
+Determining if the function pthread_attr_setcpupercent_np exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_0b1fb/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_0b1fb.dir/build.make CMakeFiles/cmTC_0b1fb.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_0b1fb.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=pthread_attr_setcpupercent_np -std=gnu11 -MD -MT CMakeFiles/cmTC_0b1fb.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_0b1fb.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_0b1fb.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_0b1fb
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0b1fb.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=pthread_attr_setcpupercent_np CMakeFiles/cmTC_0b1fb.dir/CheckFunctionExists.c.o -o cmTC_0b1fb 
+/usr/bin/ld: CMakeFiles/cmTC_0b1fb.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `pthread_attr_setcpupercent_np'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_0b1fb.dir/build.make:100: cmTC_0b1fb] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_0b1fb/fast] Error 2
+
+
+
+Determining if the function pthread_yield_np exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_e1497/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_e1497.dir/build.make CMakeFiles/cmTC_e1497.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_e1497.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=pthread_yield_np -std=gnu11 -MD -MT CMakeFiles/cmTC_e1497.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_e1497.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_e1497.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_e1497
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e1497.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=pthread_yield_np CMakeFiles/cmTC_e1497.dir/CheckFunctionExists.c.o -o cmTC_e1497 
+/usr/bin/ld: CMakeFiles/cmTC_e1497.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `pthread_yield_np'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_e1497.dir/build.make:100: cmTC_e1497] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_e1497/fast] Error 2
+
+
+
+Determining if the function pthread_main_np exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_3dc55/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_3dc55.dir/build.make CMakeFiles/cmTC_3dc55.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_3dc55.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=pthread_main_np -std=gnu11 -MD -MT CMakeFiles/cmTC_3dc55.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_3dc55.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_3dc55.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_3dc55
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3dc55.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=pthread_main_np CMakeFiles/cmTC_3dc55.dir/CheckFunctionExists.c.o -o cmTC_3dc55 
+/usr/bin/ld: CMakeFiles/cmTC_3dc55.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `pthread_main_np'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_3dc55.dir/build.make:100: cmTC_3dc55] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_3dc55/fast] Error 2
+
+
+
+Determining if the function pthread_workqueue_setdispatch_np exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f5cd3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f5cd3.dir/build.make CMakeFiles/cmTC_f5cd3.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_f5cd3.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=pthread_workqueue_setdispatch_np -std=gnu11 -MD -MT CMakeFiles/cmTC_f5cd3.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_f5cd3.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_f5cd3.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_f5cd3
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f5cd3.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=pthread_workqueue_setdispatch_np CMakeFiles/cmTC_f5cd3.dir/CheckFunctionExists.c.o -o cmTC_f5cd3 
+/usr/bin/ld: CMakeFiles/cmTC_f5cd3.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `pthread_workqueue_setdispatch_np'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_f5cd3.dir/build.make:100: cmTC_f5cd3] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_f5cd3/fast] Error 2
+
+
+
+Determining if the function strlcpy exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_5fb99/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_5fb99.dir/build.make CMakeFiles/cmTC_5fb99.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_5fb99.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=strlcpy -std=gnu11 -MD -MT CMakeFiles/cmTC_5fb99.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_5fb99.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_5fb99.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_5fb99
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5fb99.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=strlcpy CMakeFiles/cmTC_5fb99.dir/CheckFunctionExists.c.o -o cmTC_5fb99 
+/usr/bin/ld: CMakeFiles/cmTC_5fb99.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `strlcpy'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_5fb99.dir/build.make:100: cmTC_5fb99] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_5fb99/fast] Error 2
+
+
+
+Determining if the function arc4random exists failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_eb018/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_eb018.dir/build.make CMakeFiles/cmTC_eb018.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_eb018.dir/CheckFunctionExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -DCHECK_FUNCTION_EXISTS=arc4random -std=gnu11 -MD -MT CMakeFiles/cmTC_eb018.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_eb018.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_eb018.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_eb018
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_eb018.dir/link.txt --verbose=1
+/usr/local/bin/clang  -DCHECK_FUNCTION_EXISTS=arc4random CMakeFiles/cmTC_eb018.dir/CheckFunctionExists.c.o -o cmTC_eb018 
+/usr/bin/ld: CMakeFiles/cmTC_eb018.dir/CheckFunctionExists.c.o: in function `main':
+CheckFunctionExists.c:(.text+0x17): undefined reference to `arc4random'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_eb018.dir/build.make:100: cmTC_eb018] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_eb018/fast] Error 2
+
+
+
+Determining if files TargetConditionals.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_acfb6/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_acfb6.dir/build.make CMakeFiles/cmTC_acfb6.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_acfb6.dir/HAVE_TARGETCONDITIONALS_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_acfb6.dir/HAVE_TARGETCONDITIONALS_H.c.o -MF CMakeFiles/cmTC_acfb6.dir/HAVE_TARGETCONDITIONALS_H.c.o.d -o CMakeFiles/cmTC_acfb6.dir/HAVE_TARGETCONDITIONALS_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_TARGETCONDITIONALS_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_TARGETCONDITIONALS_H.c:2:10: fatal error: 'TargetConditionals.h' file not found
+    2 | #include <TargetConditionals.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_acfb6.dir/build.make:79: CMakeFiles/cmTC_acfb6.dir/HAVE_TARGETCONDITIONALS_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_acfb6/fast] Error 2
+
+
+Source:
+/* */
+#include <TargetConditionals.h>
+
+
+int main(void){return 0;}
+
+Determining if files libkern/OSAtomic.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_17180/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_17180.dir/build.make CMakeFiles/cmTC_17180.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_17180.dir/HAVE_LIBKERN_OSATOMIC_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_17180.dir/HAVE_LIBKERN_OSATOMIC_H.c.o -MF CMakeFiles/cmTC_17180.dir/HAVE_LIBKERN_OSATOMIC_H.c.o.d -o CMakeFiles/cmTC_17180.dir/HAVE_LIBKERN_OSATOMIC_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_LIBKERN_OSATOMIC_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_LIBKERN_OSATOMIC_H.c:2:10: fatal error: 'libkern/OSAtomic.h' file not found
+    2 | #include <libkern/OSAtomic.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_17180.dir/build.make:79: CMakeFiles/cmTC_17180.dir/HAVE_LIBKERN_OSATOMIC_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_17180/fast] Error 2
+
+
+Source:
+/* */
+#include <libkern/OSAtomic.h>
+
+
+int main(void){return 0;}
+
+Determining if files libkern/OSCrossEndian.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_b2880/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_b2880.dir/build.make CMakeFiles/cmTC_b2880.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_b2880.dir/HAVE_LIBKERN_OSCROSSENDIAN_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_b2880.dir/HAVE_LIBKERN_OSCROSSENDIAN_H.c.o -MF CMakeFiles/cmTC_b2880.dir/HAVE_LIBKERN_OSCROSSENDIAN_H.c.o.d -o CMakeFiles/cmTC_b2880.dir/HAVE_LIBKERN_OSCROSSENDIAN_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_LIBKERN_OSCROSSENDIAN_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_LIBKERN_OSCROSSENDIAN_H.c:2:10: fatal error: 'libkern/OSCrossEndian.h' file not found
+    2 | #include <libkern/OSCrossEndian.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_b2880.dir/build.make:79: CMakeFiles/cmTC_b2880.dir/HAVE_LIBKERN_OSCROSSENDIAN_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_b2880/fast] Error 2
+
+
+Source:
+/* */
+#include <libkern/OSCrossEndian.h>
+
+
+int main(void){return 0;}
+
+Determining if files libproc_internal.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_ad7c1/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_ad7c1.dir/build.make CMakeFiles/cmTC_ad7c1.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_ad7c1.dir/HAVE_LIBPROC_INTERNAL_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_ad7c1.dir/HAVE_LIBPROC_INTERNAL_H.c.o -MF CMakeFiles/cmTC_ad7c1.dir/HAVE_LIBPROC_INTERNAL_H.c.o.d -o CMakeFiles/cmTC_ad7c1.dir/HAVE_LIBPROC_INTERNAL_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_LIBPROC_INTERNAL_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_LIBPROC_INTERNAL_H.c:2:10: fatal error: 'libproc_internal.h' file not found
+    2 | #include <libproc_internal.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_ad7c1.dir/build.make:79: CMakeFiles/cmTC_ad7c1.dir/HAVE_LIBPROC_INTERNAL_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_ad7c1/fast] Error 2
+
+
+Source:
+/* */
+#include <libproc_internal.h>
+
+
+int main(void){return 0;}
+
+Determining if files mach/mach.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_9b1e4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_9b1e4.dir/build.make CMakeFiles/cmTC_9b1e4.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_9b1e4.dir/HAVE_MACH.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_9b1e4.dir/HAVE_MACH.c.o -MF CMakeFiles/cmTC_9b1e4.dir/HAVE_MACH.c.o.d -o CMakeFiles/cmTC_9b1e4.dir/HAVE_MACH.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_MACH.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_MACH.c:2:10: fatal error: 'mach/mach.h' file not found
+    2 | #include <mach/mach.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_9b1e4.dir/build.make:79: CMakeFiles/cmTC_9b1e4.dir/HAVE_MACH.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_9b1e4/fast] Error 2
+
+
+Source:
+/* */
+#include <mach/mach.h>
+
+
+int main(void){return 0;}
+
+Determining if files malloc/malloc.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_a83d8/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_a83d8.dir/build.make CMakeFiles/cmTC_a83d8.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_a83d8.dir/HAVE_MALLOC_MALLOC_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_a83d8.dir/HAVE_MALLOC_MALLOC_H.c.o -MF CMakeFiles/cmTC_a83d8.dir/HAVE_MALLOC_MALLOC_H.c.o.d -o CMakeFiles/cmTC_a83d8.dir/HAVE_MALLOC_MALLOC_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_MALLOC_MALLOC_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_MALLOC_MALLOC_H.c:2:10: fatal error: 'malloc/malloc.h' file not found
+    2 | #include <malloc/malloc.h>
+      |          ^~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_a83d8.dir/build.make:79: CMakeFiles/cmTC_a83d8.dir/HAVE_MALLOC_MALLOC_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_a83d8/fast] Error 2
+
+
+Source:
+/* */
+#include <malloc/malloc.h>
+
+
+int main(void){return 0;}
+
+Determining if files pthread/qos.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_667f3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_667f3.dir/build.make CMakeFiles/cmTC_667f3.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_667f3.dir/HAVE_PTHREAD_QOS_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_667f3.dir/HAVE_PTHREAD_QOS_H.c.o -MF CMakeFiles/cmTC_667f3.dir/HAVE_PTHREAD_QOS_H.c.o.d -o CMakeFiles/cmTC_667f3.dir/HAVE_PTHREAD_QOS_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_QOS_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_QOS_H.c:2:10: fatal error: 'pthread/qos.h' file not found
+    2 | #include <pthread/qos.h>
+      |          ^~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_667f3.dir/build.make:79: CMakeFiles/cmTC_667f3.dir/HAVE_PTHREAD_QOS_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_667f3/fast] Error 2
+
+
+Source:
+/* */
+#include <pthread/qos.h>
+
+
+int main(void){return 0;}
+
+Determining if files pthread/workqueue_private.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_bdbba/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_bdbba.dir/build.make CMakeFiles/cmTC_bdbba.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_bdbba.dir/HAVE_PTHREAD_WORKQUEUE_PRIVATE_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_bdbba.dir/HAVE_PTHREAD_WORKQUEUE_PRIVATE_H.c.o -MF CMakeFiles/cmTC_bdbba.dir/HAVE_PTHREAD_WORKQUEUE_PRIVATE_H.c.o.d -o CMakeFiles/cmTC_bdbba.dir/HAVE_PTHREAD_WORKQUEUE_PRIVATE_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_WORKQUEUE_PRIVATE_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_WORKQUEUE_PRIVATE_H.c:2:10: fatal error: 'pthread/workqueue_private.h' file not found
+    2 | #include <pthread/workqueue_private.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_bdbba.dir/build.make:79: CMakeFiles/cmTC_bdbba.dir/HAVE_PTHREAD_WORKQUEUE_PRIVATE_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_bdbba/fast] Error 2
+
+
+Source:
+/* */
+#include <pthread/workqueue_private.h>
+
+
+int main(void){return 0;}
+
+Determining if files pthread_machdep.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_42ee6/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_42ee6.dir/build.make CMakeFiles/cmTC_42ee6.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_42ee6.dir/HAVE_PTHREAD_MACHDEP_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_42ee6.dir/HAVE_PTHREAD_MACHDEP_H.c.o -MF CMakeFiles/cmTC_42ee6.dir/HAVE_PTHREAD_MACHDEP_H.c.o.d -o CMakeFiles/cmTC_42ee6.dir/HAVE_PTHREAD_MACHDEP_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_MACHDEP_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_MACHDEP_H.c:2:10: fatal error: 'pthread_machdep.h' file not found
+    2 | #include <pthread_machdep.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_42ee6.dir/build.make:79: CMakeFiles/cmTC_42ee6.dir/HAVE_PTHREAD_MACHDEP_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_42ee6/fast] Error 2
+
+
+Source:
+/* */
+#include <pthread_machdep.h>
+
+
+int main(void){return 0;}
+
+Determining if files pthread_np.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c39d8/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c39d8.dir/build.make CMakeFiles/cmTC_c39d8.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_c39d8.dir/HAVE_PTHREAD_NP_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_c39d8.dir/HAVE_PTHREAD_NP_H.c.o -MF CMakeFiles/cmTC_c39d8.dir/HAVE_PTHREAD_NP_H.c.o.d -o CMakeFiles/cmTC_c39d8.dir/HAVE_PTHREAD_NP_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_NP_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_PTHREAD_NP_H.c:2:10: fatal error: 'pthread_np.h' file not found
+    2 | #include <pthread_np.h>
+      |          ^~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_c39d8.dir/build.make:79: CMakeFiles/cmTC_c39d8.dir/HAVE_PTHREAD_NP_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_c39d8/fast] Error 2
+
+
+Source:
+/* */
+#include <pthread_np.h>
+
+
+int main(void){return 0;}
+
+Determining if files sys/guarded.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_6be3a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_6be3a.dir/build.make CMakeFiles/cmTC_6be3a.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_6be3a.dir/HAVE_SYS_GUARDED_H.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_6be3a.dir/HAVE_SYS_GUARDED_H.c.o -MF CMakeFiles/cmTC_6be3a.dir/HAVE_SYS_GUARDED_H.c.o.d -o CMakeFiles/cmTC_6be3a.dir/HAVE_SYS_GUARDED_H.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_GUARDED_H.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_GUARDED_H.c:2:10: fatal error: 'sys/guarded.h' file not found
+    2 | #include <sys/guarded.h>
+      |          ^~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_6be3a.dir/build.make:79: CMakeFiles/cmTC_6be3a.dir/HAVE_SYS_GUARDED_H.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_6be3a/fast] Error 2
+
+
+Source:
+/* */
+#include <sys/guarded.h>
+
+
+int main(void){return 0;}
+
+Determining if files objc/objc-internal.h exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_335d5/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_335d5.dir/build.make CMakeFiles/cmTC_335d5.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_335d5.dir/HAVE_OBJC.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_335d5.dir/HAVE_OBJC.c.o -MF CMakeFiles/cmTC_335d5.dir/HAVE_OBJC.c.o.d -o CMakeFiles/cmTC_335d5.dir/HAVE_OBJC.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_OBJC.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CheckIncludeFiles/HAVE_OBJC.c:2:10: fatal error: 'objc/objc-internal.h' file not found
+    2 | #include <objc/objc-internal.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_335d5.dir/build.make:79: CMakeFiles/cmTC_335d5.dir/HAVE_OBJC.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_335d5/fast] Error 2
+
+
+Source:
+/* */
+#include <objc/objc-internal.h>
+
+
+int main(void){return 0;}
+
+Determining if the CLOCK_UPTIME exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_07242/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_07242.dir/build.make CMakeFiles/cmTC_07242.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_07242.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_07242.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_07242.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_07242.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'CLOCK_UPTIME'
+    8 |   return ((int*)(&CLOCK_UPTIME))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_07242.dir/build.make:79: CMakeFiles/cmTC_07242.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_07242/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <time.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef CLOCK_UPTIME
+  return ((int*)(&CLOCK_UPTIME))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the CLOCK_UPTIME_FAST exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_51c30/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_51c30.dir/build.make CMakeFiles/cmTC_51c30.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_51c30.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_51c30.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_51c30.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_51c30.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'CLOCK_UPTIME_FAST'
+    8 |   return ((int*)(&CLOCK_UPTIME_FAST))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_51c30.dir/build.make:79: CMakeFiles/cmTC_51c30.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_51c30/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <time.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef CLOCK_UPTIME_FAST
+  return ((int*)(&CLOCK_UPTIME_FAST))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the FD_COPY exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_cc1d3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_cc1d3.dir/build.make CMakeFiles/cmTC_cc1d3.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_cc1d3.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_cc1d3.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_cc1d3.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_cc1d3.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'FD_COPY'
+    8 |   return ((int*)(&FD_COPY))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_cc1d3.dir/build.make:79: CMakeFiles/cmTC_cc1d3.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_cc1d3/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/select.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef FD_COPY
+  return ((int*)(&FD_COPY))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the NOTE_LOWAT exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f9204/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f9204.dir/build.make CMakeFiles/cmTC_f9204.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_f9204.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_f9204.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_f9204.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_f9204.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: 'sys/event.h' file not found
+    2 | #include <sys/event.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_f9204.dir/build.make:79: CMakeFiles/cmTC_f9204.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_f9204/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/event.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef NOTE_LOWAT
+  return ((int*)(&NOTE_LOWAT))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the NOTE_NONE exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_595ea/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_595ea.dir/build.make CMakeFiles/cmTC_595ea.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_595ea.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_595ea.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_595ea.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_595ea.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: 'sys/event.h' file not found
+    2 | #include <sys/event.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_595ea.dir/build.make:79: CMakeFiles/cmTC_595ea.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_595ea/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/event.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef NOTE_NONE
+  return ((int*)(&NOTE_NONE))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the NOTE_REAP exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c6031/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c6031.dir/build.make CMakeFiles/cmTC_c6031.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_c6031.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_c6031.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_c6031.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_c6031.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: 'sys/event.h' file not found
+    2 | #include <sys/event.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_c6031.dir/build.make:79: CMakeFiles/cmTC_c6031.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_c6031/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/event.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef NOTE_REAP
+  return ((int*)(&NOTE_REAP))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the NOTE_REVOKE exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_71746/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_71746.dir/build.make CMakeFiles/cmTC_71746.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_71746.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_71746.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_71746.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_71746.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: 'sys/event.h' file not found
+    2 | #include <sys/event.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_71746.dir/build.make:79: CMakeFiles/cmTC_71746.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_71746/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/event.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef NOTE_REVOKE
+  return ((int*)(&NOTE_REVOKE))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the NOTE_SIGNAL exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c9c9c/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c9c9c.dir/build.make CMakeFiles/cmTC_c9c9c.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_c9c9c.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_c9c9c.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_c9c9c.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_c9c9c.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: 'sys/event.h' file not found
+    2 | #include <sys/event.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_c9c9c.dir/build.make:79: CMakeFiles/cmTC_c9c9c.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_c9c9c/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/event.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef NOTE_SIGNAL
+  return ((int*)(&NOTE_SIGNAL))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the POSIX_SPAWN_START_SUSPENDED exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_6fc43/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_6fc43.dir/build.make CMakeFiles/cmTC_6fc43.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_6fc43.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_6fc43.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_6fc43.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_6fc43.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: 'sys/spawn.h' file not found
+    2 | #include <sys/spawn.h>
+      |          ^~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_6fc43.dir/build.make:79: CMakeFiles/cmTC_6fc43.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_6fc43/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/spawn.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef POSIX_SPAWN_START_SUSPENDED
+  return ((int*)(&POSIX_SPAWN_START_SUSPENDED))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the SIGEMT exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_ea855/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_ea855.dir/build.make CMakeFiles/cmTC_ea855.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_ea855.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_ea855.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_ea855.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_ea855.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'SIGEMT'
+    8 |   return ((int*)(&SIGEMT))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_ea855.dir/build.make:79: CMakeFiles/cmTC_ea855.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_ea855/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <signal.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef SIGEMT
+  return ((int*)(&SIGEMT))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the VQ_DESIRED_DISK exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_d26dc/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_d26dc.dir/build.make CMakeFiles/cmTC_d26dc.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_d26dc.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_d26dc.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_d26dc.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_d26dc.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'VQ_DESIRED_DISK'
+    8 |   return ((int*)(&VQ_DESIRED_DISK))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_d26dc.dir/build.make:79: CMakeFiles/cmTC_d26dc.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_d26dc/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/mount.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef VQ_DESIRED_DISK
+  return ((int*)(&VQ_DESIRED_DISK))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the VQ_NEARLOWDISK exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_dc780/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_dc780.dir/build.make CMakeFiles/cmTC_dc780.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_dc780.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_dc780.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_dc780.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_dc780.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'VQ_NEARLOWDISK'
+    8 |   return ((int*)(&VQ_NEARLOWDISK))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_dc780.dir/build.make:79: CMakeFiles/cmTC_dc780.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_dc780/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/mount.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef VQ_NEARLOWDISK
+  return ((int*)(&VQ_NEARLOWDISK))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the VQ_QUOTA exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_d0dbd/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_d0dbd.dir/build.make CMakeFiles/cmTC_d0dbd.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_d0dbd.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_d0dbd.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_d0dbd.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_d0dbd.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'VQ_QUOTA'
+    8 |   return ((int*)(&VQ_QUOTA))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_d0dbd.dir/build.make:79: CMakeFiles/cmTC_d0dbd.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_d0dbd/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/mount.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef VQ_QUOTA
+  return ((int*)(&VQ_QUOTA))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the VQ_UPDATE exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_dea30/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_dea30.dir/build.make CMakeFiles/cmTC_dea30.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_dea30.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_dea30.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_dea30.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_dea30.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'VQ_UPDATE'
+    8 |   return ((int*)(&VQ_UPDATE))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_dea30.dir/build.make:79: CMakeFiles/cmTC_dea30.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_dea30/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/mount.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef VQ_UPDATE
+  return ((int*)(&VQ_UPDATE))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the VQ_VERYLOWDISK exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_e90c3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_e90c3.dir/build.make CMakeFiles/cmTC_e90c3.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_e90c3.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_e90c3.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_e90c3.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_e90c3.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'VQ_VERYLOWDISK'
+    8 |   return ((int*)(&VQ_VERYLOWDISK))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_e90c3.dir/build.make:79: CMakeFiles/cmTC_e90c3.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_e90c3/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/mount.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef VQ_VERYLOWDISK
+  return ((int*)(&VQ_VERYLOWDISK))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the VQ_FREE_SPACE_CHANGE exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_34274/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_34274.dir/build.make CMakeFiles/cmTC_34274.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_34274.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_34274.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_34274.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_34274.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'VQ_FREE_SPACE_CHANGE'
+    8 |   return ((int*)(&VQ_FREE_SPACE_CHANGE))[argc];
+      |                   ^
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_34274.dir/build.make:79: CMakeFiles/cmTC_34274.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_34274/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/mount.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef VQ_FREE_SPACE_CHANGE
+  return ((int*)(&VQ_FREE_SPACE_CHANGE))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the __printflike exist failed with the following output:
+Change Dir: /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_b4a06/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_b4a06.dir/build.make CMakeFiles/cmTC_b4a06.dir/build
+gmake[1]: Entering directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_b4a06.dir/CheckSymbolExists.c.o
+/usr/local/bin/clang -D_GNU_SOURCE  -std=gnu11 -MD -MT CMakeFiles/cmTC_b4a06.dir/CheckSymbolExists.c.o -MF CMakeFiles/cmTC_b4a06.dir/CheckSymbolExists.c.o.d -o CMakeFiles/cmTC_b4a06.dir/CheckSymbolExists.c.o -c /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c
+/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: 'bsd/sys/cdefs.h' file not found
+    2 | #include <bsd/sys/cdefs.h>
+      |          ^~~~~~~~~~~~~~~~~
+1 error generated.
+gmake[1]: *** [CMakeFiles/cmTC_b4a06.dir/build.make:79: CMakeFiles/cmTC_b4a06.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: Leaving directory '/root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_b4a06/fast] Error 2
+
+
+File /root/ccdl/apple-libdispatch/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <bsd/sys/cdefs.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef __printflike
+  return ((int*)(&__printflike))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}

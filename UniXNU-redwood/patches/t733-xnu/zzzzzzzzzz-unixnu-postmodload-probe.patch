@@ -1,0 +1,14 @@
+diff --git a/libkern/c++/OSMetaClass.cpp b/libkern/c++/OSMetaClass.cpp
+--- a/libkern/c++/OSMetaClass.cpp
++++ b/libkern/c++/OSMetaClass.cpp
+@@ -825,6 +825,10 @@
+ 		result = kOSMetaClassInternal;
+ 		goto finish;
+ 	}
++	/* UNIXNU: the injected kext crashes while this walks the stalled class list.
++	 * Report what the list looks like before it is touched. */
++	IOLog("OSMetaClass: postModLoad stalled=%p count=%u state=%d\n",
++	    sStalled, sStalled->count, (int)sBootstrapState);
+ 
+ 	if (sStalled->result) {
+ 		result = sStalled->result;

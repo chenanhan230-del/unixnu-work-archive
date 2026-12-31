@@ -1,0 +1,1248 @@
++ mkdir -p /root/ipsw/x /root/ipsw/cache76034
++ 7z e -y -o/root/ipsw/x /root/ipsw/iPad7,1_17.7.11_21H461_Restore.ipsw 044-76034-038.dmg
+
+7-Zip (z) 24.08 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-08-11
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:10240, ASM
+
+Scanning the drive for archives:
+1 file, 6835124840 bytes (6519 MiB)
+
+Extracting archive: /root/ipsw/iPad7,1_17.7.11_21H461_Restore.ipsw
+--
+Path = /root/ipsw/iPad7,1_17.7.11_21H461_Restore.ipsw
+Type = zip
+Physical Size = 6835124840
+64-bit = +
+Characteristics = Zip64
+
+Everything is Ok
+
+Size:       3303014400
+Compressed: 6835124840
++ ls -l /root/ipsw/x
+total 3225604
+-rw-r--r-- 1 root root 3303014400 Jan  9  2007 044-76034-038.dmg
++ 7z x -y -o/root/ipsw/cache76034 /root/ipsw/x/044-76034-038.dmg
+
+7-Zip (z) 24.08 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-08-11
+ 64-bit locale=C.UTF-8 Threads:20 OPEN_MAX:10240, ASM
+
+Scanning the drive for archives:
+1 file, 3303014400 bytes (3150 MiB)
+
+Extracting archive: /root/ipsw/x/044-76034-038.dmg
+
+WARNINGS:
+Unsupported method
+
+WARNING:
+/root/ipsw/x/044-76034-038.dmg
+Cannot open the file as [Dmg] archive
+The file is open as [APFS] archive
+
+--
+Path = /root/ipsw/x/044-76034-038.dmg
+Open WARNING: Cannot open the file as [Dmg] archive
+Type = APFS
+WARNINGS:
+Unsupported method
+Physical Size = 3303014400
+Name = DawnUpdate21H461.J120J121J207J208SystemCryptex.apfs
+Characteristics = COPY-attr ZBM-rsrc
+ID = e886f82cee564b52af5fe70bf46320c4
+Cluster Size = 4096
+Created = 2026-05-01 03:39:33.089842761
+Modified = 2026-05-01 03:39:50.198820000
+Comment = 
+{
+block_size: 4096
+fs_index: 0
+volume_name: DawnUpdate21H461.J120J121J207J208SystemCryptex
+vol_uuid: 8846fe7829104297af97d59bb6f8fc16
+incompatible_features: NORMALIZATION_INSENSITIVE SEALED_VOLUME
+im_flags: 0
+im_hash_type: SHA256
+fs_alloc_count: 774563
+num_files: 1267
+num_directories: 692
+num_symlinks: 2
+num_other_fsobjects: 0
+Num_Attr_Streams: 2240
+num_snapshots: 0
+total_blocks_alloced: 771562
+total_blocks_freed: 980
+unmounted: 2026-05-01 03:39:50.198823000
+last_modified: 2026-05-01 03:39:50.198823000
+formatted_by: newfs_apfs (2142.41.2.100.2)
+  timestamp: 2026-05-01 03:39:33.089842761
+  last_xid: 2
+modified_by[0]: apfs_sealvolume (2236.140.6)
+  timestamp: 2026-05-01 03:39:50.198820000
+  last_xid: 13
+modified_by[1]: apfs_kext (2142.41.2.100.2)
+  timestamp: 2026-05-01 03:39:48.158424224
+  last_xid: 12
+}
+
+ERROR: Unsupported Method : System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64.symbols
+ERROR: Unsupported Method : System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64
+ERROR: Unsupported Method : System/Library/AccessibilityBundles/BluetoothUIService.axbundle/BluetoothUIService
+ERROR: Unsupported Method : System/Library/Accounts/DataclassOwners/Bookmarks.bundle/Bookmarks
+ERROR: Unsupported Method : System/Library/Accounts/DataclassOwners/Bookmarks.bundle/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Accounts/Notification/WebBookmarksNotificationPlugin.bundle/Info.plist
+ERROR: Unsupported Method : System/Library/Accounts/Notification/WebBookmarksNotificationPlugin.bundle/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.34.dyldlinkedit
+ERROR: Unsupported Method : System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.52.dyldlinkedit
+ERROR: Unsupported Method : System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.symbols
+ERROR: Unsupported Method : System/Library/DigitalSeparation/SharingSources/PasswordsDigitalSeparation.bundle/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/GPUExtension.appex/com.apple.WebKit.GPU
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/GPUExtension.appex/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/com.apple.WebKit.Networking
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/NetworkingExtension.appex/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/WebContentCaptivePortalExtension.appex/com.apple.WebKit.WebContent.CaptivePortal
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/WebContentCaptivePortalExtension.appex/Info.plist
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/WebContentCaptivePortalExtension.appex/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/WebContentExtension.appex/com.apple.WebKit.WebContent
+ERROR: Unsupported Method : System/Library/ExtensionKit/Extensions/WebContentExtension.appex/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/Info.plist
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/zh_CN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/AuthenticationServices.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/JavaScriptCore.framework/framework.sb
+ERROR: Unsupported Method : System/Library/Frameworks/JavaScriptCore.framework/Info.plist
+ERROR: Unsupported Method : System/Library/Frameworks/JavaScriptCore.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Frameworks/QuartzCore.framework/default.metallib
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/StandardError.html
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/PlugIns/SafariServices.wkbundle/SafariServices
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/PlugIns/SafariServices.wkbundle/Info.plist
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/PlugIns/SafariServices.wkbundle/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/XPCServices/com.apple.SafariServices.ContentBlockerLoader.xpc/Info.plist
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/XPCServices/com.apple.SafariServices.ContentBlockerLoader.xpc/com.apple.SafariServices.ContentBlockerLoader
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/XPCServices/com.apple.SafariServices.ContentBlockerLoader.xpc/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ar.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/bg.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ca.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/cs.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/da.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/el.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en_AU.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/en_GB.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/es.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/es_419.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/fi.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/he.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hi.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hr.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/id.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/it.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ja.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/kk.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ko.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ms.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/nl.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/no.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pt.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/pt_PT.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/ru.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/sv.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/th.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/uk.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/vi.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_CN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_CN.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/Frameworks/SafariServices.framework/zh_TW.lproj/localizedStrings.js
+ERROR: Unsupported Method : System/Library/Frameworks/WebKit.framework/corePrediction_model
+ERROR: Unsupported Method : System/Library/Frameworks/WebKit.framework/Info.plist
+ERROR: Unsupported Method : System/Library/Frameworks/WebKit.framework/Daemons/adattributiond
+ERROR: Unsupported Method : System/Library/Frameworks/WebKit.framework/Frameworks/libWebKitSwift.dylib
+ERROR: Unsupported Method : System/Library/Frameworks/WebKit.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/Frameworks/_AuthenticationServices_SwiftUI.framework/Info.plist
+ERROR: Unsupported Method : System/Library/Frameworks/_AuthenticationServices_SwiftUI.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/AuthenticationServicesCore.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/Background Images/Safari-Background_California-Grizzly-Bear.497.heic
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/PlugIns/Safari.wkbundle/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/PlugIns/Safari.wkbundle/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/zh_CN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafari.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/Metadata.appintents/extract.actionsdata
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/ar.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/bg.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/ca.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/cs.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/da.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/de.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/el.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/en.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/en_AU.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/en_GB.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/es.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/es_419.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/fi.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/fr.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/fr_CA.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/he.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/hi.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/hr.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/hu.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/id.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/it.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/ja.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/kk.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/ko.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/ms.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/nl.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/no.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/pl.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/pt.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/pt_PT.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/ro.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/ru.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/sk.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/sv.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/th.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/tr.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/uk.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/vi.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/zh_CN.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/zh_HK.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariSwift.framework/zh_TW.lproj/AppIntents.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/zh_CN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/MobileSafariUI.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/zh_CN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PasswordManagerUI.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/PlugInKitDaemon.framework/PlugInKitDaemon
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/WBSPasswordWarningTopFraudTargets.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/WBSAutoFillQuirks.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/en_IN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariCore.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/XPCServices/AutoFillHelper.xpc/AutoFillHelper
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/XPCServices/AutoFillHelper.xpc/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/XPCServices/AutoFillHelper.xpc/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/XPCServices/CredentialProviderExtensionHelper.xpc/CredentialProviderExtensionHelper
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/XPCServices/CredentialProviderExtensionHelper.xpc/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/XPCServices/CredentialProviderExtensionHelper.xpc/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/en_IN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariFoundation.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/InspectorExtensionPromptPage.html
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/WBSDuckDuckGoTDS.json
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/CertificateWarningExtras.css
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/WBSPasswordBreachConfigurationBag.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/OpenSearchURLFinder.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/WBSHTMLViewController.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/default_factors_342.pb
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/UserAgentQuirks.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/Reader.html
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/WBSFormAutoFillKeywords.json
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/InspectorPermissionsPrompt.html
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/Utilities.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/CertificateWarningFall2023.html
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/CertificateWarning.html
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/SitesAllowedToAutoplay.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/XPCServices/com.apple.Safari.SearchHelper.xpc/com.apple.Safari.SearchHelper
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/XPCServices/com.apple.Safari.SearchHelper.xpc/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/XPCServices/com.apple.Safari.SearchHelper.xpc/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ar.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/bg.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ca.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/cs.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/da.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/de.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/el.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_AU.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_GB.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_IN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_IN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/en_IN.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/es.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/es_419.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fi.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fr.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/fr_CA.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/he.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hi.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hr.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/hu.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/id.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/it.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ja.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/kk.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ko.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ms.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/nl.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/no.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pl.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pt.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/pt_PT.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ro.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/ru.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/sk.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/sv.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/th.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/tr.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/uk.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/vi.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_CN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_CN.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_HK.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariShared.framework/zh_TW.lproj/WBSLocalizedStrings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/WebAppCategories.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en_IN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/en_IN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/zh_CN.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/SafariSharedUI.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/VisualTestKit.framework/VisualTestKit
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebApp.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebBookmarks.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebBookmarks.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebBookmarks.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebBookmarksSwift.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebBookmarksSwift.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/linearSRGB.icc
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ar.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ar.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/audio/Composite.wav
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/bg.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/bg.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ca.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ca.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/cs.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/cs.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/da.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/da.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/de.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/de.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/el.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/el.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en_AU.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en_AU.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en_GB.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en_GB.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/es.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/es.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/es_419.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/es_419.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fi.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fr.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fr_CA.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fr_CA.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/he.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/he.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hi.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hr.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hu.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hu.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/id.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/id.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/it.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/it.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ja.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ja.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/kk.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/kk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ko.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ko.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/VolumeMuted-RTL.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/SkipBack10.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume0-RTL.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Pause.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/X.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume1-RTL.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/SkipBack15.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Overflow.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/ExitFullscreen.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume3-RTL.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/MediaSelector.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume2-RTL.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Ellipsis.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/SkipForward10.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/EnterFullscreen.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume3.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/VolumeMuted.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume2.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume0.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Volume1.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/SkipForward15.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/PipIn.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/modern-media-controls/images/Airplay.svg
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ms.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ms.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/nl.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/nl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/no.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/no.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pl.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pl.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pt.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pt.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pt_PT.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pt_PT.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ro.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ro.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ru.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ru.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/sk.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/sk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/sv.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/sv.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/th.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/th.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/tr.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/tr.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/uk.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/uk.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/vi.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/vi.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_CN.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_HK.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_HK.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_TW.lproj/modern-media-controls-localized-strings.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_TW.lproj/Localizable.stringsdict
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebCore.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebGPU.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebGPU.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebInspector.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebKitLegacy.framework/LaBanquePostaleQuirks.js
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebKitLegacy.framework/Info.plist
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebKitLegacy.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/_CodeSignature/CodeResources
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/ar.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/bg.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/ca.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/cs.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/da.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/de.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/el.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/en.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/en_AU.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/en_GB.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/es.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/es_419.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/fi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/fr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/fr_CA.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/he.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/hi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/hr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/hu.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/id.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/it.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/ja.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/kk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/ko.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/ms.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/nl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/no.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/pl.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/pt.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/pt_PT.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/ro.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/ru.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/sk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/sv.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/th.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/tr.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/uk.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/vi.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/zh_CN.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/zh_HK.lproj/Localizable.strings
+ERROR: Unsupported Method : System/Library/PrivateFrameworks/WebUI.framework/zh_TW.lproj/Localizable.strings
+ERROR: Unsupported Method : usr/lib/libobjc-trampolines.dylib
+ERROR: Unsupported Method : usr/lib/libCoreLSKD.dylib
+ERROR: Unsupported Method : usr/lib/libLogRedirect.dylib
+ERROR: Unsupported Method : usr/lib/libstdc++.6.0.9.dylib
+ERROR: Unsupported Method : usr/lib/libffi-trampolines.dylib
+ERROR: Unsupported Method : usr/lib/libglInterpose.dylib
+
+Sub items Errors: 1120
+
+Archives with Errors: 1
+
+Warnings: 1
+
+Sub items Errors: 1120
++ find /root/ipsw/cache76034 -name 'dyld_shared_cache*'
++ head -30
+/root/ipsw/cache76034/System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64.symbols:com.apple.ResourceFork
+/root/ipsw/cache76034/System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64.symbols:com.apple.decmpfs
+/root/ipsw/cache76034/System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64:com.apple.ResourceFork
+/root/ipsw/cache76034/System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64.symbols
+/root/ipsw/cache76034/System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64
+/root/ipsw/cache76034/System/DriverKit/System/Library/dyld/dyld_shared_cache_arm64:com.apple.decmpfs
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.34.dyldlinkedit
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.27
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.08
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.50
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.52.dyldlinkedit:com.apple.ResourceFork
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.01
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.35
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.36
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.34.dyldlinkedit:com.apple.decmpfs
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.26
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.11
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.18
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.15
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.47
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.symbols:com.apple.ResourceFork
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.13
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.02
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.symbols:com.apple.decmpfs
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.19
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.51.dylddata
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.40
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.25
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.10
+/root/ipsw/cache76034/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.46
++ echo CACHE_EX_DONE
+CACHE_EX_DONE

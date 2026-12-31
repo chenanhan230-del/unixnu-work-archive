@@ -1,0 +1,10 @@
+ALREADY
+SP patched sites=8
+TC patched
+PASS1_OK
+ALREADY
+SP already
+TC already
+kernel 52563968 e74297b96b32051af2f09b1b
+payload 100663296 e8bef709024e06dbbee2d3f2
+DIAG1_DONE
